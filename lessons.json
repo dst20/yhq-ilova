@@ -1,0 +1,103 @@
+{
+ "_izoh": "Video darsliklar. Har bir videoga nom (title), YouTube havolasi (url) va ixtiyoriy izoh (desc) yoziladi.",
+ "sections": [
+  {
+   "id": "shablon",
+   "title": "Shablon bo'yicha",
+   "desc": "Biletlar va shablon savollar tahlili",
+   "videos": [
+    {
+     "title": "1-bilet to‘liq tahlil",
+     "url": "https://youtu.be/9STaL0QroPM",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "2-bilet to‘liq tahlil",
+     "url": "https://youtu.be/5r90KwFsq6k",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "3-bilet to‘liq tahlil",
+     "url": "https://youtu.be/r8RcJs44EiE",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "4-bilet to‘liq tahlil",
+     "url": "https://youtu.be/lZW4Cr7yEAY",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "5-bilet to‘liq tahlil",
+     "url": "https://youtu.be/_uWgI2ydcJc",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "6-bilet to‘liq tahlil",
+     "url": "https://youtu.be/QH_SUj8IDr4",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "7-bilet to‘liq tahlil",
+     "url": "https://youtu.be/i4nAx6_h0hg",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "8-bilet to‘liq tahlil",
+     "url": "https://youtu.be/2CxXTbz4xLI",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "9-bilet to‘liq tahlil",
+     "url": "https://youtu.be/KieOWvdhpIs",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "10-bilet to‘liq tahlil",
+     "url": "https://youtu.be/vpVbG4BV5YU",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "11-bilet to‘liq tahlil",
+     "url": "https://youtu.be/YKpktrn_HpY",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "12-bilet to‘liq tahlil",
+     "url": "https://youtu.be/Gp1bn5Knwxo",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "13-bilet to‘liq tahlil",
+     "url": "https://youtu.be/f3dS5OWaldo",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "14-bilet to‘liq tahlil",
+     "url": "https://youtu.be/m_cM2FgmxlU",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "15-bilet to‘liq tahlil",
+     "url": "https://youtu.be/zcV_wFYVJII",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "16-bilet to‘liq tahlil",
+     "url": "https://youtu.be/12yaffKv7mg",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    },
+    {
+     "title": "17-bilet to‘liq tahlil",
+     "url": "https://youtu.be/Ikbjl7NE0fA",
+     "desc": "Avtotest prava imtihon savollari 2026"
+    }
+   ]
+  },
+  {
+   "id": "mavzu",
+   "title": "Mavzu bo'yicha",
+   "desc": "YHQ mavzulari bo'yicha darslar",
+   "videos": []
+  }
+ ]
+}
