@@ -1100,6 +1100,122 @@
    ]
   },
   {
+   "id": "xavfsizlik",
+   "title": "Harakat xavfsizligi",
+   "icon": "🛡️",
+   "desc": "Tormozlash · Sirpanish · Turg'unlik · Haydovchi holati",
+   "sections": [
+    {
+     "id": "tormoz",
+     "title": "Tormozlash, tormoz yo'li va reaksiya vaqti",
+     "q": [
+      49,
+      89,
+      196,
+      217,
+      249,
+      311,
+      329,
+      349,
+      369,
+      649,
+      679,
+      723,
+      736,
+      739,
+      763,
+      766,
+      773,
+      778,
+      838,
+      865,
+      872,
+      891,
+      943,
+      1000
+     ]
+    },
+    {
+     "id": "sirpanish",
+     "title": "Sirpanish va sirpanchiq yo'l",
+     "q": [
+      27,
+      79,
+      112,
+      119,
+      126,
+      136,
+      199,
+      259,
+      379,
+      389,
+      469,
+      529,
+      609,
+      669,
+      717,
+      774,
+      793,
+      812,
+      851,
+      871,
+      886,
+      898,
+      929,
+      934,
+      935,
+      964
+     ]
+    },
+    {
+     "id": "turgunlik",
+     "title": "Burilish, turg'unlik va ag'darilish",
+     "q": [
+      19,
+      86,
+      156,
+      226,
+      296,
+      299,
+      319,
+      611,
+      759,
+      769,
+      789,
+      853,
+      941
+     ]
+    },
+    {
+     "id": "haydovchi",
+     "title": "Haydovchi holati, ko'rish va idrok",
+     "q": [
+      239,
+      339,
+      748,
+      770,
+      784,
+      864,
+      1206
+     ]
+    },
+    {
+     "id": "favqulodda",
+     "title": "Favqulodda holatlar va tejamkor haydash",
+     "q": [
+      186,
+      399,
+      410,
+      511,
+      757,
+      806,
+      842,
+      1207
+     ]
+    }
+   ]
+  },
+  {
    "id": "tibbiy",
    "title": "Birinchi tibbiy yordam",
    "icon": "⛑️",
