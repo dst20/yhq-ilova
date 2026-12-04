@@ -1,0 +1,1750 @@
+[
+ {
+  "n": 1,
+  "c": "Ogohlantiruvchi belgilar",
+  "desc": "Ogohlantiruvchi belgilar haydovchilarga xavfli yo‘l qismiga yaqinlashayotganligi haqida axborot berib, unda harakatlanishda sharoitga qarab tegishli chora ko‘rishni talab qiladi.",
+  "notes": [
+   "1.1, 1.2, 1.5 — 1.32 ogohlantiruvchi belgilari aholi punktlarida xavfli joydan 50 — 100 metr, aholi punktlaridan tashqarida esa 150 — 300 metr oldin o‘rnatiladi. Zaruriyat bo‘lganda, bu belgilar 7.1.1 qo‘shimcha axborot belgisida ko‘rsatilgan boshqa masofada ham o‘rnatilishi mumkin.",
+   "Agar nishablik va balandlik ketma-ket keladigan bo‘lsa, 1.13 va 1.14 belgilari bevosita nishablik va balandlik oldiga o‘rnatilishi mumkin.",
+   "Aholi punktlaridan tashqarida 1.1, 1.2, 1.9, 1.10, 1.21 va 1.23 belgilari takrorlanadi. Ikkinchi belgi yo‘lning xavfli qismi boshlanishiga kamida 50 metr qolganda o‘rnatiladi.",
+   "Agar qatnov qismida qisqa muddatli yo‘l ishlari olib borilayotgan bo‘lsa, 1.23 belgisi ish bajarilayotgan joyga 10 — 15 metr masofa yetmasdan (7.1.1 qo‘shimcha axborot belgisisiz) o‘rnatilishi mumkin.",
+   "1.3, 1.3.1 va 1.3.2 belgilari bevosita temir yo‘l kesishmalari oldida, eng yaqin relsdan 20 metrdan kam bo‘lmagan masofada o‘rnatiladi."
+  ],
+  "items": [
+   {
+    "code": "1.1",
+    "c": "Shlagbaumli temir yo‘l kesishmasi",
+    "d": ""
+   },
+   {
+    "code": "1.2",
+    "c": "Shlagbaumsiz temir yo‘l kesishmasi",
+    "d": ""
+   },
+   {
+    "code": "1.3.1",
+    "c": "Bir izli temir yo‘l",
+    "d": ""
+   },
+   {
+    "code": "1.3.2",
+    "c": "Ko‘p izli temir yo‘l",
+    "d": "1.3.1. — bir izli temir yo‘l, 1.3.2. — ikki va undan ortiq izli temir yo‘l belgilari shlagbaum bilan jihozlanmagan temir yo‘l kesishmasi oldida o‘rnatiladi."
+   },
+   {
+    "code": "1.4.1 — 1.4.6",
+    "c": "Temir yo‘l kesishmasiga yaqinlashuv",
+    "d": "Aholi punktlaridan tashqarida temir yo‘l kesishmasiga yaqinlashayotganlik haqida qo‘shimcha ogohlantirish beradi."
+   },
+   {
+    "code": "1.5",
+    "c": "Tramvay yo‘li bilan kesishuv",
+    "d": ""
+   },
+   {
+    "code": "1.6",
+    "c": "Teng ahamiyatli yo‘llar kesishuvi",
+    "d": ""
+   },
+   {
+    "code": "1.7",
+    "c": "Aylanma harakatlanish bilan kesishuv",
+    "d": ""
+   },
+   {
+    "code": "1.8",
+    "c": "Svetofor bilan tartibga solish",
+    "d": "Harakatlanish svetofor bilan tartibga solinadigan chorraha, piyodalar o‘tish joyi yoki yo‘l qismini bildiradi."
+   },
+   {
+    "code": "1.9",
+    "c": "Ko‘tarma ko‘prik",
+    "d": "Ko‘tarma ko‘prik yoki solda kesib o‘tish."
+   },
+   {
+    "code": "1.10",
+    "c": "Sohilga chiqish",
+    "d": "Daryo yoki suv havzasi qirg‘og‘iga chiqishni bildiradi."
+   },
+   {
+    "code": "1.11.1, 1.11.2",
+    "c": "Xavfli burilish",
+    "d": "1.11.1 — o‘ngga, 1.11.2 — chapga yo‘l belgilari yo‘lning kichik radiusli yoki ko‘rinishi cheklangan burilish joyini bildiradi."
+   },
+   {
+    "code": "1.12.1, 1.12.2",
+    "c": "Xavfli burilishlar",
+    "d": "1.12.1 — birinchi burilish o‘ngga, 1.12.2 — birinchi burilish chapga yo‘l belgilari yo‘lning xavfli burilishlari bo‘lgan qismini bildiradi."
+   },
+   {
+    "code": "1.13",
+    "c": "Tik nishablik",
+    "d": ""
+   },
+   {
+    "code": "1.14",
+    "c": "Tik balandlik",
+    "d": ""
+   },
+   {
+    "code": "1.15",
+    "c": "Sirpanchiq yo‘l",
+    "d": "Qatnov qismi o‘ta sirpanchiq bo‘lgan yo‘l qismi."
+   },
+   {
+    "code": "1.16",
+    "c": "Notekis yo‘l",
+    "d": "Qatnov qismi notekis bo‘lgan yo‘l (o‘nqir-cho‘nqir, o‘ydim-chuqur joylar, ko‘prikning yo‘lga notekis tutashuvi va shu kabilar) qismini bildiradi."
+   },
+   {
+    "code": "1.17",
+    "c": "Tosh otilishi xavfi",
+    "d": "Transport vositasining g‘ildiragi ostidan shag‘al, tosh va shunga o‘xshashlarning otilib chiqish ehtimoli bo‘lgan yo‘l qismini bildiradi."
+   },
+   {
+    "code": "1.18.1 — 1.18.3",
+    "c": "Yo‘lning torayishi",
+    "d": "1.18.1 — ikki tomonlama torayish; 1.18.2 — o‘ngga torayish va 1.18.3 — chapga torayishni bildiradi."
+   },
+   {
+    "code": "1.19",
+    "c": "Ikki tomonlama harakatlanish",
+    "d": "Yo‘lning (qatnov qismining) qarama-qarshi harakatlanish qismi boshlanishini bildiradi."
+   },
+   {
+    "code": "1.20",
+    "c": "Piyodalar o‘tish joyi",
+    "d": "5.16.1, 5.16.2, 5.48 belgilari va (yoki) 1.14.1 — 1.14.4, 1.29.1 — 1.29.3 yo‘l chiziqlari bilan belgilangan piyodalar o‘tish joyini bildiradi."
+   },
+   {
+    "code": "1.21",
+    "c": "Bolalar",
+    "d": "Bolalar muassasasi (maktablar, bolalarning dam olish maskanlari va shunga o‘xshashlar)ga yaqin yo‘lning qatnov qismidan bolalarning chiqib qolish ehtimolini bildiradi."
+   },
+   {
+    "code": "1.22",
+    "c": "Velosiped yo‘lkasi bilan kesishuv",
+    "d": ""
+   },
+   {
+    "code": "1.23",
+    "c": "Ta’mirlash ishlari",
+    "d": ""
+   },
+   {
+    "code": "1.24",
+    "c": "Mol haydab o‘tish",
+    "d": ""
+   },
+   {
+    "code": "1.25.1",
+    "c": "Yovvoyi hayvonlar",
+    "d": ""
+   },
+   {
+    "code": "1.25.2",
+    "c": "Pastlab uchuvchi qushlar",
+    "d": ""
+   },
+   {
+    "code": "1.25.3",
+    "c": "Kemiruvchi va sudralib yuruvchi hayvonlar",
+    "d": ""
+   },
+   {
+    "code": "1.26",
+    "c": "Toshlar tushishi",
+    "d": "Tosh ko‘chishi, surilishi va tushishi mumkin bo‘lgan yo‘l qismini bildiradi."
+   },
+   {
+    "code": "1.27",
+    "c": "Yonlama shamol",
+    "d": ""
+   },
+   {
+    "code": "1.28",
+    "c": "Pastlab uchuvchi samolyotlar",
+    "d": ""
+   },
+   {
+    "code": "1.29",
+    "c": "Tunnel",
+    "d": "Sun’iy ravishda yoritilmagan yoki kirish peshtog‘ining ko‘rinishi cheklangan tunnelni bildiradi."
+   },
+   {
+    "code": "1.30",
+    "c": "Boshqa xavf-xatarlar",
+    "d": "Ogohlantiruvchi belgilarda ko‘zda tutilmagan xavf-xatarlar bo‘lgan yo‘l qismini bildiradi."
+   },
+   {
+    "code": "1.31",
+    "c": "Sun’iy yo‘l notekisligi",
+    "d": "Yo‘lning sun’iy notekislik o‘rnatilgan qismiga yaqinlashayotganligi to‘g‘risida ogohlantiradi. Transport vositasining harakatlanish tezligini majburiy tarzda kamaytirish uchun qo‘llaniladi."
+   },
+   {
+    "code": "1.31.1, 1.31.2",
+    "c": "Burilishning yo‘nalishi",
+    "d": "Kichik radiusli, ko‘rinishi cheklangan yo‘lda harakatlanish yo‘nalishini va yo‘lning ta’mirlanayotgan qismini aylanib o‘tish yo‘nalishini bildiradi."
+   },
+   {
+    "code": "1.31.3",
+    "c": "Burilishning yo‘nalishi",
+    "d": "T-simon chorrahada yoki yo‘l ayrilishlarida harakatlanish yo‘nalishini, ta’mirlanayotgan yo‘l qismini aylanib o‘tish yo‘nalishini bildiradi."
+   },
+   {
+    "code": "1.32",
+    "c": "Tirbandlik",
+    "d": "Ushbu yo‘l belgisi vaqtinchalik yoki tasviri o‘zgaradigan holatda tirbandlik hosil bo‘lgan yo‘l yoki chorrahaga kirish oldidan yo‘lni yoki chorrahani aylanib o‘tish imkoniyati bo‘lgan joyga o‘rnatiladi."
+   },
+   {
+    "code": "1.33",
+    "c": "Qatnov qismi kesishmasi hududi",
+    "d": "1. 30 yotiq chizig‘i bilan belgilangan chorrahaga yaqinlashayotganligini anglatib, oldinda tirbandlik yuzaga kelganligi tufayli majburiy to‘xtab, ko‘ndalang yo‘nalishdagi transport vositalarining harakatlanishiga to‘sqinlik tug‘diradigan bo‘lsa, chorrahaga kirish, agar to‘xtash chizig‘i yoki 5.33 yo‘l belgisidan o‘tib bo‘lgan haydovchiga esa qatnov qismlari kesishmasiga kirishni taqiqlanishini bildiradi."
+   },
+   {
+    "code": "1.34",
+    "c": "Diqqat, boshqariladigan to‘siq",
+    "d": "Ushbu yo‘l belgisi boshqariladigan to‘suvchi qurilmasiga yetmasdan o‘rnatiladi va transport vositalari haydovchilarini oldinda to‘suvchi qurilma borligi haqida ogohlantiradi."
+   },
+   {
+    "code": "1.35",
+    "c": "Piyodalarning yo‘l yoqasidan yurishi mumkin bo‘lgan hudud",
+    "d": ""
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "c": "Imtiyoz belgilari",
+  "desc": "Imtiyoz belgilari — chorrahalarda, qatnov qismlari kesishgan joylarda, yo‘lning tor qismlarida harakatlanish navbatini belgilaydi.",
+  "notes": [],
+  "items": [
+   {
+    "code": "2.1",
+    "c": "Asosiy yo‘l",
+    "d": "Harakat tartibga solinmagan chorrahalarda oldin o‘tish huquqini beradi. Belgi asosiy yo‘l boshiga va chorrahalarning bevosita oldiga o‘rnatiladi."
+   },
+   {
+    "code": "2.2",
+    "c": "Asosiy yo‘lning oxiri",
+    "d": ""
+   },
+   {
+    "code": "2.3.1",
+    "c": "Ikkinchi darajali yo‘l bilan kesishuv",
+    "d": ""
+   },
+   {
+    "code": "2.3.2, 2.3.3",
+    "c": "Ikkinchi darajali yo‘l bilan tutashuv",
+    "d": "2.3.2 — tutashuv o‘ngdan, 2.3.3 — tutashuv chapdan. 2.3.1 — 2.3.3 yo‘l belgilari aholi punktlarida kesishmagacha 50 — 100 metr masofada, aholi punktlaridan tashqarida esa 150 — 300 metr masofada o‘rnatiladi."
+   },
+   {
+    "code": "2.4",
+    "c": "Yo‘l bering!",
+    "d": "Haydovchi kesib o‘tilayotgan yo‘ldan, 7.13 qo‘shimcha-axborot belgisi bo‘lganda esa asosiy yo‘ldan harakatlanayotgan transport vositasiga yo‘l berishi kerak."
+   },
+   {
+    "code": "2.5",
+    "c": "To‘xtamasdan harakatlanish taqiqlangan",
+    "d": "To‘xtash chizig‘i oldida, agar u bo‘lmasa, kesib o‘tiladigan qatnov qismining chetida to‘xtamasdan harakatlanish taqiqlanadi. Haydovchi kesib o‘tilayotgan yo‘ldan, 7.13 qo‘shimcha-axborot belgisi bo‘lganda esa asosiy yo‘ldan harakatlanayotgan transport vositalariga yo‘l berishi kerak. Bu belgi temir yo‘l kesishmasi yoki karantin maskanidan oldin o‘rnatilishi mumkin. Bunday hollarda haydovchi to‘xtash chizig‘i oldida, u bo‘lmasa, belgi oldida to‘xtashi kerak."
+   },
+   {
+    "code": "2.6",
+    "c": "Ro‘para harakatlanishning ustunligi",
+    "d": "Qarama-qarshi harakatlanishni qiyinlashtiradigan hollarda yo‘lning tor qismiga kirish taqiqlanadi. Haydovchi yo‘lning tor qismida bo‘lgan yoki ro‘paradan unga yaqin bo‘lgan transport vositasiga yo‘l berishi kerak."
+   },
+   {
+    "code": "2.7",
+    "c": "Ro‘paradagi harakatlanishga nisbatan imtiyoz",
+    "d": "Yo‘lning tor qismida harakatlanishda haydovchi ro‘paradan kelayotgan transport vositasiga nisbatan imtiyozga egaligini bildiradi."
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "c": "Taqiqlovchi belgilar",
+  "desc": "Taqiqlovchi belgilar yo‘l harakatiga ayrim taqiqlar, muayyan cheklovlar kiritadi yoki ularni bekor qiladi.",
+  "notes": [
+   "3.4. yo‘l belgisi bortlariga qiya oq chiziq tortilgan yoki odamlarni tashish uchun mo‘ljallangan yuk avtomobillarining harakatlanishini taqiqlamaydi.",
+   "3.29 va 3.30 belgilari qatnov qismining qarama-qarshi tomonlarida bir vaqtda o‘rnatilganda, qatnov qismining har ikkala tomonida soat 19:00 dan 21:00 gacha to‘xtab turishga ruxsat etiladi (joyini o‘zgartirish vaqti).",
+   "3.35 belgisi ekologik zona hududiga kirishdan 150 — 300 metr oldin o‘rnatiladi.",
+   "3.1 — 3.3, 3.18.1, 3.18.2, 3.19, 3.27 belgilarga amal qilish yo‘nalishli transport vositalariga, 3.2 — 3.8 belgilari ta’sir oralig‘ida joylashgan korxonalarga xizmat ko‘rsatuvchi transport vositalariga, shuningdek, ushbu belgilar ta’sir oralig‘ida yashovchi yoki ishlovchi fuqarolarga xizmat qiluvchi yoki ularga tegishli bo‘lgan transport vositalariga ta’sir qilmaydi. Bunday hollarda transport vositalari belgilangan joyga yaqin chorrahadan kirib yoki chiqib ketishlari kerak.",
+   "3.27. belgisi yo‘nalishsiz yengil taksilarga yo‘lovchilarni tushurish-chiqarish (yuklarni ortish-tushurish) vaqtida ta’sir qilmaydi;",
+   "Ushbu Qoidalarning 176-bandiga binoan «Nogiron» tanish belgisi bilan belgilangan avtomobillar, mototsikllar, elektromototsikllar, mopedlar va skuterlarni, shuningdek, kichik hajmdagi mototransport vositalarini boshqarayotgan nogiron haydovchilar 3.2, 3.3 va 3.28 belgilari talablaridan chetga chiqishlari mumkin. 7.18 belgi bo‘lganda 3.27 belgisining ta’sir doirasida to‘xtashga ruxsat etiladi.",
+   "3.28 — 3.30 belgilarining taksometri ishlab turgan taksilarga taalluqli emas.",
+   "3.18.1 va 3.18.2 belgilari qatnov qismlarining qaysi kesishmasi oldiga o‘rnatilsa, shu kesishmaga tatbiq etiladi.",
+   "3.16, 3.20, 3.22, 3.24, 3.26 — 3.30 belgilarining ta’siri belgi o‘rnatilgan joydan keyingi eng yaqin chorrahagacha, ular bo‘lmaganda — aholi punktining oxirigacha ta’siri qiladi.",
+   "Yondosh hududlardan yo‘lga chiqish joylarida yoki yo‘lning dala, o‘rmon yo‘llari va boshqa doimiy harakatlanish, o‘tib ketish uchun mo‘ljallanmagan yo‘llar bilan kesishgan (tutashgan) joylarida, ularning oldida tegishli belgilar o‘rnatilmagan bo‘lsa, bu belgilarning ta’siri yo‘qolmaydi.",
+   "Aholi punktlariga yetmasdan o‘rnatilgan 3.24 belgisining ta’siri 5.22 belgisigacha kuchini saqlaydi.",
+   "Belgilarning ta’sir doirasi aniqlashtirilishi mumkin:",
+   "3.16 va 3.26 belgilari uchun 7.2.1 qo‘shimcha axborot belgisi bilan;",
+   "3.20, 3.22, 3.24 belgilari 3.21, 3.23, 3.25 belgilari va 7.2.1 qo‘shimcha axborot belgisi orqali;",
+   "3.24 belgisining ta’sir oralig‘i undan keyin boshqa eng yuqori harakatlanish tezligi ko‘rsatilgan 3.24 belgisini o‘rnatish bilan;",
+   "3.27 — 3.30 belgilarining amal qilish oralig‘i oxiriga 3.27 — 3.30 belgilari 7.2.3 qo‘shimcha axborot belgisi bilan birga takror o‘rnatiladi yoki 7.2.2 qo‘shimcha axborot belgisi bilan qo‘llaniladi.",
+   "3.27 belgisi 1.4 yotiq chizig‘i bilan birgalikda, 3.28 belgisi esa 1.10 yotiq chizig‘i bilan birgalikda qo‘llanishi mumkin, bunda belgilarning ta’sir hududi yo‘l chizig‘i uzunligi bilan aniqlanadi.",
+   "3.10, 3.27 — 3.30 belgilari yo‘lning qaysi tomonida o‘rnatilgan bo‘lsa, ularning ta’siri faqat o‘sha tomonga amal qilinadi."
+  ],
+  "items": [
+   {
+    "code": "3.1",
+    "c": "Kirish taqiqlangan",
+    "d": "Barcha transport vositalarining kirishi taqiqlanishini bildiradi."
+   },
+   {
+    "code": "3.2",
+    "c": "Harakatlanish taqiqlangan",
+    "d": "Barcha transport vositalarining harakatlanishi taqiqlanishini bildiradi."
+   },
+   {
+    "code": "3.3",
+    "c": "Mexanik transport vositalarining harakatlanishi taqiqlangan",
+    "d": ""
+   },
+   {
+    "code": "3.4",
+    "c": "Yuk avtomobillarining harakatlanishi taqiqlangan",
+    "d": "Ruxsat etilgan to‘liq vazni 3,5 tonnadan (agar vazni belgida ko‘rsatilmagan bo‘lsa) yoki ruxsat etilgan to‘liq vazni belgida ko‘rsatilgandan ortiq bo‘lgan yuk avtomobillari va transport vositalari tarkiblarining, shuningdek traktorlar, o‘ziyurar uskunalarning harakatlanishi taqiqlanadi."
+   },
+   {
+    "code": "3.5",
+    "c": "Mototsikl va elektromototsikllar harakatlanishi taqiqlangan",
+    "d": ""
+   },
+   {
+    "code": "3.5.1",
+    "c": "Skuter va mopedlar, shuningdek, kichik hajmdagi mototransport vositalarining harakatlanishi taqiqlangan",
+    "d": ""
+   },
+   {
+    "code": "3.6",
+    "c": "Traktorlar harakatlanishi taqiqlangan",
+    "d": "Traktorlar va o‘ziyurar uskunalarning harakatlanishi taqiqlanadi."
+   },
+   {
+    "code": "3.7",
+    "c": "Tirkama bilan harakatlanish taqiqlangan",
+    "d": "Yuk avtomobillari va traktorlarning barcha turdagi tirkamalar bilan harakatlanishi, shuningdek, mexanik transport vositalarini shatakka olish taqiqlanadi."
+   },
+   {
+    "code": "3.8",
+    "c": "Ot-arava harakatlanishi taqiqlangan",
+    "d": "Ot-arava (chana), otliqlar, yuk ortilgan hayvonlarning harakatlanishi, shuningdek, chorva (poda) haydab o‘tish taqiqlanadi."
+   },
+   {
+    "code": "3.9",
+    "c": "Velosipedda harakatlanish taqiqlangan",
+    "d": "Velosipedda va mopedda harakatlanish taqiqlanadi."
+   },
+   {
+    "code": "3.10",
+    "c": "Piyodaning harakatlanishi taqiqlangan",
+    "d": ""
+   },
+   {
+    "code": "3.11",
+    "c": "Vazn cheklangan",
+    "d": "Haqiqiy umumiy vazni belgida ko‘rsatilganidan ortiq bo‘lgan transport vositalarining, shuningdek, transport vositalari tarkiblarining harakatlanishi taqiqlanadi."
+   },
+   {
+    "code": "3.12",
+    "c": "O‘qqa tushadigan og‘irlik cheklangan",
+    "d": "Har qanday o‘qiga tushadigan haqiqiy og‘irlik belgida ko‘rsatilganidan ortiq bo‘lgan transport vositalarining harakatlanishi taqiqlanadi."
+   },
+   {
+    "code": "3.13",
+    "c": "Cheklangan balandlik",
+    "d": "Gabarit balandligi (yuk bilan yoki yuksiz) belgida ko‘rsatilgandan ortiq bo‘lgan transport vositalarining harakatlanishi taqiqlanadi."
+   },
+   {
+    "code": "3.14",
+    "c": "Cheklangan kenglik",
+    "d": "Gabarit kengligi (yuk bilan yoki yuksiz) belgida ko‘rsatilganidan ortiq bo‘lgan transport vositalarining harakatlanishi taqiqlanadi."
+   },
+   {
+    "code": "3.15",
+    "c": "Cheklangan uzunlik",
+    "d": "Gabarit uzunligi (yuk bilan yoki yuksiz) belgida ko‘rsatilganidan ortiq bo‘lgan transport vositalari (transport vositalari tarkiblari)ning harakatlanishi taqiqlanadi."
+   },
+   {
+    "code": "3.16",
+    "c": "Eng kam oraliq",
+    "d": "Belgida ko‘rsatilganidan kam bo‘ylama oraliq masofada harakatlanish taqiqlanadi."
+   },
+   {
+    "code": "3.17.1",
+    "c": "Bojxona",
+    "d": "Bojxona (nazorat punkti) oldida to‘xtamasdan o‘tib ketish taqiqlanadi."
+   },
+   {
+    "code": "3.17.2",
+    "c": "Xavf-xatar",
+    "d": "Yo‘l-transport hodisasi, avariya, yong‘in yoki boshqa xavf-xatar vaziyatlar tufayli, istisnosiz, barcha transport vositalarining bundan keyin harakatlanishi taqiqlanadi."
+   },
+   {
+    "code": "3.17.3",
+    "c": "Nazorat joyi",
+    "d": "Transport vositalarining tekshirib o‘tkazilishi majburiy bo‘lgan vaqtincha yoki doimiy nazorat punktlarida o‘rnatiladi. Ushbu yo‘l belgisi 2.5 yo‘l belgisi bilan birga o‘rnatilishi mumkin."
+   },
+   {
+    "code": "3.18.1",
+    "c": "O‘ngga burilish taqiqlangan",
+    "d": ""
+   },
+   {
+    "code": "3.18.2",
+    "c": "Chapga burilish taqiqlanadi",
+    "d": ""
+   },
+   {
+    "code": "3.19",
+    "c": "Qayrilish taqiqlangan",
+    "d": ""
+   },
+   {
+    "code": "3.20",
+    "c": "Quvib o‘tish taqiqlangan",
+    "d": "Soatiga 40 km dan kam tezlikda harakatlanayotgan yakka transport vositasidan boshqa transport vositalarini quvib o‘tish taqiqlanishini bildiradi."
+   },
+   {
+    "code": "3.21",
+    "c": "Quvib o‘tish taqiqlangan hududning oxiri",
+    "d": ""
+   },
+   {
+    "code": "3.22",
+    "c": "Yuk avtomobillarida quvib o‘tish taqiqlangan",
+    "d": "To‘liq vazni 3,5 tonnadan ortiq bo‘lgan yuk avtomobillarida barcha transport vositalarini quvib o‘tish taqiqlanishini bildiradi (soatiga 40 km dan kam tezlikda harakatlanayotgan transport vositasi, traktor, ot-arava, velosiped bundan mustasno)."
+   },
+   {
+    "code": "3.23",
+    "c": "Yuk avtomobillarida quvib o‘tish taqiqlangan hududning oxiri",
+    "d": ""
+   },
+   {
+    "code": "3.24",
+    "c": "Yuqori tezlik cheklangan",
+    "d": "Belgida ko‘rsatilganidan ortiq tezlikda (km/s) harakatlanish taqiqlanishini bildiradi."
+   },
+   {
+    "code": "3.25",
+    "c": "Yuqori tezlik cheklangan hududning oxiri",
+    "d": ""
+   },
+   {
+    "code": "3.26",
+    "c": "Tovush moslamalaridan foydalanish taqiqlangan",
+    "d": "Yo‘l transport hodisasining oldini olish hollaridan boshqa vaziyatlarda tovush moslamasidan foydalanish taqiqlanadi."
+   },
+   {
+    "code": "3.27",
+    "c": "To‘xtash taqiqlangan",
+    "d": "Transport vositalarining to‘xtashi va to‘xtab turishi taqiqlanadi (xizmat vazifasini bajarayotgan xodimga biriktirilgan ko‘k yoki qizil yoxud ko‘k va qizil rangli yaltiroq mayoqchasi bilan jihozlangan hamda maxsus rangli bo‘yoq sxemalar va yozuvlar bilan belgilangan transport vositalari bundan mustasno)."
+   },
+   {
+    "code": "3.28",
+    "c": "To‘xtab turish taqiqlangan",
+    "d": "Transport vositalarining to‘xtab turishi taqiqlanadi (xizmat vazifasini bajarayotgan xodimga biriktirilgan ko‘k yoki qizil yoxud ko‘k va qizil rangli yaltiroq mayoqchasi bilan jihozlangan hamda maxsus rangli bo‘yoq sxemalar va yozuvlar bilan belgilangan transport vositalari bundan mustasno)."
+   },
+   {
+    "code": "3.29",
+    "c": "Oyning toq kunlarida to‘xtab turish taqiqlangan",
+    "d": "(xizmat vazifasini bajarayotgan xodimga biriktirilgan ko‘k yoki qizil yoxud ko‘k va qizil rangli yaltiroq mayoqchasi bilan jihozlangan hamda maxsus rangli bo‘yoq sxemalar va yozuvlar bilan belgilangan transport vositalari bundan mustasno)."
+   },
+   {
+    "code": "3.30",
+    "c": "Oyning juft kunlarida to‘xtab turish taqiqlangan",
+    "d": "(xizmat vazifasini bajarayotgan xodimga biriktirilgan ko‘k yoki qizil yoxud ko‘k va qizil rangli yaltiroq mayoqchasi bilan jihozlangan hamda maxsus rangli bo‘yoq sxemalar va yozuvlar bilan belgilangan transport vositalari bundan mustasno)."
+   },
+   {
+    "code": "3.31",
+    "c": "Barcha cheklovlarning oxiri",
+    "d": "3.16, 3.20, 3.22, 3.24, 3.26 — 3.30 belgilaridan bir nechtasiga bir vaqtda amal qiladigan hududlarning oxiri."
+   },
+   {
+    "code": "3.32",
+    "c": "Xavfli yuk tashiyotgan transport vositasining harakati taqiqlangan",
+    "d": ""
+   },
+   {
+    "code": "3.33",
+    "c": "Portlovchi va tez alangalanuvchi yukni tashiyotgan transport vositasining harakati taqiqlangan",
+    "d": ""
+   },
+   {
+    "code": "3.34",
+    "c": "Individual harakatlanish vositalarini boshqarish taqiqlangan",
+    "d": ""
+   },
+   {
+    "code": "3.35",
+    "c": "Ekologik zona hududida «o‘rta» va «zararli» ekologik toifalarga ega avtotransport vositalari harakatlanishi taqiqlangan",
+    "d": ""
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "c": "Buyuruvchi belgilar",
+  "desc": "Buyuruvchi belgilar muayyan harakatlanish tartibini belgilaydi yoki bekor qiladi.",
+  "notes": [
+   "4.1.1 — 4.1.6 belgilarining ta’siri yo‘nalishli transport vositalariga joriy qilinmaydi.",
+   "4.1.1 — 4.1.6 yo‘l belgilari qatnov qismlarining qaysi kesishmasidan oldin o‘rnatilsa, belgining ta’siri shu kesishmaga joriy qilinadi.",
+   "Yo‘lning qismi boshlanishida o‘rnatilgan 4.1.1 belgisining ta’siri yaqin chorrahagacha joriy qilinadi. Belgi o‘ng tomonda joylashgan hovlilarga va yo‘lga yondosh boshqa hududlarga burilishni taqiqlamaydi."
+  ],
+  "items": [
+   {
+    "code": "4.1.1",
+    "c": "Harakatlanish to‘g‘riga",
+    "d": ""
+   },
+   {
+    "code": "4.1.2",
+    "c": "Harakatlanish o‘ngga",
+    "d": ""
+   },
+   {
+    "code": "4.1.3",
+    "c": "Harakatlanish chapga",
+    "d": ""
+   },
+   {
+    "code": "4.1.4",
+    "c": "Harakatlanish to‘g‘riga yoki o‘ngga",
+    "d": ""
+   },
+   {
+    "code": "4.1.5",
+    "c": "Harakatlanish to‘g‘riga yoki chapga",
+    "d": ""
+   },
+   {
+    "code": "4.1.6",
+    "c": "Harakatlanish o‘ngga yoki chapga",
+    "d": "Faqat belgilarda ko‘rsatilgan ko‘rsatkichlar yo‘nalishlarida harakatlanishga ruxsat etiladi. Chapga burilishga ruxsat beruvchi belgilar qayrilib olishga ham ruxsat beradi. (Muayyan kesishmada talab etilgan harakatlanish yo‘nalishiga tegishli ko‘rsatkichlarning shakli tushirilgan 4.1.1 — 4.1.6 belgilarini qo‘llash mumkin)."
+   },
+   {
+    "code": "4.2.1",
+    "c": "To‘siqni chapdan aylanib o‘tish",
+    "d": ""
+   },
+   {
+    "code": "4.2.2",
+    "c": "To‘siqni o‘ngdan aylanib o‘tish",
+    "d": "Faqat ko‘rsatkich ko‘rsatgan tomondan aylanib o‘tish ruxsat etiladi."
+   },
+   {
+    "code": "4.2.3",
+    "c": "To‘siqni o‘ngdan yoki chapdan aylanib o‘tish",
+    "d": "Har tomonidan aylanib o‘tish ruxsat etiladi."
+   },
+   {
+    "code": "4.3",
+    "c": "Aylanma harakatlanish",
+    "d": "Ko‘rsatkichlar yo‘nalishlarida harakatlanish ruxsat etiladi."
+   },
+   {
+    "code": "4.4",
+    "c": "Yengil avtomobillar harakati",
+    "d": "Yengil avtomobillar, avtobus, mototsikllar, mopedlar, skuterlar, kichik hajmdagi mototransport vositalari, belgilangan yo‘nalishli transport vositalari va ruxsat etilgan to‘liq vazni 3,5 tonnadan oshmaydigan yuk avtomobillari harakatlanishiga ruxsat etilishini bildiradi. Belgining ta’sir oralig‘ida yashovchi va ishlovchi fuqarolarga tegishli, ularga va korxonalarga xizmat ko‘rsatuvchi transport vositalariga bu belgi tatbiq etilmaydi. Bunday hollarda transport vositalari belgilangan joyga eng yaqin chorrahadan kirib yoki chiqib ketishlari kerak."
+   },
+   {
+    "code": "4.5",
+    "c": "Velosiped yo‘lkasi",
+    "d": "Faqat velosiped va individual harakatlanish vositalarida harakatlanishga ruxsat etilishini bildiradi. Trotuar yoki piyodalar yo‘lkasi bo‘lmasa, velosiped yo‘lkasidan piyodalar ham yurishlari mumkin."
+   },
+   {
+    "code": "4.6",
+    "c": "Piyodalar yo‘lkasi",
+    "d": "Faqat piyodalar yurishiga ruxsat etiladi."
+   },
+   {
+    "code": "4.6.1",
+    "c": "Piyodalar, velosipedchilar va individual harakatlanish vositalarining birgalikdagi harakati tashkil etilgan yo‘lak",
+    "d": ""
+   },
+   {
+    "code": "4.6.2",
+    "c": "Piyodalar, velosipedchilar va individual harakatlanish vositalarining birgalikdagi harakati tashkil etilgan yo‘lakning oxiri",
+    "d": ""
+   },
+   {
+    "code": "4.6.3",
+    "c": "Piyodalar, velosipedchilar va individual harakatlanish vositalarining harakati alohida tashkil etilgan yo‘lak",
+    "d": "1.1, 1.25 va 1.26 yotiq yo‘l chizig‘i yordamida, konstruktiv tarzda yoxud boshqa usulda piyodalar va velosipedchilarning harakati ajratilgan piyodalar va velosipedchilar yo‘lagi."
+   },
+   {
+    "code": "4.6.4",
+    "c": "Piyodalar, velosipedchilar va individual harakatlanish vositalarining harakati alohida tashkil etilgan yo‘lakning oxiri",
+    "d": ""
+   },
+   {
+    "code": "4.6.5",
+    "c": "Piyodalar, velosipedchilar va individual harakatlanish vositalarining harakati alohida tashkil etilgan yo‘lak",
+    "d": "1.1, 1.25 va 1.26 yotiq yo‘l chizig‘i yordamida, konstruktiv tarzda yoxud boshqa usulda Piyodalar, velosipedchilar va individual harakatlanish vositalarining harakati ajratilgan piyodalar va velosipedchilar yo‘lagi."
+   },
+   {
+    "code": "4.6.6",
+    "c": "Piyodalar, velosipedchilar va individual harakatlanish vositalarining harakati alohida tashkil etilgan yo‘lakning oxiri",
+    "d": ""
+   },
+   {
+    "code": "4.7",
+    "c": "Eng kam tezlik",
+    "d": "Faqat belgida ko‘rsatilgan yoki undan yuqori tezlikda (km/soat) harakatlanishga ruxsat etilishini bildiradi."
+   },
+   {
+    "code": "4.8",
+    "c": "Eng kam tezlik belgilangan yo‘lning oxiri",
+    "d": ""
+   },
+   {
+    "code": "4.9.1, 4.9.2, 4.9.3",
+    "c": "Xavfli yuk tashiyotgan transport vositalarining harakat yo‘nalishi",
+    "d": "«Xavfli yuk» tanish belgisi bilan jihozlangan transport vositalarining harakatiga yo‘l belgisida ko‘rsatilgan yo‘nalishlarda ruxsat beriladi: 4.9.1 — to‘g‘riga, 4.9.2 — chapga, 4.9.3 — o‘ngga."
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "c": "Axborot-ko‘rsatgich belgilari",
+  "desc": "Axborot-ko‘rsatgich belgilari ma’lum harakat tartiblarini kiritadi yoki ularni bekor qiladi hamda aholi punktlari va boshqa manzillarning joylashuvi haqida ma’lumot beradi.",
+  "notes": [
+   "5.8.7 va 5.8.8 belgilari yo‘nalishlar soniga ko‘ra to‘rt va undan ortiq tasmali yo‘llarga ham tatbiq etilishi mumkin. Tasviri almashadigan 5.8.7, 5.8.8 belgilari yordamida reversiv harakat tashkil etilishi mumkin."
+  ],
+  "items": [
+   {
+    "code": "5.1",
+    "c": "Avtomagistral",
+    "d": "Yo‘l harakati qoidalarining avtomagistrallarda harakatlanish tartibi o‘rnatilgan yo‘lni bildiradi."
+   },
+   {
+    "code": "5.2",
+    "c": "Avtomagistralning oxiri",
+    "d": ""
+   },
+   {
+    "code": "5.3",
+    "c": "Avtomobillar uchun mo‘ljallangan yo‘l",
+    "d": "Faqat avtomobillar, avtobus hamda mototsikllar, elektromototsiklar, mopedlar va skuterlarning, kichik hajmdagi mototransport vositalarining harakatlanishi uchun mo‘ljallangan yo‘lni bildiradi."
+   },
+   {
+    "code": "5.4",
+    "c": "Avtomobillar uchun mo‘ljallangan yo‘lning oxiri",
+    "d": ""
+   },
+   {
+    "code": "5.5",
+    "c": "Bir tomonlama harakatli yo‘l",
+    "d": "Transport vositalari butun kenglik bo‘yicha bir yo‘nalishda harakatlanadigan yo‘l yoki qatnov qismi."
+   },
+   {
+    "code": "5.6",
+    "c": "Bir tomonlama harakatli yo‘lning oxiri",
+    "d": ""
+   },
+   {
+    "code": "5.7.1, 5.7.2",
+    "c": "Bir tomonlama harakatli yo‘lga chiqish",
+    "d": "Harakatlanish bir tomonlama bo‘lgan yo‘lga yoki qatnov qismiga chiqish."
+   },
+   {
+    "code": "5.8.1",
+    "c": "Tasmalar bo‘yicha harakat yo‘nalishi",
+    "d": "Tasmalar soni va har biri bo‘yicha ruxsat etilgan harakatlanish yo‘nalishlari. Boshqa yo‘nalishlar bo‘yicha harakatlanish taqiqlanadi."
+   },
+   {
+    "code": "5.8.2",
+    "c": "Tasma bo‘yicha harakatlanish yo‘nalishi",
+    "d": "Tasma bo‘yicha ruxsat etilgan harakatlanish yo‘nalishi. Boshqa yo‘nalishlar bo‘yicha harakatlanish taqiqlanadi. Yo‘lning chetki chap bo‘lagidan chapga burilishga ruxsat beruvchi 5.8.1 va 5.8.2 belgilari shu tasmadan qayrilishga ham ruxsat beradi. Chorrahadan oldin o‘rnatilgan 5.8.1 va 5.8.2 belgilarining ta’siri, agar shu turkumdagi boshqa belgilar o‘rnatilmagan bo‘lsa, butun chorrahaga tatbiq etiladi."
+   },
+   {
+    "code": "5.8.3",
+    "c": "Tasmaning boshlanishi",
+    "d": "Yo‘lning sekinlashish bo‘lagi yoki balandlikka ko‘tarilishdagi qo‘shimcha tasmaning boshlanish qismi. Agar belgiga 4.7 «Eng kam tezlik» belgisining tasviri tushgan bo‘lsa, ko‘rsatilgan yoki undan kattaroq tezlikda harakatlana olmaydigan transport vositasining haydovchisi asosiy tasmadan qo‘shimcha tasmaga qayta tizilishi kerak."
+   },
+   {
+    "code": "5.8.4",
+    "c": "Tasmaning boshlanishi",
+    "d": "Uch tasmali yo‘llarda shu yo‘nalishda harakatlanish uchun mo‘ljallangan o‘rta tasma qismining boshlanishi."
+   },
+   {
+    "code": "5.8.5",
+    "c": "Tasma oxiri",
+    "d": "Balandlikka ko‘tarilishdagi qo‘shimcha tasmaning yoki tezlanish tasmaning oxirini bildiradi."
+   },
+   {
+    "code": "5.8.6",
+    "c": "Tasma oxiri",
+    "d": "Uch tasmali yo‘llarda shu yo‘nalishda harakatlanish uchun mo‘ljallangan o‘rta tasma qismining oxirini bildiradi."
+   },
+   {
+    "code": "5.8.7, 5.8.8",
+    "c": "Tasmalar bo‘yicha harakatlanish yo‘nalishi",
+    "d": "Agar 5.8.7 belgisida biror transport vositasining harakatlanishini taqiqlovchi belgi tasvirlangan bo‘lsa, unda bu tur transport vositasining tegishli tasmada harakatlanishi taqiqlanishini bildiradi."
+   },
+   {
+    "code": "5.9",
+    "c": "Yo‘nalishli transport vositalari uchun mo‘ljallangan tasma",
+    "d": "Transport vositalari yo‘nalishida harakatlanadigan yo‘nalishli transport vositalari uchun mo‘ljallangan tasmani bildiradi. Belgi qaysi tasma ustida joylashgan bo‘lsa, shu tasmaga tatbiq etiladi. Yo‘lning o‘ng tomoniga o‘rnatilgan belgining ta’siri o‘ng tasmaga tatbiq etiladi."
+   },
+   {
+    "code": "5.10.1",
+    "c": "Yo‘nalishli transport vositalari uchun alohida ajratilgan tasmasi bor yo‘l",
+    "d": "Yo‘nalishli transport vositalarining umumiy oqimga qarshi harakatlanishi uchun ajratilgan tasmani bildiradi."
+   },
+   {
+    "code": "5.10.2, 5.10.3",
+    "c": "Yo‘nalishli transport vositalari uchun alohida ajratilgan tasmasi bor yo‘lga chiqish",
+    "d": ""
+   },
+   {
+    "code": "5.10.4",
+    "c": "Yo‘nalishli transport vositalari uchun alohida ajratilgan tasmasi bor yo‘lning oxiri",
+    "d": ""
+   },
+   {
+    "code": "5.11.1",
+    "c": "Qayrilib olish joyi",
+    "d": "Chapga burilish taqiqlanadi."
+   },
+   {
+    "code": "5.11.2",
+    "c": "Qayrilib olish oralig‘i",
+    "d": "Qayrilib olish oralig‘ining uzunligini bildiradi. Chapga burilish taqiqlanadi."
+   },
+   {
+    "code": "5.12",
+    "c": "Avtobus va (yoki) trolleybus to‘xtash joyi",
+    "d": ""
+   },
+   {
+    "code": "5.13",
+    "c": "Tramvay to‘xtash joyi",
+    "d": ""
+   },
+   {
+    "code": "5.14",
+    "c": "Yo‘nalishsiz taksilar to‘xtab turish joyi",
+    "d": ""
+   },
+   {
+    "code": "5.15",
+    "c": "To‘xtab turish joyi",
+    "d": ""
+   },
+   {
+    "code": "5.15.1",
+    "c": "Pullik to‘xtab turish joyi",
+    "d": ""
+   },
+   {
+    "code": "5.15.2",
+    "c": "Yer usti avtomobil qo‘yish joyi",
+    "d": ""
+   },
+   {
+    "code": "5.15.3",
+    "c": "Yer osti avtomobil qo‘yish joyi",
+    "d": ""
+   },
+   {
+    "code": "5.15.4",
+    "c": "Elektr quvvatlashli avtomobil qo‘yish joyi",
+    "d": ""
+   },
+   {
+    "code": "5.16.1, 5.16.2",
+    "c": "Piyodalar o‘tish joyi",
+    "d": "O‘tish joyi oldida 1.14.1-1.14.2 yotiq chizig‘i bo‘lmaganda 5.16.2 belgisi yo‘ldan o‘ng tomonga o‘tish joyining old chegarasiga, 5.16.1 belgisi esa chap tomonga o‘tish joyining orqa chegarasiga o‘rnatiladi."
+   },
+   {
+    "code": "5.17.1, 5.17.2",
+    "c": "Piyodalarning yer ostidan o‘tish joyi",
+    "d": ""
+   },
+   {
+    "code": "5.17.3, 5.17.4",
+    "c": "Piyodalarning yer ustidan o‘tish joyi",
+    "d": ""
+   },
+   {
+    "code": "5.18",
+    "c": "Tavsiya etilgan tezlik",
+    "d": "Yo‘lning shu qismida tavsiya etilgan harakatlanish tezligini bildiradi. Belgiga eng yaqin chorrahagacha amal qilinadi. 5.18 belgisi ogohlantiruvchi belgi bilan birga qo‘llansa, uning ta’sir oralig‘i xavfli qismning uzunligi bilan aniqlanadi. 5.48 yo‘l belgisi o‘rnatilgan ko‘cha va yo‘llarda o‘rnatilishi lozimligini bildiradi."
+   },
+   {
+    "code": "5.19.1 — 5.19.4",
+    "c": "Oxiri berk yo‘l",
+    "d": "Yo‘lning ko‘rsatilgan yo‘nalishda oxiri berkligini bildiradi."
+   },
+   {
+    "code": "5.20.1, 5.20.2",
+    "c": "Yo‘nalishlarning dastlabki ko‘rsatkichi",
+    "d": "Belgida ko‘rsatilgan aholi punkti va boshqa manzillarga harakatlanish yo‘nalishini bildiradi. Belgida 5.29.1 belgisining hamda avtomagistral, aeroport va boshqa ramziy belgilar tasviri tushirilgan bo‘lishi mumkin. 5.20.1 belgisida harakatlanish tartibining xususiyatlari to‘g‘risida axborot beruvchi boshqa belgilarning tasviri ham tushgan bo‘lishi mumkin. 5.20.1 belgisining past qismida belgi o‘rnatilgan joydan chorrahagacha bo‘lgan masofa ko‘rsatiladi. 5.20.1 belgisi yo‘lning 3.11 — 3.15 taqiqlovchi belgilaridan biri o‘rnatilgan qismlarini aylanib o‘tish yo‘nalishini ko‘rsatish uchun ham qo‘llaniladi."
+   },
+   {
+    "code": "5.20.3",
+    "c": "Harakatlanish chizmasi",
+    "d": "Chorrahada ayrim yo‘nalishlarda harakatlanish taqiqlangan bo‘lsa harakatlanish yo‘nalishi yoki murakkab chorrahalarda ruxsat etilgan harakatlanish yo‘nalishini bildiradi."
+   },
+   {
+    "code": "5.20.4",
+    "c": "Yo‘llarining bir sathda kesishmaydigan qismlarida burilish yoki qayrilib olish yo‘nalish ko‘rsatkichi",
+    "d": "Avtomobil yo‘llarning bir sathda kesishmaydigan qismlarida yer ostidan yoki yer ustidan transport vositalarining burilish va qayrilib olish yo‘nalishini ko‘rsatish uchun qo‘llaniladi."
+   },
+   {
+    "code": "5.20.5",
+    "c": "Xizmat ko‘rsatish maydoni",
+    "d": ""
+   },
+   {
+    "code": "5.21.1",
+    "c": "Yo‘nalish ko‘rsatkichi",
+    "d": ""
+   },
+   {
+    "code": "5.21.2",
+    "c": "Yo‘nalishlar ko‘rsatkichi",
+    "d": "Ko‘rsatilgan manzillarga harakatlanish yo‘nalishlarini bildiradi. Belgilarda manzillargacha bo‘lgan masofa (km) ko‘rsatilishi, avtomagistrallar, aeroportlar va boshqa ramziy belgilar tasvirlangan bo‘lishi mumkin."
+   },
+   {
+    "code": "5.22",
+    "c": "Aholi punktining boshlanishi",
+    "d": "Ushbu Qoidalarning aholi punktlarida harakatlanish tartibini belgilovchi talablariga amal qilinadigan joylarning nomi hamda uning boshlanishini bildiradi."
+   },
+   {
+    "code": "5.23",
+    "c": "Aholi punktining oxiri",
+    "d": "Ushbu Qoidalarning aholi punktlarida harakatlanish tartib-talablari bekor qilingan joyni bildiradi."
+   },
+   {
+    "code": "5.24",
+    "c": "Aholi punktining boshlanishi",
+    "d": "Ushbu Qoidalarning aholi punktlarida harakatlanish tartibini belgilovchi talablariga amal qilinmaydigan joylarning nomi hamda uning boshlanishini bildiradi."
+   },
+   {
+    "code": "5.25",
+    "c": "Aholi punktining oxiri",
+    "d": "5.24 yo‘l belgisi bilan ko‘rsatilgan aholi punktining oxirini bildiradi."
+   },
+   {
+    "code": "5.26",
+    "c": "Manzil nomi",
+    "d": "Aholi punktlaridan boshqa manzillarning nomini bildiradi (daryo, ko‘l, dovon, xushmanzara joy va boshqalar)."
+   },
+   {
+    "code": "5.27",
+    "c": "Masofalar ko‘rsatkichi",
+    "d": "Yo‘nalish bo‘yicha joylashgan aholi punktlarigacha bo‘lgan masofani bildiradi (km)."
+   },
+   {
+    "code": "5.28",
+    "c": "Kilometr belgisi",
+    "d": "Yo‘lning boshi yoki oxirigacha bo‘lgan masofani bildiradi (km)."
+   },
+   {
+    "code": "5.29.1, 5.29.2",
+    "c": "Yo‘l raqami",
+    "d": "5.29.1 — yo‘lga berilgan raqam, 5.29.2 — yo‘lning raqami va yo‘nalishini bildiradi."
+   },
+   {
+    "code": "5.30.1 — 5.30.3",
+    "c": "Yuk avtomobillari uchun harakatlanish yo‘nalishi",
+    "d": "Chorrahada yuk avtomobillari, traktorlar va o‘ziyurar moslamalarga biror yo‘nalishda harakatlanish taqiqlangan bo‘lsa, bunday transport vositalariga tavsiya etilgan harakatlanish yo‘nalishlari ko‘rsatadi."
+   },
+   {
+    "code": "5.31",
+    "c": "Aylanib o‘tish tasviri",
+    "d": "Harakatlanish uchun vaqtincha yopib qo‘yilgan yo‘l qismini chetlab o‘tish chizmasi."
+   },
+   {
+    "code": "5.32.1 — 5.32.3",
+    "c": "Chetlab o‘tish yo‘nalishi",
+    "d": "Harakatlanish vaqtincha yopib qo‘yilgan yo‘l qismini chetlab o‘tish yo‘nalishini bildiradi."
+   },
+   {
+    "code": "5.33",
+    "c": "To‘xtash chizig‘i",
+    "d": "Svetoforning (tartibga soluvchining) taqiqlovchi ishorasida transport vositalari to‘xtaydigan yo‘nalishini bildiradi."
+   },
+   {
+    "code": "5.34.1, 5.34.2",
+    "c": "Boshqa qatnov qismiga qayta tizilishning boshlang‘ich ko‘rsatkichi",
+    "d": "Ajratuvchi bo‘lagi bo‘lgan yo‘lning harakatlanish uchun yopiq hududini aylanib o‘tish yoki o‘ng tomondagi qatnov qismiga qaytish uchun harakatlanish yo‘nalishini bildiradi."
+   },
+   {
+    "code": "5.35",
+    "c": "Reversiv harakatlanish",
+    "d": "Bir yoki bir necha tasmalarda harakatlanish yo‘nalishi qarama-qarshi tomonga o‘zgarishi mumkin bo‘lgan yo‘l qismining boshlanishini bildiradi."
+   },
+   {
+    "code": "5.36",
+    "c": "Reversiv harakatlanishning oxiri",
+    "d": ""
+   },
+   {
+    "code": "5.37",
+    "c": "Reversiv harakatlanish yo‘liga chiqish",
+    "d": ""
+   },
+   {
+    "code": "5.38",
+    "c": "Turar joy dahasi",
+    "d": "Yo‘l harakati qoidalarining turar joy dahalarida harakatlanish tartibi o‘rnatilgan yo‘l."
+   },
+   {
+    "code": "5.39",
+    "c": "Turar joy dahasining oxiri",
+    "d": ""
+   },
+   {
+    "code": "5.40",
+    "c": "Falokatli holatlar uchun kirish yo‘li",
+    "d": "Yo‘l harakati ushbu Qoidalaridagi 128-bandda ko‘rsatilgan holatlarda foydalaniladigan yo‘l."
+   },
+   {
+    "code": "5.41",
+    "c": "Foto va video qayd etish",
+    "d": "Yo‘llarda avtomobil haydovchilari Qoidalar talabiga rioya etishi elektron qurilmalar yordamida nazorat qilinayotganligini bildiruvchi yo‘l belgisi. Ushbu yo‘l belgisi Qoidalar talabiga rioya etilishi statsionar elektron qurilmalar orqali nazoratga olingan joylarga o‘rnatiladi."
+   },
+   {
+    "code": "5.42",
+    "c": "Qizil chiroqda o‘ngga harakatlanish",
+    "d": "Transport svetofori qizil chirog‘ining o‘ng yoniga 5.42 yo‘l belgisi o‘rnatilgan bo‘lsa, transport vositalarining haydovchilari svetoforning taqiqlovchi ishorasi yonib turganda, barcha xavfsizlik choralarini ko‘rgan holda o‘ngga burilishlari mumkin. Bunda ular harakat yo‘nalishi bo‘yicha va burilayotgan ko‘chani kesib o‘tayotgan piyodalarga hamda boshqa transport vositalariga yo‘l berishlari shart."
+   },
+   {
+    "code": "5.43",
+    "c": "Radar",
+    "d": "Yo‘llarda avtomobil haydovchilari belgilangan tezlikka rioya etishi radarlar yordamida nazorat qilinayotganligini bildiruvchi yo‘l belgisi. Ushbu yo‘l belgisi belgilangan harakatlanish tezligi statsionar radarlar yordamida nazoratga olingan joylarga kamida 250 metrdan kam hamda 500 metrdan ko‘p bo‘lmagan masofada o‘rnatiladi. Shuningdek, viloyat, tuman, shaharlar boshlanadigan joylardagi ko‘cha va yo‘llarda harakatlanish tezligi mobil radarlar yordamida nazorat qilinayotganligi to‘g‘risida haydovchilarni ogohlantirish maqsadida o‘rnatilishi mumkin."
+   },
+   {
+    "code": "5.44",
+    "c": "Velosipedchilar va individual harakatlanish vositalari uchun tasma",
+    "d": ""
+   },
+   {
+    "code": "5.45",
+    "c": "Velosipedchilar va individual harakatlanish vositalari uchun tasmaning oxiri",
+    "d": ""
+   },
+   {
+    "code": "5.46",
+    "c": "Maktab",
+    "d": "Maktab yoki maktabgacha ta’lim tashkilotlari oldida o‘rnatiladi."
+   },
+   {
+    "code": "5.47",
+    "c": "Turizm ob’yektlari yo‘nalish ko‘rsatgichi",
+    "d": "Turizm ob’yektlari joylashgan manzillarga harakatlanish yo‘nalishlarini bildiradi. Belgilarda manzillargacha bo‘lgan masofa (km) ko‘rsatilishi, temir yo‘l vokzallari, aeroportlar va boshqa turizm ob’yektlari ramziy belgilari tasvirlangan bo‘lishi mumkin."
+   },
+   {
+    "code": "5.47.1",
+    "c": "Turizm ob’yektlari",
+    "d": ""
+   },
+   {
+    "code": "5.47.2",
+    "c": "Turizm axborot markazi",
+    "d": "Aholi punktlaridan tashqarida o‘rnatilgan 5.20.1, 5.20.2, 5.21.1 va 5.21.2 yo‘l belgilaridagi yashil yoki ko‘k rang ko‘rsatilgan aholi punktiga yoki ob’yektga avtomagistral yoxud boshqa yo‘l orqali harakatlanish mumkinligini anglatadi. Oq rang ko‘rsatilgan ob’yekt ushbu aholi punktida joylashganini anglatadi. Aholi punktida o‘rnatilgan 5.20.1, 5.20.2, 5.21.1 va 5.21.2 yo‘l belgilaridagi yashil, ko‘k rang ko‘rsatilgan aholi punktiga yoki ob’yektga ushbu aholi punktidan chiqqandan so‘ng avtomagistral yoxud boshqa yo‘l orqali harakatlanish mumkinligini anglatadi, oq rang esa ko‘rsatilgan ob’yekt shu aholi punktida joylashganligini bildiradi."
+   },
+   {
+    "code": "5.48",
+    "c": "Baland piyodalar o‘tish joyi",
+    "d": "5.16.1-5.16.2 yo‘l belgilari bilan birga qo‘llaniladi."
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "c": "Servis belgilari",
+  "desc": "Servis belgilari tegishli ob’yektlar joylashuvi haqida ma’lumot beradi.",
+  "notes": [],
+  "items": [
+   {
+    "code": "6.1",
+    "c": "Tibbiy yordam ko‘rsatish joyi",
+    "d": ""
+   },
+   {
+    "code": "6.2",
+    "c": "Shifoxona",
+    "d": ""
+   },
+   {
+    "code": "6.3.1",
+    "c": "Avtomobillarga yonilg‘i quyish shoxobchasi",
+    "d": ""
+   },
+   {
+    "code": "6.3.2",
+    "c": "Avtomobillarga ko‘p tarmoqli yonilg‘i quyish shoxobchasi",
+    "d": ""
+   },
+   {
+    "code": "6.3.3",
+    "c": "Elektromobillarni quvvatlash shaxobchasi",
+    "d": ""
+   },
+   {
+    "code": "6.4",
+    "c": "Avtomobillarga texnik xizmat ko‘rsatish joyi",
+    "d": ""
+   },
+   {
+    "code": "6.5",
+    "c": "Avtomobillarni yuvish joyi",
+    "d": ""
+   },
+   {
+    "code": "6.6",
+    "c": "Telefon",
+    "d": ""
+   },
+   {
+    "code": "6.7",
+    "c": "Oshxona",
+    "d": ""
+   },
+   {
+    "code": "6.8",
+    "c": "Ichimlik suvi",
+    "d": ""
+   },
+   {
+    "code": "6.9",
+    "c": "Mehmonxona yoki motel",
+    "d": ""
+   },
+   {
+    "code": "6.10",
+    "c": "Kemping",
+    "d": ""
+   },
+   {
+    "code": "6.11",
+    "c": "Dam olish joyi",
+    "d": ""
+   },
+   {
+    "code": "6.12",
+    "c": "YPX maskani",
+    "d": ""
+   },
+   {
+    "code": "6.13",
+    "c": "Avtotashuvchilarning nazorat punkti",
+    "d": ""
+   },
+   {
+    "code": "6.14",
+    "c": "Hojatxona",
+    "d": ""
+   },
+   {
+    "code": "6.15",
+    "c": "Chiqindi yig‘ish joyi",
+    "d": ""
+   },
+   {
+    "code": "6.16",
+    "c": "Cho‘milish havzasi",
+    "d": ""
+   },
+   {
+    "code": "6.17",
+    "c": "Ichki ishlar bo‘limi",
+    "d": ""
+   },
+   {
+    "code": "6.18",
+    "c": "Radio aloqasi",
+    "d": ""
+   },
+   {
+    "code": "6.19",
+    "c": "Jome’ masjidi",
+    "d": ""
+   },
+   {
+    "code": "6.20",
+    "c": "Cherkov",
+    "d": ""
+   },
+   {
+    "code": "6.21",
+    "c": "Ibodatxona",
+    "d": ""
+   },
+   {
+    "code": "6.22",
+    "c": "Temir yo‘l vokzali",
+    "d": ""
+   },
+   {
+    "code": "6.23",
+    "c": "Aeroport",
+    "d": ""
+   },
+   {
+    "code": "6.24",
+    "c": "Bozor",
+    "d": ""
+   },
+   {
+    "code": "6.25",
+    "c": "Turistik axborot markazi",
+    "d": ""
+   },
+   {
+    "code": "6.26",
+    "c": "Qo‘riqxona",
+    "d": ""
+   },
+   {
+    "code": "6.27",
+    "c": "Manzarali joy",
+    "d": ""
+   },
+   {
+    "code": "6.28",
+    "c": "Me’morchilik yodgorligi",
+    "d": ""
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "c": "Qo‘shimcha axborot belgilari",
+  "desc": "Qo‘shimcha axborot belgilari ular bilan birgalikda qo‘llangan belgilarga aniqlik kiritish yoki ularning ta’sirini cheklash uchun qo‘llaniladi.",
+  "notes": [
+   "7.4.1 belgi bilan o‘rnatilgan yo‘l belgisining ta’siri yuk tashuvchi, shu jumladan, tirkamali, to‘liq vazni 3,5 tonnadan ortiq bo‘lgan transport vositalariga, 7.4.3 belgi bilan o‘rnatilgan yo‘l belgisining ta’siri yengil avtomobillarga, 7.4.9 elektromobillarga, 7.4.10 yo‘nalishsiz taksilarga, shuningdek, to‘liq vazni 3,5 tonnagacha bo‘lgan yuk tashuvchi transport vositalariga tatbiq etiladi.",
+   "Qo‘shimcha-axborot belgilari qaysi belgi bilan birga joriy etilsa, bevosita shu belgi tagiga joylashtiriladi. 7.2.2 — 7.2.4, 7.13 qo‘shimcha-axborot belgilari qatnov qismining, yo‘l yoqasining, trotuarning tepasiga o‘rnatilgan belgilarining yoniga joylashtiriladi. Vaqtincha (ko‘chma tirgakdagi) va doimiy belgilar ma’no jihatidan bir-biriga zid kelgan hollarda haydovchilar vaqtincha o‘rnatilgan belgilarga amal qilishlari kerak. 1,8 1.15, 1.16, 1.31, 1.17, 1.18.1 — 1.18.3, 1.21, 1.30, 2.6, 2.7, 3.1, 3.2, 3.11 — 3.16, 3.18.1 — 3.18.25 yo‘l belgilari vaqtincha yo‘l belgilari sifatida belgilanishi mumkin. Vaqtincha yo‘l belgilari sariq rangda bo‘ladi."
+  ],
+  "items": [
+   {
+    "code": "7.1.1",
+    "c": "Ob’yektgacha bo‘lgan masofa",
+    "d": "Belgidan yo‘lning xavfli joyi, yo‘l harakatiga tegishli cheklovlar kiritiladigan joyi yoki harakat yo‘nalishi bo‘yicha oldindagi muayyan joygacha bo‘lgan masofani ko‘rsatadi."
+   },
+   {
+    "code": "7.1.2",
+    "c": "Ob’yektgacha bo‘lgan masofa",
+    "d": "Aholi punktlaridan tashqarida chorraha oldiga 2.5. yo‘l belgisi o‘rnatilgan bo‘lsa, 2.4. yo‘l belgisi bilan o‘rnatilib, chorrahagacha bo‘lgan masofani ko‘rsatadi."
+   },
+   {
+    "code": "7.1.3, 7.1.4",
+    "c": "Ob’yektgacha bo‘lgan masofa",
+    "d": "Yo‘ldan chetda joylashgan manzilgacha bo‘lgan masofani bildiradi."
+   },
+   {
+    "code": "7.2.1",
+    "c": "Ta’sir oralig‘i",
+    "d": "Ogohlantiruvchi belgilar bilan belgilangan xavfli joyning uzunligini yoki taqiqlovchi va axborot-ko‘rsatkich belgilarining ta’sir oralig‘ini ko‘rsatadi."
+   },
+   {
+    "code": "7.2.2 — 7.2.6",
+    "c": "Ta’sir oralig‘i",
+    "d": "7.2.2 — 3.27 — 3.30 taqiqlovchi belgilarining ta’siri saqlangan oraliqni ko‘rsatadi. 7.2.3 — 3.27 — 3.30 taqiqlovchi belgilarining ta’sir oralig‘i oxirini ko‘rsatadi. 7.2.4 — haydovchilarga ularning 3.27 — 3.30 yo‘l belgilari ta’sir doirasida ekanliklari haqida axborot beradi. 7.2.5, 7.2.6 — maydon, binolar oldi va shunga o‘xshash joylar chetida to‘xtash va to‘xtab turish taqiqlanganda 3.27 — 3.30 belgilarining ta’sir oralig‘i va yo‘nalishini ko‘rsatadi."
+   },
+   {
+    "code": "7.3.1 — 7.3.3",
+    "c": "Ta’sir yo‘nalishlari",
+    "d": "Chorraha oldida o‘rnatilgan belgilarning ta’sir yo‘nalishini yoki bevosita yo‘l yaqinida joylashgan manzillarga harakatlanish yo‘nalishini ko‘rsatadi."
+   },
+   {
+    "code": "7.4.1 — 7.4.10",
+    "c": "Transport vositasining turi",
+    "d": "Belgining ta’siri joriy etilgan transport vositalari turini ko‘rsatadi."
+   },
+   {
+    "code": "7.5.1",
+    "c": "Shanba, yakshanba va bayram kunlari",
+    "d": ""
+   },
+   {
+    "code": "7.5.2",
+    "c": "Ish kunlari",
+    "d": ""
+   },
+   {
+    "code": "7.5.3",
+    "c": "Hafta kunlari",
+    "d": "Belgiga haftaning qaysi kunlari amal qilinishi ko‘rsatilgan."
+   },
+   {
+    "code": "7.5.4",
+    "c": "Amal qilish vaqti",
+    "d": "Belgiga kunning qaysi vaqtida amal qilishni ko‘rsatadi."
+   },
+   {
+    "code": "7.5.5 — 7.5.7",
+    "c": "Amal qilish vaqti",
+    "d": "Belgiga haftaning qaysi kuni va qaysi soatlarida amal qilishni ko‘rsatadi."
+   },
+   {
+    "code": "7.6.1 — 7.6.9",
+    "c": "Transport vositasini to‘xtab turish joyiga qo‘yish usuli",
+    "d": "7.6.1 barcha turdagi transport vositalarini to‘xtab turishi uchun yo‘lning qatnov qismida, trotuar yoniga qo‘yish usulini, 7.6.2 — 7.6.9 trotuar yonidagi to‘xtab turish joyiga yengil avtomobillar, mototsikllar, mopedlar va skuterlarni, shuningdek, kichik hajmdagi mototransport vositalarin qo‘yish usulini bildiradi."
+   },
+   {
+    "code": "7.7",
+    "c": "Dvigatelni ishlatmasdan to‘xtab turish joyi",
+    "d": "5.15 belgisi bilan belgilangan to‘xtab turish joyida transport vositalarining dvigatelini ishlatmasdan to‘xtab turishiga ruxsat etilganligini ko‘rsatadi."
+   },
+   {
+    "code": "7.8",
+    "c": "Pulli xizmat ko‘rsatish joyi",
+    "d": "To‘lov asosida xizmat ko‘rsatilishini bildiradi."
+   },
+   {
+    "code": "7.9",
+    "c": "To‘xtab turish muddati cheklangan",
+    "d": "5.15 belgisi o‘rnatilgan to‘xtab turish joyida transport vositalari to‘xtab turishining eng ko‘p muddatini ko‘rsatadi."
+   },
+   {
+    "code": "7.10",
+    "c": "Avtomobillarni ko‘rikdan o‘tkazish joyi",
+    "d": "5.15 yoki 6.11 belgisi bilan ko‘rsatilgan maydonlarda estakada yoki ko‘zdan kechirish chuqurchalari borligini bildiradi."
+   },
+   {
+    "code": "7.11",
+    "c": "Ruxsat etilgan to‘la vazni cheklangan",
+    "d": "Belgining ta’siri ruxsat etilgan to‘la vazni qo‘shimcha-axborot yo‘l belgisida ko‘rsatilgan miqdordan ortiq bo‘lgan transport vositalariga taalluqli ekanligini ko‘rsatadi."
+   },
+   {
+    "code": "7.12",
+    "c": "Xavfli yo‘l yoqasi",
+    "d": "Yo‘l ishlari bajarilayotgani sababli yo‘l yoqasiga chiqish xavfli ekanligi haqida ogohlantiradi. 1.23 belgisi bilan qo‘llaniladi."
+   },
+   {
+    "code": "7.13",
+    "c": "Asosiy yo‘lning yo‘nalishi",
+    "d": "Chorrahada asosiy yo‘lning yo‘nalishini ko‘rsatadi."
+   },
+   {
+    "code": "7.14",
+    "c": "Harakatlanish tasmasi",
+    "d": "Belgi yoki svetofor ta’siridagi harakatlanish bo‘lagini ko‘rsatadi."
+   },
+   {
+    "code": "7.15",
+    "c": "Ko‘zi ojiz piyodalar",
+    "d": "1.20, 5.16.1, 5.16.2 belgilari hamda svetofor bilan birga qo‘llaniladi, piyodalar o‘tish joyidan ko‘zi ojiz piyodalar foydalanishi mumkinligi haqida ogohlantiradi."
+   },
+   {
+    "code": "7.16",
+    "c": "Nam qoplama",
+    "d": "Belgi qatnov qismining qoplamasi nam bo‘lgan vaqtda ta’sir etishini ko‘rsatadi."
+   },
+   {
+    "code": "7.17",
+    "c": "Nogironlar",
+    "d": "5.15 belgisi bilan qo‘llaniladi. To‘xtab turish joyi (yoki uning bir qismi) ushbu Qoidalarning 176-bandiga muvofiq «Nogiron» taniqlik belgisi o‘rnatilgan transport vositalari uchun ajratilganligini ko‘rsatadi."
+   },
+   {
+    "code": "7.18",
+    "c": "Nogironlar mustasno",
+    "d": "Belgilarning ta’siri ushbu Qoidalarning 175-bandiga muvofiq «Nogiron» taniqlik belgisi o‘rnatilgan transport vositalariga joriy etilmaydi."
+   },
+   {
+    "code": "7.19",
+    "c": "Foto va video qayd etish",
+    "d": "Yo‘l harakati ishtirokchilarining harakatlari maxsus avtomatlashtirilgan foto va video qayd etish texnika vositalari orqali qayd etilayotganligini bildiradi. Ogohlantiruvchi, imtiyoz, taqiqlovchi, buyuruvchi va axborot ishora belgilari bilan birgalikda qo‘llaniladi."
+   },
+   {
+    "code": "7.20",
+    "c": "Xavfli yuk toifasi",
+    "d": "Xavfli yuk toifasining (toifalarining) raqamini ko‘rsatadi."
+   },
+   {
+    "code": "7.21",
+    "c": "Evakuator ishlamoqda",
+    "d": "3.27 — 3.30 yo‘l belgilari ta’sir oralig‘ida to‘xtagan transport vositalari majburiy evakuatsiya qilinishini ko‘rsatadi."
+   },
+   {
+    "code": "7.22.1, 7.22.2, 7.22.3",
+    "c": "To‘siq",
+    "d": "Haydovchilarga to‘siqning uzoqdan ko‘rinishini ta’minlash maqsadida o‘rnatiladi. 4.2.1 — 4.2.3 yo‘l belgilari bilan birgalikda o‘rnatiladi."
+   },
+   {
+    "code": "7.23",
+    "c": "Navbat bilan o‘tish",
+    "d": ""
+   },
+   {
+    "code": "7.24",
+    "c": "Transport vositasining davlat raqami",
+    "d": ""
+   },
+   {
+    "code": "7.25",
+    "c": "Faqat xizmat avtomobillari",
+    "d": ""
+   },
+   {
+    "code": "7.26",
+    "c": "Sun’iy notekislik",
+    "d": ""
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "c": "Transport vositalarining taniqlik belgilari",
+  "desc": "Yo‘l harakati qoidalarining 176-bandi. «Shifokor», «Nogironligi bo‘lgan shaxs» va «Haydovchilikni endi boshlagan» belgilari haydovchining xohishiga ko‘ra o‘rnatiladi, qolganlari majburiy.",
+  "notes": [
+   "Ushbu bandda nazarda tutilgan taniqlik belgilardan boshqa taniqlik belgilarini o‘rnatish, shuningdek, transport vositasining kuzovi va oynalariga turli xil yozuvlar kiritish taqiqlanadi, transport vositasining kuzoviga reklama maqsadlarida belgilangan tartibda yozuvlar kiritish bundan mustasno."
+  ],
+  "items": [
+   {
+    "code": "tb1",
+    "c": "Avtopoyezd",
+    "d": "Yuk avtomobillari va g‘ildirakli traktor (1,4 tonna va undan yuqori)larda tirkama bo‘lganda, shuningdek tutashtirilgan avtobus va trolleybus kabinalari tomining old qismi o‘rtasiga bir qator qilib 150 dan 300 millimetrgacha oraliqda ko‘ndalang joylashgan uchta zarg‘aldoq rangli chiroq yoki ichidan yoritiladigan, tomonlarining har biri 250 millimetr bo‘lgan sariq rangli uchburchak shaklidagi belgi.",
+    "opt": false
+   },
+   {
+    "code": "tb2",
+    "c": "Turumlangan",
+    "d": "Turumlangan shinali mexanik transport vositalarining orqasida — ichiga qora rangda «T» harfi tushirilgan, qizil hoshiyali, oq rangli uchi yuqoriga yo‘naltirilgan teng tomonli uchburchak ko‘rinishida. Uchburchakning tomonlari 200 millimetrdan kam bo‘lmasligi, hoshiyasining kengligi uchburchak tomonining 1/10 qismiga teng bo‘lishi kerak.",
+    "opt": false
+   },
+   {
+    "code": "tb3",
+    "c": "Boshqarishni o‘rgatish uchun mo‘ljallangan mexanik transport vositasi",
+    "d": "Boshqarishni o‘rgatishda foydalaniladigan transport vositalarining old va orqa tomonlarida — ichiga qora rangda «Oʻ» harfi tushirilgan, tomonlari 200 millimetrdan 300 millimetrgacha bo‘lgan qizil hoshiyali, oq rangli, uchi yuqoriga yo‘nalgan teng tomonli uchburchak ko‘rinishida. Belgi hoshiyasining kengligi uchburchak tomonining 1/10 qismiga teng bo‘lishi kerak.",
+    "opt": false
+   },
+   {
+    "code": "tb4",
+    "c": "Kar haydovchi",
+    "d": "Kar-soqov yoki kar haydovchi boshqarayotgan transport vositasining old va orqa tomonlarida — ichiga uchi pastga yo‘nalgan hayoliy teng tomonli uchburchakning burchaklari bo‘yicha diametri 40 millimetr bo‘lgan uchta qora doira tushirilgan, diametri 160 millimetrni tashkil etadigan sariq rangli doira ko‘rinishida.",
+    "opt": false
+   },
+   {
+    "code": "tb5",
+    "c": "Bolalar guruhini tashish",
+    "d": "Bolalar guruhini tashkiliy tashishda, transport vositasining old va orqa tomonlariga qizil hoshiyali, ichiga 1.21 yo‘l belgisidagi bolalar timsolining tasviri tushirilgan, sariq rangdagi, tomonlari teng bo‘lgan to‘rtburchak (kvadrat) ko‘rinishidagi belgi. To‘rtburchakning tomonlari 250 — 300 millimetrgacha, hoshiyaning kengligi to‘rtburchak tomonining 1/10 qismiga teng bo‘lishi kerak.",
+    "opt": false
+   },
+   {
+    "code": "tb6",
+    "c": "Nogironligi bo‘lgan shaxs",
+    "d": "Birinchi yoki ikkinchi guruh nogironligi bo‘lgan shaxs boshqarayotgan, shuningdek, nogironligi bo‘lgan shaxslarni yoki nogironligi bo‘lgan bolalarni tashiyotgan transport vositalarining old va orqa tomonlarida — barcha tomonlari 150 millimetrdan bo‘lgan va ichiga 7.17 yo‘l belgisining qora rangli timsoli tushirilgan sariq rangli kvadrat ko‘rinishidagi belgi.",
+    "opt": true
+   },
+   {
+    "code": "tb7",
+    "c": "Shifokor",
+    "d": "Shifokor-haydovchilar boshqarayotgan transport vositalarining old va orqa tomonlarida — tomonlari 140 millimetr bo‘lgan, ko‘k rangli, ichida diametri 125 millimetrli oq doiraga balandligi 90 millimetr, chizig‘ining kengligi 25 millimetr bo‘lgan qizil xoch tushirilgan kvadrat ko‘rinishidagi belgi.",
+    "opt": true
+   },
+   {
+    "code": "tb8",
+    "c": "Xavfli yuk",
+    "d": "Xavfli yukni tashiyotgan transport vositasining old va orqa tomoniga o‘rnatilgan o‘lchami 690 x 300 millimetr, o‘ng qismi 400 x 300 millimetr bo‘lgan zarg‘aldoq rangli, chap qismi esa yukning xavfli xususiyatini bildirib turgan belgilar tushirilgan qora hoshiyali (kengligi 15 millimetr) oq rangdagi to‘rtburchak shaklidagi belgi (ushbu Qoidalarga 4-ilova).",
+    "opt": false
+   },
+   {
+    "code": "tb9",
+    "c": "Tezlik cheklangan",
+    "d": "Bolalar guruhini tashkiliy tashishni amalga oshirayotgan, og‘ir vaznli, xavfli va katta o‘lchamli yuklarni tashiyotgan, shuningdek, transport vositasining texnik tavsifnomasida ko‘rsatilgan eng yuqori tezligi Qoidalarning 78, 79 va 80-bandlarida belgilangan tezlikdan kam bo‘lgan hollarda, mexanik transport vositalari kuzovi orqa devorining chap tomoniga 3.24 — «Yuqori tezlik cheklangan» yo‘l belgisining kichraytirilgan, rangli tasviri tushirilgan ko‘rinishidagi belgi. Belgining diametri 160 millimetrdan kam bo‘lmasligi, hoshiyasining kengligi belgi diametrining 1/10 qismiga teng bo‘lishi kerak.",
+    "opt": false
+   },
+   {
+    "code": "tb10",
+    "c": "Katta o‘lchamli yuk",
+    "d": "Ichiga kengligi 50 millimetrli, diagonal bo‘yicha navbatma-navbat qizil va oq rangli chiziqlar tushirilgan, yorug‘lik qaytaradigan yuzali, o‘lchami 400 x 400 millimetrli to‘rtburchak shaklidagi belgi.",
+    "opt": false
+   },
+   {
+    "code": "tb11",
+    "c": "Avariya sababli to‘xtash",
+    "d": "Davlat standarti talablari asosidagi uchburchak shaklidagi belgi.",
+    "opt": false
+   },
+   {
+    "code": "tb12",
+    "c": "Uzun o‘lchamli transport vositasi",
+    "d": "Yukli va yuksiz uzunligi 20 metrdan oshadigan transport vositasining, ikki yoki undan ko‘proq tirkamali avtopoyezdlarning orqasida — kengligi 40 millimetr bo‘lgan qizil hoshiyali, o‘lchami 1200x200 millimetr bo‘lgan, sariq rangli, nur qaytaruvchi to‘rtburchak shaklidagi belgi. Ko‘rsatilgan o‘lchamli belgini joylashtirishning imkoniyati bo‘lmasa, bir xil ikkita 600x200 millimetr o‘lchamdagi belgini transport vositasining o‘qiga simmetrik ravishda o‘rnatishga yo‘l qo‘yiladi.",
+    "opt": false
+   },
+   {
+    "code": "tb13",
+    "c": "Haydovchilikni endi boshlagan",
+    "d": "«Haydovchilik malakasi yetarli bo‘lmagan» haydovchilik staji 2 yildan kam bo‘lgan haydovchilar boshqarayotgan mexanik transport vositalarining (traktorlar, o‘ziyurar mashinalar mototsikl, elektromototsikllar, mopedlar va skuterlardan, shuningdek, kichik hajmdagi mototransport vositalaridan tashqari) orqasida — ichiga qora rangli 110 millimetr balandlikdagi «!» belgisining tasviri tushirilgan, sariq rangli, tomonlari 150 millimetr bo‘lgan kvadrat ko‘rinishidagi belgi.",
+    "opt": true
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "c": "Yo'l chiziqlari",
+  "desc": "Yo‘lning qatnov qismi yuzasidagi chiziqlar, yo‘naltirgichlar, yozuvlar va boshqa belgilar harakatlanish tartibi va aniq rejimini belgilaydi. Yotiq chiziqlar oq rangda bo‘ladi (1.4, 1.10 va 1.17 chiziqlar sariq rangda bo‘ladi), shuningdek, 1.24 chizig‘i (2x2 metr o‘lchamdagi ko‘k asosda sariq rangda nogironligi bo‘lgan shaxsning tasviri tushirilgan bo‘ladi).",
+  "notes": [
+   "1.1 va 1.3 chiziqlarini bosib o‘tish taqiqlanadi, qatnov qismining chetini bildirish uchun qo‘llanilgan 1.1 chizig‘i bundan mustasno.",
+   "1.2, 1.5 — 1.8 chiziqlarini istalgan tomondan bosib o‘tish mumkin.",
+   "Reversiv svetoforlar bo‘lmaganda yoki ular o‘chirib qo‘yilganda, 1.9 chizig‘ini faqat u haydovchining o‘ng tomonida bo‘lsa, bosib o‘tishga ruxsat etiladi.",
+   "Reversiv svetofor yoqilgan paytda bir yo‘nalishli tasmalarni ajratayotgan 1.9 chizig‘ini istalgan tomondan bosib o‘tishga ruxsat etiladi. Reversiv svetofor o‘chirilganda, haydovchilar darhol 1.9 chizig‘idan o‘ngga qayta tizilishlari kerak.",
+   "Reversiv svetofor o‘chirilgan bo‘lsa, qarama-qarshi yo‘nalishdagi transport oqimlarini ajratuvchi 1.9 chizig‘ini bosib o‘tish taqiqlanadi.",
+   "1.11 chizig‘ini uzuq-uzuq chiziq tomonidan, sidirg‘a chiziq tomonidan esa faqat quvib yoki aylanib o‘tishni tugatayotganda bosib o‘tishga ruxsat etiladi.",
+   "Yo‘l belgilarining, shu jumladan, vaqtincha yo‘l belgilarining va yotiq yo‘l chiziqlarining ma’nolari bir-biriga zid kelgan hollarda yoki yo‘l chiziqlarini yetarlicha farqlab bo‘lmasa, haydovchilar yo‘l belgilariga amal qilishlari kerak.",
+   "Vaqtincha yo‘l chiziqlarining va doimiy yo‘l chiziqlarining ma’nolari bir-biriga zid kelgan hollarda haydovchilar vaqtincha yo‘l chiziqlariga amal qilishlari kerak.",
+   "Piyodalar o‘tish joyidagi chiziqlar oq va oq bilan birgalikda boshqa ranglar ko‘rinishida qo‘llanilishi mumkin.",
+   "Tik chiziqlar — yo‘l inshootlari va jihozlari yuzalariga ketma-ket chizilgan yo‘l-yo‘l, oq-qora (sariq-qora, qizil-oq) chiziqlar majmuasidan iborat bo‘lib, ularning o‘lchamlarini ko‘rsatishda, ko‘z bilan chamalash vositasi sifatida xizmat qiladi."
+  ],
+  "items": [
+   {
+    "code": "1.1",
+    "c": "Sidirg'a chiziq",
+    "d": "Qarama-qarshi yo‘nalishlarda harakatlanayotgan transport oqimlarini ajratadi, yo‘lning xavfli joylaridagi harakatlanish bo‘lagi chegarasini va velosipedchilar uchun bo‘lagining chegarasini bildiradi; yo‘lning kirish taqiqlangan qismi chegarasini belgilaydi; transport vositalarining to‘xtab turish joyi chegarasini hamda avtomagistral qatoriga kiritilmagan yo‘lning qatnov qismi chegarasini bildiradi"
+   },
+   {
+    "code": "1.2",
+    "c": "Enli sidirg'a chiziq",
+    "d": "Enli sidirg‘a chiziq. Avtomagistrallarda qatnov qismi chetini bildiradi."
+   },
+   {
+    "code": "1.3",
+    "c": "Qo'sh sidirg'a chiziq",
+    "d": "To‘rt va undan ortiq harakatlanish bo‘lagi bo‘lgan yo‘llarda qarama-qarshi yo‘nalishdagi transport vositalari oqimini ajratadi"
+   },
+   {
+    "code": "1.4",
+    "c": "Sariq sidirg'a chiziq (to'xtash taqiqlangan)",
+    "d": "To‘xtash taqiqlangan joyni bildiradi. Yakka holda yoki 3.27 «To‘xtash taqiqlangan» yo‘l belgisi bilan qo‘llaniladi hamda yo‘lning qatnov qismi chetiga yoki yo‘l chetidagi to‘siq ustidan chiziladi (xizmat vazifasini bajarayotgan xodimga biriktirilgan ko‘k yoki qizil yoxud ko‘k va qizil rangli yaltiroq mayoqchasi bilan jihozlangan hamda maxsus rangli bo‘yoq sxemalar va yozuvlar bilan belgilangan transport vositalari bundan mustasno)."
+   },
+   {
+    "code": "1.5",
+    "c": "Uzuq-uzuq chiziq",
+    "d": "Ikki yoki uch tasmali yo‘llarda qarama-qarshi yo‘nalishlarda harakatlanayotgan transport vositalari oqimlarini ajratadi; bir yo‘nalishda harakatlanish uchun mo‘ljallangan ikki yoki undan ko‘proq tasmali yo‘llarda tasmalarning chegaralarini va bir yo‘nalishdagi harakatlanish bo‘lagi bilan velosiped bo‘lagi chegarasini bildiradi"
+   },
+   {
+    "code": "1.6",
+    "c": "Yaqinlashish chizig'i",
+    "d": "Yaqinlashish chizig‘i — har bir chiziq uzunligi ular orasidagi masofadan uch barobar katta bo‘lgan uzuq-uzuq chiziq. Qarama-qarshi yoki bir yo‘nalishda harakatlanayotgan transport vositalari oqimlarini ajratuvchi 1.1 yoki 1.11 chizig‘iga yaqinlashayotganlik haqida ogohlantiradi"
+   },
+   {
+    "code": "1.7",
+    "c": "Qisqa uzuq-uzuq chiziq",
+    "d": "Har bir chizig‘i qisqa va oralari shu chiziqlar bo‘yiga teng bo‘lgan uzuq-uzuq chiziq. Chorrahadagi harakatlanish tasmalarini bildiradi"
+   },
+   {
+    "code": "1.8",
+    "c": "Enli uzuq-uzuq chiziq",
+    "d": "Enli uzuq-uzuq chiziq. Tezlashish yoki sekinlashish bo‘lagi bilan yo‘lning qatnov qismidagi asosiy bo‘lagi o‘rtasidagi chegarani bildiradi (chorrahalarda, yo‘lning turli sathda kesishgan qismlarida, avtobuslar to‘xtaydigan joylarda va boshqalar)"
+   },
+   {
+    "code": "1.9",
+    "c": "Reversiv chiziq",
+    "d": "Reversiv harakat tashkil etilgan bo‘laklarning chegarasini belgilaydi; reversiv harakatlanish amalga oshirilgan yo‘llarda (reversiv svetofori o‘chirilgan holatda) qarama-qarshi yo‘nalishdagi transport oqimini ajratadi"
+   },
+   {
+    "code": "1.10",
+    "c": "Sariq uzuq-uzuq chiziq (to'xtab turish taqiqlangan)",
+    "d": "To‘xtab turish taqiqlangan joyni bildiradi; yakka holda yoki 3.28 yo‘l belgisi bilan qo‘llaniladi va yo‘lning qatnov qismi chetiga yoki yo‘l chetidagi to‘siq ustidan chiziladi (xizmat vazifasini bajarayotgan xodimga biriktirilgan ko‘k yoki qizil yoxud ko‘k va qizil rangli yaltiroq mayoqchasi bilan jihozlangan hamda maxsus rangli bo‘yoq sxemalar va yozuvlar bilan belgilangan transport vositalari bundan mustasno)."
+   },
+   {
+    "code": "1.11",
+    "c": "Sidirg'a va uzuq-uzuq chiziq",
+    "d": "Faqat bir tomondan qayta tizilishga ruxsat etilgan yo‘l qismlarida, bir yo‘nalishdagi yoki qarama-qarshi kelayotgan transport oqimlarini ajratadi; qayrilib olish, to‘xtash maydonchalari va shunga o‘xshashlarga kirish-chiqish joylarida harakatlanish faqat bir yo‘nalishda ruxsat etilganligini ko‘rsatadi"
+   },
+   {
+    "code": "1.12",
+    "c": "To'xtash chizig'i",
+    "d": "To‘xtash chizig‘i. 2.5 belgisi yoki svetoforning (tartibga soluvchining) taqiqlovchi ishorasida haydovchi to‘xtash kerak bo‘lgan joyni ko‘rsatadi"
+   },
+   {
+    "code": "1.13",
+    "c": "Yo'l bering chizig'i",
+    "d": "Kesishayotgan yo‘lda harakatlanayotgan transport vositasiga yo‘l berish uchun to‘xtash zarur bo‘lganda, haydovchiga transport vositasini to‘xtatish joyini ko‘rsatadi"
+   },
+   {
+    "code": "1.14.1",
+    "c": "Oq zebra",
+    "d": "Oq rangli «zebra». Piyodalarning o‘tish joyini belgilaydi."
+   },
+   {
+    "code": "1.14.2",
+    "c": "Oq-sariq zebra",
+    "d": "Oq-sariq rangli «zebra». Piyodalarning o‘tish joyini belgilaydi"
+   },
+   {
+    "code": "1.14.3",
+    "c": "Yo'naltirgichli piyodalar o'tish joyi",
+    "d": "Yotiq chiziqning yo‘naltirgichlari piyodalarning harakatlanish yo‘nalishini ko‘rsatadi"
+   },
+   {
+    "code": "1.14.4",
+    "c": "Oq-qizil zebra (maktab oldida)",
+    "d": "Oq-qizil rangli yo‘l chizig‘i maktab va maktabgacha ta’lim muassasalari oldida piyodalarning o‘tish joyini belgilaydi"
+   },
+   {
+    "code": "1.15",
+    "c": "Velosiped yo'lkasi kesib o'tish joyi",
+    "d": "Yo‘lning velosiped yo‘lkasi kesib o‘tgan joyini bildiradi"
+   },
+   {
+    "code": "1.16.1",
+    "c": "Yo'naltiruvchi orolcha (ajralish)",
+    "d": "Transport vositalari oqimi ajraladigan yoki qo‘shiladigan joylardagi yo‘naltiruvchi orolchalarni bildiradi"
+   },
+   {
+    "code": "1.16.2",
+    "c": "Yo'naltiruvchi orolcha",
+    "d": "Transport vositalari oqimi ajraladigan yoki qo‘shiladigan joylardagi yo‘naltiruvchi orolchalarni bildiradi"
+   },
+   {
+    "code": "1.16.3",
+    "c": "Yo'naltiruvchi orolcha (qo'shilish)",
+    "d": "Transport vositalari oqimi ajraladigan yoki qo‘shiladigan joylardagi yo‘naltiruvchi orolchalarni bildiradi"
+   },
+   {
+    "code": "1.17",
+    "c": "Bekat va taksi to'xtash joyi",
+    "d": "Yo‘nalishli transport vositalarining bekatlari hamda taksilarning to‘xtab turish joylarini bildiradi"
+   },
+   {
+    "code": "1.18",
+    "c": "Yo'nalish ko'rsatkichlari",
+    "d": "Chorrahada tasmalar bo‘laklar bo‘yicha ruxsat etilgan harakatlanish yo‘nalishlarini ko‘rsatadi. Mustaqil yoki 5.8.1, 5.8.2 belgilari bilan birgalikda qo‘llanilishi mumkin; oxiri berk yo‘l tasvirlangan chiziq shu yo‘nalishdagi yon tomonda joylashgan qatnov qismiga burilish taqiqlanganligini ko‘rsatish uchun chiziladi; chetki chap tasmadan chapga burilishga ruxsat beruvchi yo‘naltirgich shu tasmadan qayrilishga ham ruxsat beradi"
+   },
+   {
+    "code": "1.19",
+    "c": "Torayish haqida ogohlantiruvchi chiziq",
+    "d": "Qatnov qismining toraygan (shu yo‘nalishdagi harakatlanish tasmalarining soni kamaygan) joyiga yoki qarama-qarshi yo‘nalishdan kelayotgan transport vositalari oqimlarini ajratuvchi 1.1 yoki 1.11 chizig‘iga yaqinlashganlik haqida ogohlantiruvchi chiziq. Birinchi holda 1.18.1 — 1.18.3 belgilari bilan qo‘llanilishi mumkin"
+   },
+   {
+    "code": "1.20",
+    "c": "1.13 chizig'iga yaqinlashish",
+    "d": "Haydovchini 1.13 chizig‘iga yaqinlashayotgani haqida ogohlantiradi"
+   },
+   {
+    "code": "1.21",
+    "c": "STOP yozuvi",
+    "d": "«STOP» — To‘xtang! yozuvi. 2.5 belgisi bilan birga qo‘llanilganda haydovchini 1.12 chizig‘iga yaqinlashayotganligi haqida ogohlantiradi"
+   },
+   {
+    "code": "1.22",
+    "c": "Yo'l raqami",
+    "d": "Yo‘l (harakatlanish yo‘nalishi) raqamini ko‘rsatadi"
+   },
+   {
+    "code": "1.23",
+    "c": "Yo'nalishli transport bo'lagi",
+    "d": "Yo‘lning faqat yo‘nalishli transport vositalari uchun mo‘ljallangan bo‘lagini bildiradi."
+   },
+   {
+    "code": "1.24",
+    "c": "Nogironlar to'xtab turish joyi",
+    "d": "Nogironligi bo‘lgan shaxslarning avtotransport vositalari uchun to‘xtab turish joyi"
+   },
+   {
+    "code": "1.25",
+    "c": "Piyodalar yo'lkasi",
+    "d": "Piyodalar yo‘lkasini yoki piyodalar va velosipedchilar birgalikda harakatlanishi mo‘ljallangan yo‘lkaning piyodalar uchun mo‘ljallangan qismini bildiradi"
+   },
+   {
+    "code": "1.26",
+    "c": "Velosiped yo'lkasi",
+    "d": "Velosiped yo‘lkasini yoki velosiped harakatlanishi uchun mo‘ljallangan tasmani bildiradi"
+   },
+   {
+    "code": "1.27",
+    "c": "Ogohlantiruvchi belgini takrorlovchi chiziq",
+    "d": "Ogohlantiruvchi yo‘l belgilarini takrorlovchi yo‘l chizig‘i"
+   },
+   {
+    "code": "1.28",
+    "c": "Taqiqlovchi belgini takrorlovchi chiziq",
+    "d": "Taqiqlovchi yo‘l belgilarini takrorlovchi yo‘l chizig‘i"
+   },
+   {
+    "code": "1.29",
+    "c": "Sun'iy yo'l notekisligi",
+    "d": "Sun'iy yo'l notekisligini bildiradi."
+   },
+   {
+    "code": "1.29.1",
+    "c": "Sun'iy notekislik (baland piyodalar o'tish joyi)",
+    "d": "Sun’iy notekislik (baland piyodalar o‘tish joyini bildiradi)."
+   },
+   {
+    "code": "1.29.2",
+    "c": "Sun'iy notekislik (3D baland o'tish joyi)",
+    "d": "Sun’iy notekislik (avtomobil yo‘llarida «3D» ko‘rinishdagi baland piyodalar o‘tish joyini bildiradi)."
+   },
+   {
+    "code": "1.29.3",
+    "c": "3D piyodalar o'tish joyi",
+    "d": "Avtomobil yo‘llarida «3D» ko‘rinishdagi piyodalar o‘tish joyi."
+   },
+   {
+    "code": "1.30",
+    "c": "Maktab",
+    "d": "Maktablarga yaqin yo‘lning qatnov qismidan maktab o‘quvchilarning chiqib qolish ehtimolini inobatga olgan holda maktablar joylashgan hududlar oldida chiziladi"
+   },
+   {
+    "code": "1.31",
+    "c": "Shovqin chiziqlari",
+    "d": "Aholi punktlaridan tashqarida yo‘llarning transport vositalari tez harakatlanadigan xavfli burilishlarida hamda aholi punktlarining piyodalar o‘tish joylariga yaqinlashuvda haydovchilar hushyorligini oshirish maqsadida termoplast yordamida chiziladigan «Shovqin chiziqlari»dan foydalanilishi mumkin"
+   },
+   {
+    "code": "1.32",
+    "c": "Chorraha maydoni",
+    "d": "Qatnov qismi kesishmasi hududiga yaqinlashayotganligini anglatib, oldinda tirbandlik yuzaga kelganligi tufayli majburiy to‘xtab, ko‘ndalang yo‘nalishdagi transport vositalarining harakatlanishiga to‘sqinlik tug‘diradigan bo‘lsa, chorrahaga kirish, agar to‘xtash chizig‘i yoki 5.33 yo‘l belgisidan o‘tib bo‘lgan haydovchiga esa qatnov qismlari kesishmasiga kirishni taqiqlanishini bildiradi"
+   },
+   {
+    "code": "2.1",
+    "c": "Yo'l inshootlarining tik elementlari",
+    "d": "Harakatlanayotgan transport vositalariga xavf tug‘diradigan yo‘l inshootlarining tik elementlari (ko‘priklar, yo‘l o‘tkazgich va estakadalar, ustunlar va boshqalar)ni bildiradi"
+   },
+   {
+    "code": "2.2",
+    "c": "Tunnel, ko'prik pastki peshtoqi",
+    "d": "Tunnellar, ko‘priklar, yo‘l o‘tkazgich va estakadalarning pastki peshtoqini bildiradi"
+   },
+   {
+    "code": "2.3",
+    "c": "Dumaloq ustunlar",
+    "d": "Ajratish mintaqalaridagi yoki xavfsizlik orolchalaridagi dumaloq ustunlarni bildiradi"
+   },
+   {
+    "code": "2.4",
+    "c": "Yo'naltiruvchi ustunlar",
+    "d": "Yo‘naltiruvchi, beton yoki temir beton ustunlar, to‘siq tirgaklar va hokazolarni bildiradi"
+   },
+   {
+    "code": "2.5",
+    "c": "Xavfli joylardagi to'siq yon yuzasi",
+    "d": "Yo‘lning kichik radiusli burilish, tik nishablik va boshqa xavfli joylarda yo‘l to‘siqlarining yon yuzalarini bildiradi"
+   },
+   {
+    "code": "2.6",
+    "c": "Boshqa joylardagi to'siq yon yuzasi",
+    "d": "Boshqa joylardagi to‘siqlarning yon yuzalarini bildiradi"
+   },
+   {
+    "code": "2.7",
+    "c": "Bordyur va xavfsizlik orolchalari",
+    "d": "Xavfli joylardagi to‘siqni (bordyurni) va yo‘l sathidan baland bo‘lgan xavfsizlik orolchalarini bildiradi."
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "c": "Xavflilik belgilari",
+  "desc": "Yo‘l harakati qoidalariga 4-ilova. Belgidagi raqam — xavfli yukning klassi.",
+  "notes": [],
+  "items": [
+   {
+    "code": "x1.1",
+    "k": "1.1–1.3",
+    "c": "Portlovchi moddalar va 1.1, 1.2 va 1.3 kichik klasslar buyumlari",
+    "d": ""
+   },
+   {
+    "code": "x1.4",
+    "k": "1.4",
+    "c": "Portlovchi moddalar va 1.4 kichik klass buyumlari",
+    "d": ""
+   },
+   {
+    "code": "x1.5",
+    "k": "1.5",
+    "c": "Portlovchi moddalar va 1.5 kichik klass buyumlari",
+    "d": ""
+   },
+   {
+    "code": "x1.6",
+    "k": "1.6",
+    "c": "Portlovchi moddalar va 1.6 kichik klass buyumlari",
+    "d": ""
+   },
+   {
+    "code": "x2.2",
+    "k": "2",
+    "c": "Alangalanmaydigan, notoksik gazlar",
+    "d": ""
+   },
+   {
+    "code": "x2.1",
+    "k": "2",
+    "c": "Tez alangalanadigan gazlar va suyuqliklar",
+    "d": ""
+   },
+   {
+    "code": "x4.1",
+    "k": "4.1",
+    "c": "Tez alangalanadigan qattiq moddalar, o‘zi reaktiv moddalar va desensibilashgan portlovchi moddalar",
+    "d": ""
+   },
+   {
+    "code": "x4.2",
+    "k": "4.2",
+    "c": "O‘z-o‘zidan yonuvchi moddalar",
+    "d": ""
+   },
+   {
+    "code": "x4.3",
+    "k": "4.3",
+    "c": "Suv tekkanda tez alangalanadigan gaz ajratuvchi moddalar",
+    "d": ""
+   },
+   {
+    "code": "x5.1",
+    "k": "5.1",
+    "c": "Oksidlovchi moddalar",
+    "d": ""
+   },
+   {
+    "code": "x5.2",
+    "k": "5.2",
+    "c": "Organik peroksidlar",
+    "d": ""
+   },
+   {
+    "code": "x6.1",
+    "k": "6.1",
+    "c": "Toksik moddalar",
+    "d": ""
+   },
+   {
+    "code": "x6.2",
+    "k": "6.2",
+    "c": "Infeksiyali moddalar",
+    "d": ""
+   },
+   {
+    "code": "x7.1",
+    "k": "7 (I)",
+    "c": "I toifali radioaktiv materiallar",
+    "d": ""
+   },
+   {
+    "code": "x7.2",
+    "k": "7 (II)",
+    "c": "II toifali radioaktiv materiallar",
+    "d": ""
+   },
+   {
+    "code": "x7.3",
+    "k": "7 (III)",
+    "c": "III toifali radioaktiv materiallar",
+    "d": ""
+   },
+   {
+    "code": "x8",
+    "k": "8",
+    "c": "Korroziyalanuvchi moddalar",
+    "d": ""
+   },
+   {
+    "code": "x9",
+    "k": "9",
+    "c": "Boshqa xavfli moddalar va buyumlar",
+    "d": ""
+   }
+  ]
+ }
+]
