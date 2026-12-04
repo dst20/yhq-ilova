@@ -2,6 +2,101 @@
  "_izoh": "Savol raqamlari questions.json dagi tartib raqami (1 dan boshlanadi)",
  "topics": [
   {
+   "id": "umumiy",
+   "title": "Umumiy qoidalar",
+   "icon": "📘",
+   "desc": "Qoidalar haqida · Asosiy atamalar",
+   "sections": [
+    {
+     "id": "qoidalar_haqida",
+     "title": "Qoidalar va qonun haqida",
+     "q": [
+      1160,
+      1251,
+      1252,
+      1256
+     ]
+    },
+    {
+     "id": "atama_yol",
+     "title": "Atamalar: yo'l va uning qismlari",
+     "q": [
+      551,
+      561,
+      807,
+      813,
+      818,
+      820,
+      829,
+      830,
+      874,
+      884,
+      893,
+      895,
+      911,
+      920,
+      925,
+      955,
+      970,
+      997,
+      1108,
+      1270
+     ]
+    },
+    {
+     "id": "atama_tv",
+     "title": "Atamalar: transport vositalari va toifalari",
+     "q": [
+      501,
+      521,
+      863,
+      953,
+      987,
+      992,
+      1110,
+      1223,
+      1269
+     ]
+    },
+    {
+     "id": "atama_harakat",
+     "title": "Atamalar: harakat, manyovr va to'xtash",
+     "q": [
+      147,
+      531,
+      581,
+      752,
+      761,
+      841,
+      1011,
+      1012,
+      1013,
+      1049,
+      1106,
+      1128,
+      1129,
+      1161,
+      1204
+     ]
+    },
+    {
+     "id": "atama_boshqa",
+     "title": "Atamalar: harakat qatnashchilari va boshqalar",
+     "q": [
+      221,
+      601,
+      805,
+      835,
+      859,
+      896,
+      910,
+      1002,
+      1014
+     ]
+    }
+   ]
+  },
+  {
    "id": "belgilar",
    "title": "Yo'l belgilari",
    "icon": "🚸",
