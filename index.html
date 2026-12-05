@@ -6,8 +6,8 @@
 <title>YHQ test — AVTO DOSTONBEK</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b1530">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" href="icon-192.png?v=3">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 /* ---------- ranglar: kunduzgi (light) va tungi (dark) ---------- */
@@ -281,7 +281,16 @@ button{font:inherit;color:inherit}
 .qnew{display:inline-block;background:var(--warn);color:#111;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;margin:0 0 8px 6px}
 .qt{font-weight:700;font-size:17.5px;line-height:1.4}
 .pic{margin-bottom:12px}
-.wm{position:relative}
+.wm{position:relative;cursor:zoom-in}
+.wm::after{content:'🔍';position:absolute;left:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;font-size:16px;pointer-events:none}
+.wm:not(.ok)::after{display:none}
+.zv{position:fixed;inset:0;z-index:400;background:#000;display:none;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+.zv.on{display:block}
+.zv img{position:absolute;left:50%;top:50%;max-width:100vw;max-height:100vh;transform-origin:0 0;will-change:transform;-webkit-user-drag:none}
+.zv .zx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.zv .zh{position:absolute;bottom:calc(72px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(255,255,255,.75);font-size:13px;pointer-events:none;transition:opacity .4s}
+.zv .zb{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));right:12px;display:flex;gap:8px;z-index:2}
+.zv .zb button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;cursor:pointer}
 .wm:not(.ok) img.wmlogo{display:none!important}
 .wm img.wmlogo{position:absolute!important;right:10px;bottom:10px;width:13%!important;min-width:34px;max-width:70px;height:auto!important;aspect-ratio:1/1!important;margin:0!important;
   border-radius:50%!important;background:transparent!important;box-shadow:0 2px 8px rgba(0,0,0,.35)!important;opacity:.92;pointer-events:none;object-fit:contain!important}
@@ -541,7 +550,7 @@ goFull();
 if (tg) { try { tg.onEvent('fullscreenFailed', () => {}); } catch (e) {} }
 // sichqoncha bilan foydalanadigan kompyuterlar uchun to'liq ekran tugmasi
 const SHOW_FULL_BTN = DESKTOP_TG || (!tg && matchMedia('(pointer:fine)').matches && document.fullscreenEnabled);
-const LOGO = `<div class="brand"><img src="logo.png" alt="" onerror="this.remove()"><b>AVTO DOSTONBEK</b><span>Yo'l harakati qoidalari</span></div>`;
+const LOGO = `<div class="brand"><img src="logo.png?v=3" alt="" onerror="this.remove()"><b>AVTO DOSTONBEK</b><span>Yo'l harakati qoidalari</span></div>`;
 const SIZE = 20, PASS = 18, LETTERS = ['F1','F2','F3','F4','F5','F6','F7','F8'];
 let Q = [], S = null, timerId = null, view = 'home';
 const $ = s => document.querySelector(s);
@@ -591,7 +600,7 @@ function authScreen(mode, msg, ok) {
   const L = authMode === 'login', last = ls.get('yhq_last_login', '');
   $('#app').innerHTML = `<div class="auth">
     <div style="display:flex;justify-content:flex-end;margin-bottom:-10px"><button class="scriptbtn plain nocyr" onclick="toggleScript()">${scriptLabel()}</button></div>
-    <div class="logo"><img src="logo.png" alt="" onerror="this.remove()"><b>AVTO DOSTONBEK</b><span>YHQ imtihoniga tayyorlov</span></div>
+    <div class="logo"><img src="logo.png?v=3" alt="" onerror="this.remove()"><b>AVTO DOSTONBEK</b><span>YHQ imtihoniga tayyorlov</span></div>
     <div class="tabs"><button class="${L ? 'on' : ''}" onclick="authScreen('login')">Kirish</button>
       <button class="${L ? '' : 'on'}" onclick="authScreen('register')">Ro'yxatdan o'tish</button></div>
     <div class="card" style="padding:16px">
@@ -675,7 +684,7 @@ async function boot() {
 const store = { get: () => ls.get('yhq_tickets', {}), set: v => ls.set('yhq_tickets', v) };
 /* ---------- xatolar: o'quvchi xato qilgan savol darhol shu yerga qo'shiladi ---------- */
 // savol rasmi + burchakda logo
-const qimg = (src, lazy) => `<div class="wm"><img src="${esc(src)}" alt=""${lazy ? ' loading="lazy"' : ''} onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.remove()"><img class="wmlogo" src="logo.png" alt="" onerror="this.remove()"></div>`;
+const qimg = (src, lazy) => `<div class="wm" onclick="zoomOpen('${esc(src)}')"><img src="${esc(src)}" alt=""${lazy ? ' loading="lazy"' : ''} onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.remove()"><img class="wmlogo" src="logo.png?v=3" alt="" onerror="this.remove()"></div>`;
 const qkey = q => q.q + '|' + (q.image || '');
 const mist = {
   get: () => ls.get('yhq_mistakes', []),
@@ -1023,7 +1032,7 @@ function home() {
   $('#app').innerHTML = `
     <div class="hero">
       <div class="hname nocyr">BOLTABOYEV DOSTONBEK</div>
-      <div class="hrow"><img src="logo.png" alt="" onerror="this.remove()">
+      <div class="hrow"><img src="logo.png?v=3" alt="" onerror="this.remove()">
         <div class="hslogan">Biz bilan prava oling!</div>
         <div class="htools">
         <button class="scriptbtn nocyr" onclick="toggleScript()" title="Lotin / Кирилл">${scriptLabel()}</button>
@@ -1916,7 +1925,7 @@ async function makeCard(o) {
   x.fillStyle = 'rgba(255,255,255,.05)';
   [[W - 60, 140, 270], [40, H - 60, 240], [W - 140, H - 300, 90]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); });
   let lx = 80;
-  try { const L = await loadImg('logo.png');
+  try { const L = await loadImg('logo.png?v=3');
     x.save(); x.beginPath(); x.arc(155, 150, 75, 0, 7); x.clip(); x.drawImage(L, 80, 75, 150, 150); x.restore();
     x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 4; x.beginPath(); x.arc(155, 150, 75, 0, 7); x.stroke(); lx = 260;
   } catch (e) {}
@@ -1999,6 +2008,88 @@ async function audPlay(n) {
   AUD.play().catch(() => toast('Ovozni ijro etib bo\'lmadi')); tap();
 }
 function audStop() { if (AUD) { AUD.pause(); AUD = null; } AUD_Q = null; audUi(); }
+
+/* ---------- rasmni kattalashtirish: bosish → to'liq ekran, 2 barmoq / 2 marta bosish / g'ildirak bilan zoom ---------- */
+const ZM = {s: 1, x: 0, y: 0, w: 0, h: 0, pts: new Map(), start: null, lastTap: 0, moved: false};
+function zoomEl() {
+  let z = $('#zv'); if (z) return z;
+  z = document.createElement('div'); z.id = 'zv'; z.className = 'zv';
+  z.innerHTML = `<img alt=""><button class="zx" onclick="zoomClose()" aria-label="Yopish">✕</button>
+    <div class="zb"><button onclick="zoomStep(1/1.6)">−</button><button onclick="zoomStep(1.6)">+</button></div>
+    <div class="zh">Kattalashtirish: 2 barmoq bilan yoki 2 marta bosing</div>`;
+  document.body.appendChild(z);
+  z.addEventListener('pointerdown', zDown); z.addEventListener('pointermove', zMove);
+  z.addEventListener('pointerup', zUp); z.addEventListener('pointercancel', zUp);
+  z.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.2 : 1 / 1.2); }, {passive: false});
+  return z;
+}
+function zApply(anim) {
+  const im = $('#zv img'); if (!im) return;
+  const W = innerWidth, H = innerHeight, sw = ZM.w * ZM.s, sh = ZM.h * ZM.s;
+  // chegaradan chiqib ketmasin
+  ZM.x = sw <= W ? (W - sw) / 2 : Math.min(0, Math.max(W - sw, ZM.x));
+  ZM.y = sh <= H ? (H - sh) / 2 : Math.min(0, Math.max(H - sh, ZM.y));
+  im.style.transition = anim ? 'transform .2s' : 'none';
+  im.style.transform = `translate(${ZM.x}px,${ZM.y}px) scale(${ZM.s})`;
+}
+function zoomAt(cx, cy, f) {
+  const s = Math.min(6, Math.max(1, ZM.s * f)); f = s / ZM.s;
+  ZM.x = cx - (cx - ZM.x) * f; ZM.y = cy - (cy - ZM.y) * f; ZM.s = s; zApply(true);
+}
+function zoomStep(f) { zoomAt(innerWidth / 2, innerHeight / 2, f); }
+function zoomOpen(src) {
+  const z = zoomEl(), im = z.querySelector('img');
+  im.onload = () => {
+    const k = Math.min(innerWidth / im.naturalWidth, innerHeight / im.naturalHeight);
+    ZM.w = im.naturalWidth * k; ZM.h = im.naturalHeight * k;
+    im.style.left = '0'; im.style.top = '0'; im.style.maxWidth = 'none'; im.style.maxHeight = 'none';
+    im.style.width = ZM.w + 'px'; im.style.height = ZM.h + 'px';
+    ZM.s = 1; ZM.x = 0; ZM.y = 0; zApply(false);
+  };
+  im.src = src; z.classList.add('on'); document.body.style.overflow = 'hidden';
+  const h = z.querySelector('.zh'); h.style.opacity = 1; setTimeout(() => { h.style.opacity = 0; }, 2500);
+  try { if (tg && tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {}
+  if (tg) tg.BackButton.show();
+  tap();
+}
+function zoomClose() {
+  const z = $('#zv'); if (!z || !z.classList.contains('on')) return false;
+  z.classList.remove('on'); document.body.style.overflow = '';
+  try { if (tg && tg.enableVerticalSwipes) tg.enableVerticalSwipes(); } catch (e) {}
+  return true;
+}
+function zDown(e) {
+  if (e.target.closest('button')) return;
+  e.currentTarget.setPointerCapture(e.pointerId);
+  ZM.pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); ZM.moved = false;
+  ZM.start = {pts: new Map([...ZM.pts].map(([k, v]) => [k, {...v}])), s: ZM.s, x: ZM.x, y: ZM.y};
+}
+function zMove(e) {
+  if (!ZM.pts.has(e.pointerId)) return;
+  ZM.pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  const st = ZM.start, P = [...ZM.pts.values()], S = [...st.pts.values()];
+  if (P.length >= 2 && S.length >= 2) {           // 2 barmoq — zoom
+    const d0 = Math.hypot(S[0].x - S[1].x, S[0].y - S[1].y), d1 = Math.hypot(P[0].x - P[1].x, P[0].y - P[1].y);
+    const c0 = {x: (S[0].x + S[1].x) / 2, y: (S[0].y + S[1].y) / 2}, c1 = {x: (P[0].x + P[1].x) / 2, y: (P[0].y + P[1].y) / 2};
+    const s = Math.min(6, Math.max(1, st.s * d1 / (d0 || 1))), f = s / st.s;
+    ZM.s = s; ZM.x = c1.x - (c0.x - st.x) * f; ZM.y = c1.y - (c0.y - st.y) * f; ZM.moved = true; zApply(false);
+  } else if (P.length === 1 && S.length) {        // 1 barmoq — surish
+    const dx = P[0].x - S[0].x, dy = P[0].y - S[0].y;
+    if (Math.abs(dx) + Math.abs(dy) > 6) ZM.moved = true;
+    ZM.x = st.x + dx; ZM.y = st.y + dy; zApply(false);
+  }
+}
+function zUp(e) {
+  if (!ZM.pts.has(e.pointerId)) return;
+  const was = ZM.pts.size; ZM.pts.delete(e.pointerId);
+  ZM.start = {pts: new Map([...ZM.pts].map(([k, v]) => [k, {...v}])), s: ZM.s, x: ZM.x, y: ZM.y};
+  if (was === 1 && !ZM.moved) {
+    const now = Date.now();
+    if (now - ZM.lastTap < 300) { ZM.lastTap = 0; ZM.s > 1.05 ? (ZM.s = 1, zApply(true)) : zoomAt(e.clientX, e.clientY, 2.5); }
+    else { ZM.lastTap = now; if (ZM.s <= 1.05 && !e.target.closest('img')) setTimeout(() => { if (ZM.lastTap === now) zoomClose(); }, 300); }
+  }
+}
+addEventListener('resize', () => { const z = $('#zv'); if (z && z.classList.contains('on')) { const im = z.querySelector('img'); if (im.naturalWidth) im.onload(); } });
 
 /* ---------- YHQ izohi: har bir savolga band / ilova havolasi (refs.json) ---------- */
 let REFS = {};
@@ -2173,7 +2264,8 @@ function sendResult() {
 function back() { const t = S && S.ticket, m = S && S.mode, k = S && S.tk, mix = S && !S.ticket && !S.mode && S.idx.length !== 20; S = null; t ? tickets() : m === 'all' ? allq() : m === 'topic' ? topic(k) : m === 'saved' ? savedView() : mix ? mixView() : home(); }
 document.addEventListener('keydown', e => {
   if (sgOpen) { if (e.key === 'Escape') signClose(); else if (e.key === 'ArrowRight') signOpen(sgOpen[0], sgOpen[1] + 1); else if (e.key === 'ArrowLeft') signOpen(sgOpen[0], sgOpen[1] - 1); return; }
-  if (e.key === 'Escape' && shareClose()) return;
+  if (e.key === 'Escape' && (zoomClose() || shareClose())) return;
+  if ($('#zv.on')) { if (e.key === '+' || e.key === '=') zoomStep(1.6); else if (e.key === '-') zoomStep(1 / 1.6); return; }
   // F1–F5 — javob, F6 — oldingi savol, F7 — keyingi savol (raqamlar va strelkalar ham ishlaydi)
   const fk = /^F([1-7])$/.exec(e.key), fn = fk ? +fk[1] : 0;
   if (!S || S.result) return;
@@ -2185,7 +2277,7 @@ document.addEventListener('keydown', e => {
   else if (fn === 6 || e.key === 'ArrowLeft') go(S.pos - 1);
 });
 if (tg) tg.BackButton.onClick(() => {
-  if (signClose() || shareClose()) return;
+  if (zoomClose() || signClose() || shareClose()) return;
   if (S && !S.result) askQuit();
   else if (S) back();
   else if (view === 'topic') (TOPICS[curTopic] && TOPICS[curTopic].home ? home() : topics());
