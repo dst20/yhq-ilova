@@ -493,6 +493,21 @@ button{font:inherit;color:inherit}
 .rv img{display:block;width:100%;max-width:360px;border-radius:10px;margin:8px 0 4px}
 .rv .w{color:var(--bad);margin-top:6px}
 .rv .a{color:var(--ok);margin-top:3px;font-weight:600}
+.rv.okc{border-left:0;box-shadow:inset 4px 0 0 var(--ok)}.rv.badc{box-shadow:inset 4px 0 0 var(--bad)}.rv.skc{box-shadow:inset 4px 0 0 var(--muted)}
+.rv .s{color:var(--muted);margin-top:6px;font-style:italic}
+.rvtabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.rvtabs button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.rvtabs button.on{background:var(--accent,#3b82f6);border-color:transparent;color:#fff}
+.rvtabs button b{margin-left:4px}
+.stbtn{font-size:14px;gap:6px;display:flex;align-items:center;cursor:pointer;font:inherit;font-weight:800;color:var(--text)}
+.stbtn .o{color:var(--ok)}.stbtn .x{color:var(--bad)}.stbtn .n{color:var(--muted)}
+.stpanel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 4px}
+.stpanel button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font:inherit;color:var(--text);cursor:pointer}
+.stpanel button.on{border-color:var(--accent,#3b82f6);box-shadow:0 0 0 2px var(--accent,#3b82f6) inset}
+.sthint{font-size:12.5px;color:var(--muted);text-align:center;margin:2px 0 6px}
+.navall{display:block;width:100%;margin:2px 0 6px;padding:8px;border-radius:12px;border:1px dashed var(--line);background:none;color:var(--text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.navempty{padding:10px 4px;color:var(--muted);font-size:14px}
+.stpanel b{display:block;font-size:24px}.stpanel span{display:block;font-size:12.5px;color:var(--muted)}
 
 /* ---------- kompyuter ekrani ---------- */
 @media (min-width:900px){
@@ -518,7 +533,7 @@ button{font:inherit;color:inherit}
   .bar .btn{max-width:260px}
   .res{max-width:560px;margin:6px auto 0}
   .after{max-width:560px;margin:0 auto}
-  .rvs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rvs{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
   .rvs .rv{margin:0}
 }
 </style>
@@ -1459,9 +1474,12 @@ function render() {
   const i = S.idx[S.pos], q = Q[i], a = S.ans[S.pos], opts = S.opts[S.pos];
   const total = S.idx.length;
   const answered = S.ans.filter(x => x != null).length;
-  const nav = S.idx.map((_, k) => {
+  const nf = S.nf || 'all';
+  const navItems = S.idx.map((_, k) => {
     const st = S.ans[k] == null ? '' : (S.opts[k][S.ans[k]].ok ? 'ok' : 'bad');
+    if (nf !== 'all' && (nf === 'none' ? st !== '' : st !== nf)) return '';
     return `<button class="nv ${st} ${k === S.pos ? 'cur' : ''}" onclick="go(${k})">${k + 1}</button>`; }).join('');
+  const nav = navItems || `<div class="navempty">${nf === 'ok' ? "To'g'ri javob berilgan savol yo'q" : nf === 'bad' ? "Xato javob berilgan savol yo'q" : "Belgilanmagan savol qolmadi"}</div>`;
   const optHtml = opts.map((o, k) => {
     let cls = '';
     if (a != null) { if (o.ok) cls = 'ok'; else if (k === a) cls = 'bad'; }
@@ -1474,6 +1492,11 @@ function render() {
       ${S.ticket ? `<button class="iconbtn star ${MUS.on() ? 'on' : ''}" onclick="toggleMusic(this)" title="Bilet musiqasi">${MUS.on() ? '🎵' : '🔇'}</button>` : ''}
       <button class="iconbtn star ${saved.has(q) ? 'on' : ''}" onclick="toggleSave(${i},this)" title="Saqlash">${saved.has(q) ? '★' : '☆'}</button>
       ${S.end ? '<div class="pill" id="timer">⏱</div>' : ''}</div>
+    ${(() => { const c = liveStat(); return `<button class="pill stbtn" onclick="S.stat=!S.stat;render()" title="Natija: to'g'ri / xato / belgilanmagan">📊 <span class="o">✓${c.ok}</span> <span class="x">✗${c.bad}</span> <span class="n">○${c.none}</span></button>`
+      + (S.stat ? `<div class="stpanel">`
+        + [['ok', 'var(--ok)', c.ok, "to'g'ri"], ['bad', 'var(--bad)', c.bad, 'xato'], ['none', 'inherit', c.none, 'belgilanmagan']]
+          .map(([f, col, v, l]) => `<button class="${(S.nf || 'all') === f ? 'on' : ''}" onclick="navFilter('${f}')"><b style="color:${col}">${v}</b><span>${l}</span></button>`).join('')
+        + `</div>${S.nf && S.nf !== 'all' ? `<button class="navall" onclick="navFilter('all')">✕ Filtrni olib tashlash — hamma savollar</button>` : `<div class="sthint">Bosing — faqat o'sha savollar raqami qoladi</div>`}` : ''); })()}
     <div class="qbar"><i style="width:${Math.round(answered * 100 / total)}%"></i></div>
     ${S.end ? '<div class="tbar" title="Qolgan vaqt"><i id="tbar"></i></div>' : ''}
     <div class="nav ${total > 50 ? 'long' : ''}" id="nav">${nav}</div>
@@ -2193,6 +2216,18 @@ async function refToggle(btn, i) {
 }
 
 /* ---------- natija ---------- */
+function navFilter(f) { S.nf = (S.nf === f) ? 'all' : f; render(); }
+function liveStat() {
+  let ok = 0, bad = 0;
+  S.ans.forEach((a, k) => { if (a != null) { if (S.opts[k][a].ok) ok++; else bad++; } });
+  return {ok, bad, none: S.idx.length - ok - bad};
+}
+let RVF = 'all';
+function rvFilter(f, btn) {
+  RVF = f;
+  document.querySelectorAll('.rvtabs button').forEach(b => b.classList.toggle('on', b === btn));
+  document.querySelectorAll('.rvs .rv').forEach(el => { el.style.display = (f === 'all' || el.dataset.st === f) ? '' : 'none'; });
+}
 function finish() {
   clearInterval(timerId);
   const allMode = S.mode === 'all';
@@ -2217,12 +2252,23 @@ function finish() {
   const dur = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
   const color = isExam ? (passed ? 'var(--ok)' : 'var(--bad)') : (pct >= 90 ? 'var(--ok)' : pct >= 70 ? 'var(--warn)' : 'var(--bad)');
   const wrong = S.idx.map((i, k) => ({i, k})).filter(({k}) => S.ans[k] == null ? !(allMode || S.failed) : !S.opts[k][S.ans[k]].ok);
-  const review = wrong.map(({i, k}) => {
-    const q = Q[i], mine = S.ans[k] == null ? 'javob berilmadi' : S.opts[k][S.ans[k]].t;
-    return `<div class="rv card"><div class="h">${k + 1}. ${esc(q.q)}</div>
+  const items = S.idx.map((i, k) => ({i, k, st: S.ans[k] == null ? 'none' : S.opts[k][S.ans[k]].ok ? 'ok' : 'bad'}))
+    .filter(({st}) => !(allMode && st === 'none'));
+  const cnt = {ok: items.filter(x => x.st === 'ok').length, bad: items.filter(x => x.st === 'bad').length, none: items.filter(x => x.st === 'none').length};
+  RVF = 'all';
+  const review = items.map(({i, k, st}) => {
+    const q = Q[i];
+    const line = st === 'ok' ? `<div class="a">✓ ${esc(S.opts[k][S.ans[k]].t)}</div>`
+      : st === 'bad' ? `<div class="w">✗ ${esc(S.opts[k][S.ans[k]].t)}</div><div class="a">✓ ${esc(q.options[q.correct])}</div>`
+      : `<div class="s">○ Belgilanmagan</div><div class="a">✓ ${esc(q.options[q.correct])}</div>`;
+    return `<div class="rv card ${st === 'ok' ? 'okc' : st === 'bad' ? 'badc' : 'skc'}" data-st="${st}"><div class="h">${k + 1}. ${esc(q.q)}</div>
       ${q.image ? qimg(q.image, true) : ''}
-      <div class="w">✗ ${esc(mine)}</div><div class="a">✓ ${esc(q.options[q.correct])}</div>
+      ${line}
       <button class="sv ${saved.has(q) ? 'on' : ''}" data-full="1" onclick="toggleSave(${i},this)">${saved.has(q) ? '★ Saqlangan' : '☆ Saqlash'}</button></div>`; }).join('');
+  const tabs = `<div class="rvtabs"><button class="on" onclick="rvFilter('all',this)">Hammasi<b>${items.length}</b></button>`
+    + `<button onclick="rvFilter('ok',this)">✓ To'g'ri<b>${cnt.ok}</b></button>`
+    + `<button onclick="rvFilter('bad',this)">✗ Xato<b>${cnt.bad}</b></button>`
+    + (cnt.none ? `<button onclick="rvFilter('none',this)">○ Belgilanmagan<b>${cnt.none}</b></button>` : '') + '</div>';
   const title = S.mode === 'saved' ? 'Saqlangan savollar' : S.mode === 'topic' ? esc(S.ttl) : S.mode === 'all' ? 'Barcha testlar' : S.mode === 'err' ? 'Xatolar' : S.ticket ? S.ticket + '-bilet' : (n === 20 ? 'Imtihon' : n + ' talik test');
   const left = mist.indices().length;
   LAST_SHARE = { title: S.mode === 'topic' ? S.ttl : title, s: score, n, pct, sec: secs, wrong: wrongN + skipped,
@@ -2237,8 +2283,9 @@ function finish() {
         ${isExam ? (passed ? '✅ Imtihondan o\'tdingiz!' : S.exam ? '❌ Imtihon topshirilmadi' + (S.failed ? '<small style="display:block;font-size:13px;font-weight:600;margin-top:4px">3 ta xato javob berildi</small>' : '') : '❌ O\'tish uchun kamida 18 ta kerak')
                  + (S.timeout ? '<small style="display:block;font-size:13px;font-weight:600;margin-top:4px">⏰ Vaqt tugadi</small>' : '')
                  : (pct >= 90 ? '🔥 Zo\'r natija!' : pct >= 70 ? '👍 Yaxshi, yana ozgina!' : '📖 Ko\'proq mashq qiling')}</div>
-      <div class="rgrid"><div><b style="color:var(--ok)">${score}</b><span>to'g'ri</span></div>
-        <div><b style="color:var(--bad)">${wrongN + skipped}</b><span>xato${skipped ? ' / javobsiz' : ''}</span></div>
+      <div class="rgrid" style="grid-template-columns:repeat(${skipped ? 4 : 3},1fr)"><div><b style="color:var(--ok)">${score}</b><span>to'g'ri</span></div>
+        <div><b style="color:var(--bad)">${wrongN}</b><span>xato</span></div>
+        ${skipped ? `<div><b>${skipped}</b><span>belgilanmagan</span></div>` : ''}
         <div><b>${dur}</b><span>vaqt</span></div></div>
     </div>
     <div class="after">
@@ -2252,7 +2299,7 @@ function finish() {
       <button class="btn alt" onclick="home()">🏠 Bosh sahifa</button>
       <button class="btn" onclick="shareResult()">📤 Natijani rasm qilib ulashish</button>
     </div>
-    ${wrong.length ? '<div class="sec">Xatolar ustida ishlash · ' + wrong.length + ' ta</div><div class="rvs">' + review + '</div>' : ''}`;
+    ${items.length ? '<div class="sec">Barcha savollar · ' + items.length + ' ta</div>' + tabs + '<div class="rvs">' + review + '</div>' : ''}`;
   if (tg) tg.BackButton.show();
   window.scrollTo(0, 0);
 }
