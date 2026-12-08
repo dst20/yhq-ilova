@@ -108,6 +108,8 @@ button{font:inherit;color:inherit}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .tk{position:relative;border:1px solid var(--line);border-radius:14px;padding:12px 0 10px;font-size:19px;font-weight:800;
   background:var(--card);cursor:pointer;box-shadow:var(--shadow);font-variant-numeric:tabular-nums}
+.tkw{display:flex;flex-direction:column;gap:5px}
+.tkl{border:1px solid color-mix(in srgb,#e11d2a 40%,var(--line));background:color-mix(in srgb,#e11d2a 10%,var(--card));color:var(--text);border-radius:10px;padding:6px 0;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .tk span{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
 .tk.pass{background:var(--okSoft);border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--okText)}
 .tk.fail{background:var(--badSoft);border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--badText)}
@@ -1076,8 +1078,6 @@ function home() {
         <div><b>Imtihon</b><small>20 savol · 25 daqiqa</small></div></button>
       <button class="mi" onclick="mixView()"><div class="ic c3">🔀</div>
         <div><b>Aralash savollar</b><small>50 · 100 · 200 talik</small></div></button>
-      <button class="mi" onclick="lessons()"><div class="ic c7">🎬</div>
-        <div><b>Darsliklar</b><small>Video darslar</small></div></button>
       <button class="mi" onclick="shpView()"><div class="ic c8">🧾</div>
         <div><b>Shpargalkalar</b><small>Raqamlar va atamalar</small></div></button>
       ${TOPICS.length ? `<button class="mi" onclick="topics()"><div class="ic c6">📚</div>
@@ -1144,7 +1144,8 @@ function tickets() {
     const cls = r != null ? (r >= PASS ? 'pass' : 'fail') : '';
     const nw = Q.slice((i - 1) * SIZE, i * SIZE).some(x => x.new);
     const tot = Math.min(SIZE, Q.length - (i - 1) * SIZE);
-    html += `<button class="tk ${cls}" onclick="start(${i})">${nw ? '<i class="nb">YANGI</i>' : ''}${i}<span>${r != null ? r + '/' + tot : 'bilet'}</span></button>`;
+    html += `<div class="tkw"><button class="tk ${cls}" onclick="start(${i})">${nw ? '<i class="nb">YANGI</i>' : ''}${i}<span>${r != null ? r + '/' + tot : 'bilet'}</span></button>`
+      + (tkVideo(i) ? `<button class="tkl" onclick="tkLearn(${i})" title="${i}-biletni o'rganish (video)">▶ O'rganish</button>` : '') + '</div>';
   }
   const passed = Object.values(done).filter(v => v >= PASS).length;
   $('#app').innerHTML = `
@@ -1259,6 +1260,41 @@ function ytId(u) {
   const m = String(u || '').match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
   return m ? m[1] : (/^[\w-]{11}$/.test(u || '') ? u : null);
 }
+// bilet raqami -> YouTube video (lessons.json, «shablon» bo'limidan: "bilet": N yoki nomidagi «N-bilet»)
+function tkVideo(n) {
+  for (const sec of LESSONS) for (const v of (sec.videos || [])) {
+    const b = v.bilet != null ? +v.bilet : +((String(v.title || '').match(/(\d+)\s*-\s*bilet/i) || [])[1] || 0);
+    if (b === n && ytId(v.url)) return v;
+  }
+  return null;
+}
+let tkvBack = null;
+function tkLearn(n, fromTest) {
+  const v = tkVideo(n); if (!v) return;
+  view = 'tkVideo'; tkvBack = fromTest ? 'test' : 'list';
+  if (tg) tg.BackButton.show();
+  if (typeof MUS !== 'undefined' && MUS.stop) try { MUS.stop(); } catch (e) {}
+  const id = ytId(v.url), yurl = 'https://www.youtube.com/watch?v=' + id;
+  const max = Math.ceil(Q.length / SIZE);
+  let prev = 0, next = 0;
+  for (let i = n - 1; i >= 1; i--) if (tkVideo(i)) { prev = i; break; }
+  for (let i = n + 1; i <= max; i++) if (tkVideo(i)) { next = i; break; }
+  $('#app').innerHTML = `
+    <div class="top"><button class="iconbtn" onclick="tkLearnBack()">←</button>
+      <div class="grow ttl">🎬 ${n}-biletni o'rganish<small>Video tahlil</small></div></div>
+    <div class="playwrap">
+      <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&modestbranding=1"
+        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="vt">${esc(v.title || n + '-bilet')}</div>
+      ${tkvBack === 'test' ? `<button class="btn" onclick="tkLearnBack()">📝 Testga qaytish</button>` : `<button class="btn" onclick="start(${n})">📝 ${n}-biletni ishlash</button>`}
+      <button class="btn alt" onclick="openYT('${yurl}')">▶️ YouTube'da ochish</button>
+      ${tkvBack === 'list' ? `<div style="display:flex;gap:8px">
+        ${prev ? `<button class="btn alt" onclick="tkLearn(${prev})">← ${prev}-bilet</button>` : ''}
+        ${next ? `<button class="btn alt" onclick="tkLearn(${next})">${next}-bilet →</button>` : ''}</div>` : ''}
+    </div>`;
+  window.scrollTo(0, 0);
+}
+function tkLearnBack() { if (tkvBack === 'test' && S && !S.result) { view = null; render(); } else tickets(); }
 function lessons() {
   clearInterval(timerId); S = null; view = 'lessons';
   if (tg) tg.BackButton.show();
@@ -1489,6 +1525,7 @@ function render() {
   $('#app').innerHTML = `
     <div class="top"><button class="iconbtn" onclick="askQuit()">✕</button>
       <div class="grow ttl">${title}<small>Savol ${S.pos + 1} / ${total} · javob berildi: ${answered}</small></div>
+      ${S.ticket && tkVideo(S.ticket) ? `<button class="iconbtn" onclick="tkLearn(${S.ticket},true)" title="Biletni o'rganish (video)">🎬</button>` : ''}
       ${S.ticket ? `<button class="iconbtn star ${MUS.on() ? 'on' : ''}" onclick="toggleMusic(this)" title="Bilet musiqasi">${MUS.on() ? '🎵' : '🔇'}</button>` : ''}
       <button class="iconbtn star ${saved.has(q) ? 'on' : ''}" onclick="toggleSave(${i},this)" title="Saqlash">${saved.has(q) ? '★' : '☆'}</button>
       ${S.end ? '<div class="pill" id="timer">⏱</div>' : ''}</div>
@@ -2328,6 +2365,7 @@ if (tg) tg.BackButton.onClick(() => {
   if (S && !S.result) askQuit();
   else if (S) back();
   else if (view === 'topic') (TOPICS[curTopic] && TOPICS[curTopic].home ? home() : topics());
+  else if (view === 'tkVideo') tkLearnBack();
   else if (view === 'lessonPlay') lessonList(curLs);
   else if (view === 'rule') rules();
   else if (view === 'shpSec') shpView();
