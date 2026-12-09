@@ -619,35 +619,26 @@
    "id": "toxtash_mavzu",
    "title": "13-bob. To‘xtash va to‘xtab turish",
    "icon": "🅿️",
-   "desc": "100 ta savol",
+   "desc": "72 ta savol",
    "sections": [
     {
      "id": "toxtash",
      "title": "To‘xtash va to‘xtab turish",
      "q": [
-      1,
       88,
       111,
-      153,
-      169,
       207,
-      223,
-      243,
       247,
       284,
       288,
-      301,
       307,
       401,
       427,
-      435,
       449,
       481,
       516,
       536,
       557,
-      560,
-      563,
       578,
       588,
       617,
@@ -659,7 +650,6 @@
       780,
       787,
       836,
-      841,
       904,
       906,
       977,
@@ -668,13 +658,9 @@
       1016,
       1017,
       1018,
-      1049,
-      1077,
-      1091,
       1095,
       1102,
       1119,
-      1128,
       1197,
       1198,
       1227,
@@ -682,38 +668,27 @@
       1229,
       1237,
       1240,
-      1253,
-      1268,
       7,
       32,
       38,
-      40,
-      113,
       117,
-      213,
       238,
       268,
       298,
       318,
       328,
       366,
-      378,
       387,
       468,
       476,
       498,
       558,
-      562,
       597,
-      652,
       668,
       682,
       710,
-      713,
       715,
-      791,
       1085,
-      1129,
       1140,
       28,
       122,
@@ -721,19 +696,16 @@
       308,
       506,
       631,
-      677,
-      814,
-      959,
-      1211
+      677
      ]
     }
    ]
   },
   {
    "id": "chorraha_umumiy",
-   "title": "14-bob. Chorrahalarda harakatlanish",
+   "title": "14–16-boblar. Chorrahalarda harakatlanish",
    "icon": "✚",
-   "desc": "14 ta savol",
+   "desc": "Chorrahalarda harakatlanish · Tartibga solingan chorrahalar · Tartibga solinmagan, teng ahamiyatli bo'lmagan chorrahalar · Tartibga solinmagan, teng ahamiyatli chorrahalar · Boshqa savollar",
    "sections": [
     {
      "id": "chorraha_umumiy",
@@ -754,15 +726,7 @@
       921,
       1243
      ]
-    }
-   ]
-  },
-  {
-   "id": "chorraha_ts",
-   "title": "15-bob. Tartibga solingan chorrahalar",
-   "icon": "🚦",
-   "desc": "Tartibga solingan chorrahalar · boshqa",
-   "sections": [
+    },
     {
      "id": "tartibga_solingan",
      "title": "Tartibga solingan chorrahalar",
@@ -847,23 +811,6 @@
       1264
      ]
     },
-    {
-     "id": "boshqa_savollar",
-     "title": "Boshqa savollar",
-     "q": [
-      514,
-      1200,
-      1201
-     ]
-    }
-   ]
-  },
-  {
-   "id": "chorraha_tsz",
-   "title": "16-bob. Tartibga solinmagan chorrahalar",
-   "icon": "✚",
-   "desc": "Tartibga solinmagan, teng ahamiyatli bo'lmagan chorrahalar · Tartibga solinmagan, teng ahamiyatli chorrahalar · boshqa",
-   "sections": [
     {
      "id": "teng_emas",
      "title": "Tartibga solinmagan, teng ahamiyatli bo'lmagan chorrahalar",
@@ -984,9 +931,12 @@
      ]
     },
     {
-     "id": "boshqa_savollar",
+     "id": "chorraha_boshqa",
      "title": "Boshqa savollar",
      "q": [
+      514,
+      1200,
+      1201,
       171,
       466,
       1183,
