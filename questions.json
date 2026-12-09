@@ -9773,8 +9773,8 @@
  {
   "q": "Aylanma harakatlanish chorrahasida ...",
   "options": [
-   "Aylanaga kirib kelayotgan TV aylanada harakatlanayotgan TVga nisbatan ustunlikka ega",
-   "Aylanada harakatlanayotgan TV aylanaga kirib kelayotgan TVga nisbatan ustunlikka ega"
+   "Aylanaga kirib kelayotgan transport vositasi aylanada harakatlanayotgan transport vositasiga nisbatan ustunlikka ega",
+   "Aylanada harakatlanayotgan transport vositasi aylanaga kirib kelayotgan transport vositasiga nisbatan ustunlikka ega"
   ],
   "correct": 1,
   "new": true
@@ -10046,7 +10046,7 @@
   "options": [
    "20 m",
    "50 m",
-   "Oldindagi TV keskin tormoz berganda to‘qnashib ketmaslikni kafolatlaydigan masofani"
+   "Oldindagi transport vositasi keskin tormoz berganda to‘qnashib ketmaslikni kafolatlaydigan masofani"
   ],
   "correct": 2,
   "shuffle": false,
@@ -12075,7 +12075,7 @@
   "options": [
    "Ruxsat beriladi",
    "Taqiqlanadi",
-   "TV bilan sidirg‘a chiziq orasidagi masofa 3 metrdan ko‘p bo‘lsa ruxsat beriladi"
+   "Transport vositasi bilan sidirg‘a chiziq orasidagi masofa 3 metrdan ko‘p bo‘lsa ruxsat beriladi"
   ],
   "correct": 1,
   "shuffle": false,
@@ -13706,7 +13706,7 @@
    "Transport vositasidan foydalanish uchun mas’ul bo‘lgan shaxs",
    "Transport vositasining haydovchisi",
    "Yuridik shaxsning navbatchi mexanigi",
-   "TV mulkdori yoki transport vositasidan foydalanish uchun mas’ul bo‘lgan shaxs"
+   "Transport vositasi mulkdori yoki transport vositasidan foydalanish uchun mas’ul bo‘lgan shaxs"
   ],
   "correct": 4,
   "shuffle": false,
