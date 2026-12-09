@@ -50,19 +50,15 @@
       501,
       521,
       863,
-      953,
       987,
       992,
-      1110,
-      1223,
-      1269
+      1223
      ]
     },
     {
      "id": "atama_harakat",
      "title": "Atamalar: harakat, manyovr va to'xtash",
      "q": [
-      147,
       531,
       581,
       752,
@@ -72,7 +68,6 @@
       1012,
       1013,
       1049,
-      1106,
       1128,
       1129,
       1161,
@@ -98,9 +93,9 @@
   },
   {
    "id": "haydovchi_vazifa",
-   "title": "2-bob. Haydovchilarning umumiy vazifalari",
+   "title": "2–5-boblar. Haydovchi, piyoda va yo‘lovchilarning majburiyatlari",
    "icon": "👤",
-   "desc": "16 ta savol",
+   "desc": "Haydovchilar · YTH · Piyodalar · Yo‘lovchilar",
    "sections": [
     {
      "id": "haydovchi_vazifa",
@@ -109,10 +104,8 @@
       21,
       40,
       41,
-      250,
       261,
       430,
-      450,
       451,
       550,
       621,
@@ -123,15 +116,7 @@
       1025,
       1199
      ]
-    }
-   ]
-  },
-  {
-   "id": "yth",
-   "title": "3-bob. Yo‘l-transport hodisasi sodir bo‘lganda haydovchining majburiyatlari",
-   "icon": "🚑",
-   "desc": "2 ta savol",
-   "sections": [
+    },
     {
      "id": "yth",
      "title": "Yo‘l-transport hodisasi sodir bo‘lganda haydovchining majburiyatlari",
@@ -139,15 +124,7 @@
       181,
       750
      ]
-    }
-   ]
-  },
-  {
-   "id": "piyodalar",
-   "title": "4-bob. Piyodalarning majburiyatlari",
-   "icon": "🚶",
-   "desc": "17 ta savol",
-   "sections": [
+    },
     {
      "id": "piyodalar",
      "title": "Piyodalarning majburiyatlari",
@@ -170,15 +147,7 @@
       1232,
       1250
      ]
-    }
-   ]
-  },
-  {
-   "id": "yolovchilar",
-   "title": "5-bob. Yo‘lovchilarning majburiyatlari",
-   "icon": "🧍",
-   "desc": "5 ta savol",
-   "sections": [
+    },
     {
      "id": "yolovchilar",
      "title": "Yo‘lovchilarning majburiyatlari",
@@ -196,7 +165,7 @@
    "id": "maxsus_tv",
    "title": "6-bob. Maxsus transport vositalarining imtiyozlari",
    "icon": "🚓",
-   "desc": "14 ta savol",
+   "desc": "13 ta savol",
    "sections": [
     {
      "id": "maxsus_tv",
@@ -209,7 +178,6 @@
       441,
       471,
       591,
-      641,
       667,
       981,
       1087,
@@ -249,7 +217,6 @@
       395,
       423,
       445,
-      466,
       479,
       525,
       545,
@@ -260,7 +227,6 @@
       595,
       605,
       635,
-      645,
       655,
       665,
       707,
@@ -270,7 +236,6 @@
       907,
       913,
       916,
-      918,
       966,
       996,
       1029,
@@ -279,17 +244,20 @@
       1103,
       1125,
       1135,
-      1141,
       1145,
       1150,
       1164,
-      1201,
       1212,
       1218,
       1219,
       1241,
       1247,
-      1249
+      1249,
+      735,
+      1081,
+      1214,
+      1056,
+      1104
      ]
     },
     {
@@ -310,7 +278,6 @@
       495,
       505,
       515,
-      601,
       616,
       718,
       801,
@@ -318,30 +285,22 @@
       937,
       1144,
       1224,
-      1264
+      1264,
+      134,
+      415,
+      475,
+      485,
+      944,
+      1030,
+      1202,
+      1274
      ]
     },
     {
      "id": "boshqa_savollar",
      "title": "Boshqa savollar",
      "q": [
-      44,
-      134,
-      415,
-      475,
-      485,
-      657,
-      735,
-      938,
-      944,
-      1030,
-      1056,
-      1081,
-      1104,
-      1172,
-      1202,
-      1214,
-      1274
+      1172
      ]
     }
    ]
