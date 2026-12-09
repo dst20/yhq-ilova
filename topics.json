@@ -192,7 +192,7 @@
    "id": "tartibga_solish",
    "title": "7-bob. Svetofor va tartibga soluvchining ishoralari",
    "icon": "🚦",
-   "desc": "Svetofor ishoralari · Tartibga soluvchining ishoralari · boshqa",
+   "desc": "Svetofor ishoralari · Tartibga soluvchining ishoralari",
    "sections": [
     {
      "id": "svetofor",
@@ -257,7 +257,8 @@
       1081,
       1214,
       1056,
-      1104
+      1104,
+      1172
      ]
     },
     {
@@ -294,13 +295,6 @@
       1030,
       1202,
       1274
-     ]
-    },
-    {
-     "id": "boshqa_savollar",
-     "title": "Boshqa savollar",
-     "q": [
-      1172
      ]
     }
    ]
@@ -352,23 +346,19 @@
   },
   {
    "id": "manevr",
-   "title": "9-bob. Harakatlanishni boshlash, manyovr qilish",
+   "title": "9–10-boblar. Manyovr qilish va qatnov qismida joylashuv",
    "icon": "↪️",
-   "desc": "Harakatni boshlash, ishoralar va qayta tizilish · Burilish · Qayrilib olish · Orqaga harakatlanish · boshqa",
+   "desc": "Harakatni boshlash, ishoralar va qayta tizilish · Burilish · Qayrilib olish · Orqaga harakatlanish · Boshqa savollar (manyovr) · Harakatlanish tasmalari · Tasmalardan foydalanish (yuk avtomobillari, tramvay yo'li) · Oraliq masofa va qarama-qarshi harakat · Boshqa savollar (joylashuv)",
    "sections": [
     {
      "id": "boshlash",
      "title": "Harakatni boshlash, ishoralar va qayta tizilish",
      "q": [
       8,
-      146,
       158,
-      429,
       446,
-      448,
       486,
       687,
-      800,
       849,
       901,
       1035
@@ -381,21 +371,13 @@
       37,
       45,
       48,
-      52,
       68,
       409,
       426,
       458,
-      475,
-      535,
       729,
-      745,
       951,
-      1070,
       1074,
-      1083,
-      1090,
-      1104,
       1116,
       1136,
       1137,
@@ -403,7 +385,6 @@
       1154,
       1178,
       1179,
-      1200,
       1215,
       1239
      ]
@@ -418,7 +399,6 @@
       416,
       477,
       517,
-      566,
       613,
       636,
       688,
@@ -448,21 +428,17 @@
      ]
     },
     {
-     "id": "boshqa_savollar",
-     "title": "Boshqa savollar",
+     "id": "manevr_boshqa",
+     "title": "Boshqa savollar (manyovr)",
      "q": [
       178,
-      208,
       236,
       364,
       388,
       438,
       456,
       698,
-      832,
-      1028,
       1050,
-      1058,
       1059,
       1060,
       1120,
@@ -472,25 +448,13 @@
       1184,
       1187,
       1243,
-      1260,
-      1261,
-      1262,
-      1265
+      1260
      ]
-    }
-   ]
-  },
-  {
-   "id": "joylashuv",
-   "title": "10-bob. Yo‘lning qatnov qismida transport vositalarining joylashuvi",
-   "icon": "🛣️",
-   "desc": "Harakatlanish tasmalari · Tasmalardan foydalanish (yuk avtomobillari, tramvay yo'li) · Oraliq masofa va qarama-qarshi harakat · boshqa",
-   "sections": [
+    },
     {
      "id": "tasmalar",
      "title": "Harakatlanish tasmalari",
      "q": [
-      133,
       327,
       357,
       407,
@@ -499,9 +463,7 @@
       701,
       705,
       747,
-      830,
       958,
-      970,
       994,
       1124,
       1181,
@@ -539,25 +501,21 @@
      ]
     },
     {
-     "id": "boshqa_savollar",
-     "title": "Boshqa savollar",
+     "id": "joylashuv_boshqa",
+     "title": "Boshqa savollar (joylashuv)",
      "q": [
       18,
       82,
       103,
       228,
       316,
-      375,
       493,
       497,
       518,
-      533,
       628,
       1075,
       1163,
-      1190,
       1231,
-      1241,
       1244
      ]
     }
@@ -584,7 +542,6 @@
       367,
       377,
       431,
-      439,
       459,
       488,
       507,
@@ -594,11 +551,9 @@
       637,
       658,
       686,
-      797,
       868,
       883,
-      1010,
-      1209
+      1010
      ]
     }
    ]
@@ -607,7 +562,7 @@
    "id": "quvib_otish",
    "title": "12-bob. Quvib o‘tish",
    "icon": "🚗",
-   "desc": "Quvib o'tish · boshqa",
+   "desc": "43 ta savol",
    "sections": [
     {
      "id": "quvib",
@@ -617,15 +572,12 @@
       77,
       83,
       98,
-      128,
       138,
       147,
       167,
       248,
-      252,
       257,
       287,
-      292,
       326,
       397,
       408,
@@ -638,7 +590,6 @@
       508,
       527,
       528,
-      531,
       577,
       607,
       618,
@@ -648,35 +599,17 @@
       651,
       657,
       691,
-      732,
-      742,
-      754,
-      761,
       782,
-      790,
       828,
-      831,
       969,
       1024,
       1073,
       1106,
       1123,
-      1132,
-      1162,
-      1185,
-      1186,
       1216,
-      1272,
-      1278
-     ]
-    },
-    {
-     "id": "boshqa_savollar",
-     "title": "Boshqa savollar",
-     "q": [
+      1278,
       127,
       227,
-      526,
       1236
      ]
     }
