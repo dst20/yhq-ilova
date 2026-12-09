@@ -619,11 +619,11 @@
    "id": "toxtash_mavzu",
    "title": "13-bob. To‘xtash va to‘xtab turish",
    "icon": "🅿️",
-   "desc": "To'xtash · To'xtab turish · boshqa",
+   "desc": "100 ta savol",
    "sections": [
     {
      "id": "toxtash",
-     "title": "To'xtash",
+     "title": "To‘xtash va to‘xtab turish",
      "q": [
       1,
       88,
@@ -683,13 +683,7 @@
       1237,
       1240,
       1253,
-      1268
-     ]
-    },
-    {
-     "id": "toxtab_turish",
-     "title": "To'xtab turish",
-     "q": [
+      1268,
       7,
       32,
       38,
@@ -720,13 +714,7 @@
       791,
       1085,
       1129,
-      1140
-     ]
-    },
-    {
-     "id": "boshqa_savollar",
-     "title": "Boshqa savollar",
-     "q": [
+      1140,
       28,
       122,
       148,
