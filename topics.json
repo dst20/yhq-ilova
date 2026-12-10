@@ -705,7 +705,7 @@
    "id": "chorraha_umumiy",
    "title": "14–16-boblar. Chorrahalarda harakatlanish",
    "icon": "✚",
-   "desc": "Chorrahalarda harakatlanish · Tartibga solingan chorrahalar · Tartibga solinmagan, teng ahamiyatli bo'lmagan chorrahalar · Tartibga solinmagan, teng ahamiyatli chorrahalar · Boshqa savollar",
+   "desc": "Chorrahalarda harakatlanish · Tartibga solingan chorrahalar · Tartibga solinmagan, teng ahamiyatli bo'lmagan chorrahalar · Tartibga solinmagan, teng ahamiyatli chorrahalar",
    "sections": [
     {
      "id": "chorraha_umumiy",
@@ -864,22 +864,13 @@
       695,
       708,
       854,
-      866,
       905,
       957,
       976,
       990,
       993,
       1267,
-      1276
-     ]
-    },
-    {
-     "id": "chorraha_boshqa",
-     "title": "Boshqa savollar",
-     "q": [
-      514,
-      171,
+      1276,
       1183
      ]
     }
