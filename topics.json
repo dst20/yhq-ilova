@@ -910,9 +910,9 @@
   },
   {
    "id": "temir_yol",
-   "title": "18–21-boblar. Temir yo‘l kesishmalari, avtomagistrallar, turar joy dahalari, balandlik va nishabliklar",
+   "title": "18–22-boblar. Temir yo‘l kesishmalari, avtomagistrallar, turar joy dahalari, nishabliklar va yo‘nalishli transport imtiyozlari",
    "icon": "🚂",
-   "desc": "Temir yo‘l kesishmalari orqali harakatlanish · Avtomagistrallarda harakatlanish · Turar joy dahalarida harakatlanish · Tik balandlik va nishabliklarda harakatlanish",
+   "desc": "Temir yo‘l kesishmalari orqali harakatlanish · Avtomagistrallarda harakatlanish · Turar joy dahalarida harakatlanish · Tik balandlik va nishabliklarda harakatlanish · Yo‘nalishli transport vositalarining imtiyozlari",
    "sections": [
     {
      "id": "temir_yol",
@@ -972,7 +972,8 @@
       930,
       965,
       989,
-      1194
+      1194,
+      336
      ]
     },
     {
@@ -986,15 +987,7 @@
       936,
       1038
      ]
-    }
-   ]
-  },
-  {
-   "id": "yonalishli_tv",
-   "title": "22-bob. Yo‘nalishli transport vositalarining imtiyozlari",
-   "icon": "🚌",
-   "desc": "19 ta savol",
-   "sections": [
+    },
     {
      "id": "yonalishli_tv",
      "title": "Yo‘nalishli transport vositalarining imtiyozlari",
@@ -1002,7 +995,6 @@
       45,
       132,
       223,
-      289,
       366,
       386,
       405,
@@ -1011,13 +1003,9 @@
       796,
       928,
       1062,
-      1093,
       1131,
       1146,
-      1180,
-      1187,
-      1222,
-      1245
+      1222
      ]
     }
    ]
@@ -1111,7 +1099,6 @@
      "q": [
       99,
       110,
-      336,
       519,
       1130,
       1142
@@ -1121,9 +1108,9 @@
   },
   {
    "id": "odam",
-   "title": "26-bob. Odam tashish",
+   "title": "26–27-boblar. Odam va yuk tashish",
    "icon": "🚌",
-   "desc": "17 ta savol",
+   "desc": "Odam tashish · Yuk tashish",
    "sections": [
     {
      "id": "odam",
@@ -1147,15 +1134,7 @@
       1126,
       1196
      ]
-    }
-   ]
-  },
-  {
-   "id": "yuk",
-   "title": "27-bob. Yuk tashish",
-   "icon": "🚚",
-   "desc": "17 ta savol",
-   "sections": [
+    },
     {
      "id": "yuk",
      "title": "Yuk tashish",
