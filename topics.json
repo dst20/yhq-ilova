@@ -910,9 +910,9 @@
   },
   {
    "id": "temir_yol",
-   "title": "18-bob. Temir yo‘l kesishmalari orqali harakatlanish",
+   "title": "18–21-boblar. Temir yo‘l kesishmalari, avtomagistrallar, turar joy dahalari, balandlik va nishabliklar",
    "icon": "🚂",
-   "desc": "20 ta savol",
+   "desc": "Temir yo‘l kesishmalari orqali harakatlanish · Avtomagistrallarda harakatlanish · Turar joy dahalarida harakatlanish · Tik balandlik va nishabliklarda harakatlanish",
    "sections": [
     {
      "id": "temir_yol",
@@ -939,15 +939,7 @@
       1098,
       1152
      ]
-    }
-   ]
-  },
-  {
-   "id": "avtomagistral",
-   "title": "19-bob. Avtomagistrallarda harakatlanish",
-   "icon": "🛣️",
-   "desc": "14 ta savol",
-   "sections": [
+    },
     {
      "id": "avtomagistral",
      "title": "Avtomagistrallarda harakatlanish",
@@ -967,15 +959,7 @@
       985,
       1034
      ]
-    }
-   ]
-  },
-  {
-   "id": "turar_joy",
-   "title": "20-bob. Turar joy dahalarida harakatlanish",
-   "icon": "🏘️",
-   "desc": "9 ta savol",
-   "sections": [
+    },
     {
      "id": "turar_joy",
      "title": "Turar joy dahalarida harakatlanish",
@@ -990,20 +974,11 @@
       989,
       1194
      ]
-    }
-   ]
-  },
-  {
-   "id": "qiyalik",
-   "title": "21-bob. Tik balandlik va nishabliklarda harakatlanish",
-   "icon": "⛰️",
-   "desc": "7 ta savol",
-   "sections": [
+    },
     {
      "id": "qiyalik",
      "title": "Tik balandlik va nishabliklarda harakatlanish",
      "q": [
-      277,
       297,
       436,
       656,
