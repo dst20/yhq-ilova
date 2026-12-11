@@ -14064,7 +14064,7 @@
    "Birinchi",
    "Oxirgi"
   ],
-  "correct": 0,
+  "correct": 1,
   "shuffle": false,
   "new": true
  },
@@ -14098,7 +14098,7 @@
    "Yashil avtomobil",
    "Oq avtomobil"
   ],
-  "correct": 1,
+  "correct": 0,
   "shuffle": false,
   "new": true
  },
