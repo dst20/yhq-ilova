@@ -13976,5 +13976,19 @@
   "shuffle": false,
   "explain": "Ko‘k va qizil yalt-yalt etuvchi mayoqchasi va maxsus tovush ishorasi yoqilgan transport vositasini quvib o‘tish taqiqlanadi.",
   "new": true
+ },
+ {
+  "q": "Quyidagi belgilardan qaysilari axborot-ishora belgilari hisoblanadi?",
+  "image": "images/b64_1279.jpg",
+  "options": [
+   "1 va 2",
+   "3 va 4",
+   "2 va 3",
+   "1 va 4"
+  ],
+  "correct": 3,
+  "shuffle": false,
+  "explain": "«STOP» (to‘xtash chizig‘i) va aholi punkti nomi (QARSHI) — axborot-ishora belgilari; «8.00–17.30» va «100 m» esa qo‘shimcha axborot belgilari.",
+  "new": true
  }
 ]
