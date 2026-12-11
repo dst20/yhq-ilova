@@ -1,5 +1,5 @@
 // Ilovani telefonga o'rnatish va internet sekin bo'lganda ham ochilishi uchun
-const CACHE = 'yhq-v4';
+const CACHE = 'yhq-v5';
 const SHELL = ['/', '/index.html', '/manifest.json', '/logo.png?v=3', '/icon-192.png?v=3'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
@@ -14,7 +14,10 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(req).then(r => r || caches.match('/index.html'))));
     return;
   }
-  // rasmlar: avval xotiradan (tez), bo'lmasa internetdan va xotiraga
-  e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => {
-    if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return res; })));
+  // rasmlar: xotiradan tez ko'rsatiladi, orqa fonda internetdan yangilanadi (rasm almashtirilsa keyingi ochilishda yangisi chiqadi)
+  e.respondWith(caches.open(CACHE).then(x => x.match(req).then(r => {
+    const net = fetch(req).then(res => { if (res.ok) x.put(req, res.clone()); return res; }).catch(() => r);
+    if (r) { e.waitUntil(net); return r; }
+    return net;
+  })));
 });
