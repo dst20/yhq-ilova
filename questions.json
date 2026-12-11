@@ -13990,5 +13990,140 @@
   "shuffle": false,
   "explain": "«STOP» (to‘xtash chizig‘i) va aholi punkti nomi (QARSHI) — axborot-ishora belgilari; «8.00–17.30» va «100 m» esa qo‘shimcha axborot belgilari.",
   "new": true
+ },
+ {
+  "q": "Milliy haydovchilik guvohnomasi qancha muddatga (necha yilga) beriladi?",
+  "options": [
+   "10 yilga",
+   "15 yilga",
+   "20 yilga",
+   "5 yilga"
+  ],
+  "correct": 0,
+  "shuffle": false,
+  "explain": "Milliy haydovchilik guvohnomasi 10 yil muddatga beriladi.",
+  "new": true
+ },
+ {
+  "q": "Qaysi rasmda qayrilib olishga ruxsat etiladi?",
+  "image": "images/b65_1281.jpg",
+  "options": [
+   "Har ikkisida taqiqlanadi",
+   "Har ikkisida ruxsat etiladi",
+   "O‘ngdagi rasmda",
+   "Chapdagi rasmda"
+  ],
+  "correct": 3,
+  "shuffle": false,
+  "explain": "Chapdagi rasmda «Yo‘l bering» belgisi ostidagi strelkali taxtacha belgining amal qilish yo‘nalishini bildiradi, qayrilishni taqiqlamaydi. O‘ngdagi rasmdagi «O‘ngga harakatlanish» belgisi faqat o‘ngga burilishga ruxsat beradi, qayrilib olish taqiqlanadi.",
+  "new": true
+ },
+ {
+  "q": "Ushbu svetoforlardan qaysi biri tramvayning to‘g‘ri yo‘nalishda harakatlanishiga ruxsat beradi?",
+  "image": "images/b65_1282.jpg",
+  "options": [
+   "Birinchisi, ikkinchisi va uchinchisi",
+   "Uchinchisi va to‘rtinchisi",
+   "Birinchisi va ikkinchisi",
+   "Faqat uchinchisi"
+  ],
+  "correct": 0,
+  "shuffle": false,
+  "explain": "Pastki oq-oy rang ishora va tepadagi o‘rta ishora yonganda tramvayga to‘g‘riga harakatlanishga ruxsat beriladi. 1, 2 va 3-svetoforlarda shunday; 4-svetoforda pastki ishora yonmagan — harakat taqiqlanadi.",
+  "new": true
+ },
+ {
+  "q": "Milliy haydovchilik guvohnomasini almashtirish uchun murojaat qilish qaysi tartibda amalga oshiriladi?",
+  "options": [
+   "my.gov.uz portali yoki Davlat xizmatlari markazlari (DXM) orqali",
+   "Faqat YPX bo‘linmalariga shaxsan borib, qayta nazariy imtihon topshirish orqali",
+   "Muddati o‘tgach, yangisi olinmaguncha boshqarish huquqi saqlanib qolgan holda ixtiyoriy muddatda",
+   "Faqat sug‘urta kompaniyasi orqali onlayn tarzda"
+  ],
+  "correct": 0,
+  "shuffle": false,
+  "new": true
+ },
+ {
+  "q": "Milliy haydovchilik guvohnomasini olish uchun nazariy va amaliy imtihonlarni muvaffaqiyatli topshirganlik to‘g‘risidagi maxsus sertifikatning amal qilish muddati qancha?",
+  "options": [
+   "1 yil",
+   "2 yil",
+   "3 yil"
+  ],
+  "correct": 0,
+  "shuffle": false,
+  "new": true
+ },
+ {
+  "q": "Qora avtomobil chorrahani nechanchi bo‘lib kesib o‘tadi?",
+  "image": "images/b65_1285.jpg",
+  "options": [
+   "Uchinchi",
+   "Ikkinchi",
+   "Birinchi",
+   "Oxirgi"
+  ],
+  "correct": 0,
+  "shuffle": false,
+  "new": true
+ },
+ {
+  "q": "Quvib o‘tishga ruxsat etiladimi?",
+  "image": "images/b65_1286.jpg",
+  "options": [
+   "Taqiqlanadi",
+   "Ruxsat etiladi"
+  ],
+  "correct": 1,
+  "shuffle": false,
+  "new": true
+ },
+ {
+  "q": "Qizil avtomobil qaysi rasmda yo‘l berishi kerak?",
+  "image": "images/b65_1287.jpg",
+  "options": [
+   "1-rasmda",
+   "2-rasmda",
+   "Ikkala rasmda"
+  ],
+  "correct": 1,
+  "shuffle": false,
+  "new": true
+ },
+ {
+  "q": "Qaysi transport vositasi yo‘l berishi kerak?",
+  "image": "images/b65_1288.jpg",
+  "options": [
+   "Yashil avtomobil",
+   "Oq avtomobil"
+  ],
+  "correct": 1,
+  "shuffle": false,
+  "new": true
+ },
+ {
+  "q": "Qaysi transport vositasi yo‘l berishi kerak?",
+  "image": "images/b65_1289.jpg",
+  "options": [
+   "Yashil avtomobil",
+   "Qizil avtomobil"
+  ],
+  "correct": 0,
+  "shuffle": false,
+  "new": true
+ },
+ {
+  "q": "Qaysi rasmdagi avtomobil haydovchisiga to‘g‘riga harakatlanishga ruxsat etilgan?",
+  "image": "images/b65_1290.jpg",
+  "options": [
+   "1-rasmdagi avtomobil haydovchisiga",
+   "2-rasmdagi avtomobil haydovchisiga",
+   "Har ikki rasmdagi avtomobil haydovchisiga ruxsat etilgan",
+   "Har ikki rasmdagi avtomobil haydovchisiga taqiqlangan"
+  ],
+  "correct": 0,
+  "shuffle": false,
+  "new": true
  }
 ]
