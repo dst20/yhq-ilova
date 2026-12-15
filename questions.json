@@ -2967,12 +2967,12 @@
   "shuffle": false
  },
  {
-  "q": "Avtomobillar chorrahani quyidagi tartibda kesib o‘tadilar:",
+  "q": "Chorrahani oxirgi bo‘lib kesib o‘tadi:",
   "image": "images/b14_274.jpg",
   "options": [
-   "Ko‘k, sariq yashil bilan",
-   "Sariq, yashil, ko‘k",
-   "Ko‘k yashil bilan, sariq"
+   "Yashil",
+   "Ko‘k",
+   "Sariq"
   ],
   "correct": 2
  },

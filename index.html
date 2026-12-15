@@ -62,7 +62,7 @@ button{font:inherit;color:inherit}
 .hname{position:relative;z-index:1;font-size:24px;font-weight:800;letter-spacing:.06em;text-align:center;margin:0 0 14px;line-height:1.15}
 .hslogan{color:#bcd0ff;font-size:17px;font-weight:600;line-height:1.25}
 @media (max-width:480px){
-  .hname{font-size:clamp(17px,5.6vw,22px);margin-bottom:12px;white-space:nowrap}
+  .hname{font-size:clamp(16px,5vw,22px);margin-bottom:12px;white-space:normal}
   .hslogan{font-size:14px}
   .hrow .htools{gap:6px}
 }
@@ -1048,7 +1048,7 @@ function home() {
   const hasNew = Q.some(x => x.new);
   $('#app').innerHTML = `
     <div class="hero">
-      <div class="hname nocyr">BOLTABOYEV DOSTONBEK</div>
+      <div class="hname">PRAVA OLISHGA TAYYORMISIZ?</div>
       <div class="hrow"><img src="logo.png?v=3" alt="" onerror="this.remove()">
         <div class="hslogan">Biz bilan prava oling!</div>
         <div class="htools">
