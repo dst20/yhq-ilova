@@ -1,0 +1,74 @@
+{
+  "groups": [
+    {
+      "chat_id": -1004294404462,
+      "topic_id": 960
+    },
+    {
+      "chat_id": -1004379484267,
+      "topic_id": 0
+    }
+  ],
+  "utc_offset_hours": 5,
+  "quiz_batches": [
+    {
+      "time": "09:00",
+      "count": 5
+    },
+    {
+      "time": "10:00",
+      "count": 5
+    },
+    {
+      "time": "11:00",
+      "count": 5
+    },
+    {
+      "time": "12:00",
+      "count": 5
+    },
+    {
+      "time": "13:00",
+      "count": 5
+    },
+    {
+      "time": "14:00",
+      "count": 5
+    },
+    {
+      "time": "15:00",
+      "count": 5
+    },
+    {
+      "time": "16:00",
+      "count": 5
+    },
+    {
+      "time": "17:00",
+      "count": 5
+    },
+    {
+      "time": "18:00",
+      "count": 5
+    },
+    {
+      "time": "19:00",
+      "count": 5
+    },
+    {
+      "time": "20:00",
+      "count": 5
+    }
+  ],
+  "batch_delay_seconds": 4,
+  "daily_rating_time": "20:30",
+  "weekly_rating_weekday": 6,
+  "shuffle_options": true,
+  "random_order": true,
+  "catch_up_minutes": 30,
+  "private_members_only": true,
+  "group_links": [
+    "https://t.me/avtotesttayyorlov"
+  ],
+  "webapp_url": "https://davtotest.vercel.app"
+}

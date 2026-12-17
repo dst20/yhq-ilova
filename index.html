@@ -1877,6 +1877,7 @@ function panelDraw() {
       <button class="iconbtn" id="themebtn" onclick="cycleTheme()">${themeIcon()}</button></div>
     ${A ? `<div class="tabs"><button class="${PTAB === 'st' ? 'on' : ''}" onclick="PTAB='st';panelDraw()">O'quvchilar (${st.length})</button>
       <button class="${PTAB === 'te' ? 'on' : ''}" onclick="PTAB='te';panelDraw()">Ustozlar (${te.length})</button></div>` : ''}
+    ${A ? `<button class="btn alt" style="margin-bottom:8px" onclick="botView()">🤖 Telegram bot</button>` : ''}
     <button class="btn" onclick="userForm('${PTAB === 'te' ? 'teacher' : 'student'}')">➕ Yangi ${PTAB === 'te' ? 'ustoz' : 'o\'quvchi'} qo'shish</button>
     <div class="pnsearch"><input id="pq" placeholder="🔍 Ism, login yoki telefon" value="${esc(PQ)}" oninput="PQ=this.value;panelList()"></div>
     ${A && PTAB === 'st' && te.length ? `<div class="chips pnf">${[['*', 'Hammasi'], ['', 'Admin (o\'zim)'], ...te.map(t => [t.login, t.name])]
@@ -1947,6 +1948,45 @@ async function studentView(login) {
     </div>
     ${body}`;
   window.scrollTo(0, 0);
+}
+// ---------- Telegram bot (faqat admin) ----------
+async function botView(action) {
+  clearInterval(timerId); S = null; view = 'ubot';
+  if (tg) tg.BackButton.show();
+  if (!action) $('#app').innerHTML = '<div class="loading">Yuklanmoqda…</div>';
+  let d; try { d = await api('bot', {action: action || 'status'}); }
+  catch (e) { if (e.message === 'auth') return;
+    $('#app').innerHTML = `<div class="top"><button class="iconbtn" onclick="panel()">←</button><div class="grow ttl">🤖 Telegram bot</div></div>
+      <div class="card empty">⚠️ ${esc(e.message)}</div><button class="btn alt" onclick="botView()">🔄 Qayta urinish</button>`; return; }
+  if (view !== 'ubot') return;
+  window._cred = d.cronUrl;
+  const cronOk = d.lastCron && Date.now() - d.lastCron < 5 * 60e3;
+  $('#app').innerHTML = `
+    <div class="top"><button class="iconbtn" onclick="panel()">←</button>
+      <div class="grow ttl">🤖 Telegram bot<small>@${esc(d.username || '')}</small></div>
+      <button class="iconbtn" id="themebtn" onclick="cycleTheme()">${themeIcon()}</button></div>
+    <div class="card pinfo">
+      ${infoRow('Bot ulanganmi', d.connected ? '<span class="bdg ok">Ulangan ✅</span>' : '<span class="bdg bad">Ulanmagan</span>')}
+      ${infoRow('Jadval (cron)', cronOk ? '<span class="bdg ok">Ishlayapti ✅</span>' : d.lastCron ? '<span class="bdg bad">To\'xtagan · ' + fmtWhen(d.lastCron) + '</span>' : '<span class="bdg bad">Hali sozlanmagan</span>')}
+      ${infoRow('Guruhlar', d.groups)}
+      ${infoRow('Savollar', d.questions)}
+      ${d.pending ? infoRow('Kutayotgan xabarlar', d.pending) : ''}
+      ${d.lastError ? infoRow('Oxirgi xato', esc(d.lastError)) : ''}
+      ${d.imported ? infoRow('Eski reyting', esc(d.imported)) : ''}
+    </div>
+    ${d.connected ? '' : `<button class="btn" onclick="this.disabled=true;this.textContent='Ulanmoqda…';botView('setup')">🔗 Botni ulash</button>`}
+    <div class="card" style="padding:14px">
+      <b>⏰ Cron havolasi</b>
+      <div style="color:var(--muted);font-size:12.5px;margin:6px 0 10px">Buni cron-job.org saytiga qo'ying (har 1 daqiqada). Shunda bot test va reytingni o'z vaqtida yuboradi. Havolani hech kimga bermang.</div>
+      <div class="mono" style="word-break:break-all;font-size:12px;padding:10px;border-radius:10px;background:var(--bg)">${esc(d.cronUrl)}</div>
+      <button class="btn alt" style="margin-top:10px" onclick="credCopy2(this)">📋 Nusxa olish</button>
+    </div>
+    ${d.connected ? `<button class="btn alt" style="margin-top:8px" onclick="botView('setup')">🔁 Qayta ulash</button>` : ''}`;
+  window.scrollTo(0, 0);
+}
+function credCopy2(b) {
+  const t = window._cred || '', ok = () => { b.textContent = '✅ Nusxa olindi'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, () => prompt('Nusxa oling:', t)); else prompt('Nusxa oling:', t);
 }
 function teacherView(login) {
   clearInterval(timerId); S = null; view = 'uteacher';
@@ -2661,6 +2701,7 @@ if (tg) tg.BackButton.onClick(() => {
   else if (pmClose2()) return;
   else if (view === 'ustudent') panel();
   else if (view === 'uteacher') panel('te');
+  else if (view === 'ubot') panel();
   else home();
 });
 function pmClose2() { if ($('#pm')) { pmClose(); return true; } return false; }
