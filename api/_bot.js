@@ -307,7 +307,7 @@ const PAY = CFG.payment || {};
 const ADMINS = [].concat(CFG.admin_tg_ids || []).map(Number);
 const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
 const planOf = id => PLANS.find(p => p.id === id);
-const planText = p => `${p.title} — ${money(p.price)}`;
+const planText = p => p.free ? p.title : `${p.title} — ${money(p.price)}`;
 const setSt = (uid, o) => R('SET', stKey(uid), JSON.stringify(o), 'EX', 86400);
 
 async function loginStart(chat, user) {
@@ -339,7 +339,8 @@ const adminButtons = uid => ({ inline_keyboard: [[{ text: '✅ Tasdiqlash', call
 function reqCaption(r) {
   const p = r.plan ? planOf(r.plan) : null;
   return `🆕 Login so'rovi\n\n👤 ${r.name}\n📞 ${r.phone}\n✈️ ${r.tg}\n` +
-    (p ? `\n📦 ${p.title}\n💰 ${money(p.price)}\n` : '') + `\nChekni tekshiring va tasdiqlang 👇`;
+    (p && p.free ? `\n🎓 O'Z O'QUVCHINGIZ — BEPUL\n📚 ${r.note || '—'}\n` : p ? `\n📦 ${p.title}\n💰 ${money(p.price)}\n` : '') +
+    (p && p.free ? `\nTanisangiz, tasdiqlang 👇` : `\nChekni tekshiring va tasdiqlang 👇`);
 }
 
 async function notifyAdmins(r) {
@@ -381,6 +382,12 @@ async function loginStep(msg, user, st, text) {
     return askPlan(chat);
   }
   if (st.s === 'plan') return askPlan(chat);
+  if (st.s === 'group') {
+    const note = text.replace(/\s+/g, ' ').trim();
+    if (note.length < 2 || note.length > 100 || note.startsWith('/'))
+      return tg('sendMessage', { chat_id: chat, text: "Qaysi guruhda o'qiganingizni qisqacha yozing. Masalan: 15-guruh, kechki" });
+    return submitRequest(chat, user, Object.assign({}, st, { note }), null);
+  }
   if (st.s === 'receipt') {
     let receipt = null;
     if (msg.photo && msg.photo.length) receipt = { type: 'photo', file_id: msg.photo[msg.photo.length - 1].file_id };
@@ -392,11 +399,11 @@ async function loginStep(msg, user, st, text) {
 
 async function submitRequest(chat, user, st, receipt) {
   const req = { uid: user.id, name: st.name, phone: st.phone, tg: fullName(user), username: user.username || '', at: Date.now(),
-    status: 'pending', plan: st.plan || null, receipt };
+    status: 'pending', plan: st.plan || null, receipt, note: st.note || '' };
   await pipe([['SET', reqKey(user.id), JSON.stringify(req)], ['SADD', 'bot:reqs', user.id], ['DEL', stKey(user.id)]]);
   await sendPrivate(chat, receipt
     ? "✅ Chek qabul qilindi!\n\nUstoz to'lovni tekshirib tasdiqlagach, login va parol shu yerga keladi."
-    : "✅ So'rovingiz ustozga yuborildi! Tasdiqlangach, login va parol shu yerga keladi.");
+    : "✅ So'rovingiz ustozga yuborildi! Ustoz tasdiqlagach, login va parol shu yerga keladi.");
   req.msgs = await notifyAdmins(req);
   await R('SET', reqKey(user.id), JSON.stringify(req));
 }
@@ -409,6 +416,12 @@ async function onPlanCallback(cq, data) {
   if (data === 'plans') { st.s = 'plan'; await setSt(uid, st); return askPlan(chat); }
   const plan = planOf(data.slice(5));
   if (!plan) return;
+  if (plan.free) {   // o'z o'quvchilari: to'lovsiz, faqat guruhini yozadi
+    st.s = 'group'; st.plan = plan.id;
+    await setSt(uid, st);
+    return tg('sendMessage', { chat_id: chat, text: "4/4. Qaysi guruhda yoki qachon o'qiysiz/o'qigansiz?\nMasalan: 15-guruh, kechki, 2026 noyabr\n\nUstoz sizni tanib, tasdiqlaydi.",
+      reply_markup: { keyboard: [[{ text: BTN_CANCEL }]], resize_keyboard: true } });
+  }
   st.s = 'receipt'; st.plan = plan.id;
   await setSt(uid, st);
   return askReceipt(chat, plan);
@@ -425,7 +438,7 @@ function toLogin(name) {
 
 async function sendCredentials(uid, login, pass, days, devices) {
   const url = CFG.webapp_url || '';
-  let text = `✅ To'lovingiz tasdiqlandi!\n\nLogin: ${login}\nParol: ${pass}`;
+  let text = `✅ So'rovingiz tasdiqlandi!\n\nLogin: ${login}\nParol: ${pass}`;
   if (days) text += `\nMuddat: ${days} kun`;
   if (devices) text += `\nQurilmalar: ${devices} ta`;
   text += `\n\nPastdagi tugma orqali ilovaga kiring 👇\nLogin faqat siz birinchi kirgan qurilma(lar)da ishlaydi.`;
@@ -437,7 +450,7 @@ async function sendCredentials(uid, login, pass, days, devices) {
 async function markAdminMsgs(r, line) {
   for (const [chat, id, isMedia] of r.msgs || []) {
     try {
-      const text = reqCaption(r).replace(/\n\nChekni tekshiring va tasdiqlang 👇$/, '') + '\n\n' + line;
+      const text = reqCaption(r).replace(/\n\n(Chekni tekshiring|Tanisangiz), tasdiqlang 👇$|\n\nChekni tekshiring va tasdiqlang 👇$/, '') + '\n\n' + line;
       if (isMedia) await tg('editMessageCaption', { chat_id: chat, message_id: id, caption: text, reply_markup: { inline_keyboard: [] } });
       else await tg('editMessageText', { chat_id: chat, message_id: id, text, reply_markup: { inline_keyboard: [] } });
     } catch (e) {}

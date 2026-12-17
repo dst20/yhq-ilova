@@ -17,8 +17,8 @@ async function requestList() {
   try { plans = require('./_bot_config.json').plans || []; } catch (e) {}
   return vals.filter(Boolean).map(v => JSON.parse(v)).filter(r => r.status === 'pending').sort((a, b) => a.at - b.at)
     .map(r => { const p = plans.find(x => x.id === r.plan);
-      return { uid: r.uid, name: r.name, phone: r.phone, tg: r.tg, username: r.username, at: r.at, hasReceipt: !!r.receipt,
-        plan: p ? { title: p.title, price: p.price, days: p.days, devices: p.devices } : null }; });
+      return { uid: r.uid, name: r.name, phone: r.phone, tg: r.tg, username: r.username, at: r.at, hasReceipt: !!r.receipt, note: r.note || '',
+        plan: p ? { title: p.title, price: p.price, days: p.days, devices: p.devices, free: !!p.free } : null }; });
 }
 
 module.exports = async (req, res) => {

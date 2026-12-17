@@ -111,6 +111,14 @@
       "devices": 5,
       "price": 990000,
       "note": "👨‍🏫 6 oy · 5 qurilma — ustozlar uchun maxsus tarif (bitta login 5 ta qurilmada ishlaydi)."
+    },
+    {
+      "id": "free",
+      "title": "🎓 Ustoz Dostonbekning o'quvchisiman (bepul)",
+      "days": 0,
+      "devices": 1,
+      "price": 0,
+      "free": true
     }
   ],
   "payment": {
