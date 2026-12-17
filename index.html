@@ -1944,7 +1944,7 @@ function panelList() {
         <small>📞 <a href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ''))}">${esc(r.phone)}</a> · ✈️ ${r.username ? `<a href="#" onclick="event.preventDefault();openTG('https://t.me/${esc(r.username)}')">@${esc(r.username)}</a>` : esc(r.tg)}</small>
         ${r.plan && r.plan.free ? `<small><span class="bdg ok">🎁 Bepul</span> ${esc(r.note || '')}</small>` : r.plan ? `<small>📦 ${esc(r.plan.title)} · <b>${money(r.plan.price)}</b></small>` : ''}
         <small>${fmtWhen(r.at)}</small>
-        <div class="rqbtns">${r.hasReceipt ? `<button class="chip" onclick="rqReceipt('${r.uid}')">🧾 Chek</button>` : ''}<button class="chip ok" onclick="rqForm('${r.uid}')">✅ Tasdiqlash</button>
+        <div class="rqbtns">${r.hasReceipt ? `<button class="chip" onclick="rqReceipt('${r.uid}')">${r.plan && r.plan.free ? '🖼 Rasm' : '🧾 Chek'}</button>` : ''}<button class="chip ok" onclick="rqForm('${r.uid}')">✅ Tasdiqlash</button>
           <button class="chip bad" onclick="rqReject('${r.uid}')">❌ Rad etish</button></div></div></div>`).join('')}</div>`
       : `<div class="card empty">Yangi so'rov yo'q.<br><small style="color:var(--muted)">O'quvchilar botda «🔑 Login-parol olish» orqali tarif tanlab, to'lov chekini yuboradi. Yangi so'rov kelsa, bot chekni sizga Telegram'da tugmalar bilan yuboradi — u yerda ham tasdiqlash mumkin.</small></div>`;
     return;
@@ -2109,11 +2109,12 @@ function toLogin(name) {
 const DAYS_OPTS = [[0, 'Muddatsiz'], [30, '1 oy'], [60, '2 oy'], [90, '3 oy'], [180, '6 oy'], [365, '1 yil']];
 const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' so\'m';
 async function rqReceipt(uid) {
-  pmOpen('🧾 To\'lov cheki', '<div class="loading" style="padding:30px 0">Yuklanmoqda…</div>');
+  const rr = (PL.requests || []).find(x => String(x.uid) === String(uid)) || {};
+  pmOpen(rr.plan && rr.plan.free ? '🖼 O\'quvchi rasmi' : '🧾 To\'lov cheki', '<div class="loading" style="padding:30px 0">Yuklanmoqda…</div>');
   let d; try { d = await api('manage', {action: 'receipt', uid}); } catch (e) { if (e.message !== 'auth') pmErr(e.message); return; }
   const r = (PL.requests || []).find(x => String(x.uid) === String(uid)) || {};
   const box = document.querySelector('#pm .pmbox'); if (!box) return;
-  box.querySelector('.loading').outerHTML = `${r.plan ? `<div class="pinfo card" style="box-shadow:none;margin-bottom:10px">${infoRow('O\'quvchi', esc(r.name || ''))}${infoRow('Tarif', esc(r.plan.title))}${infoRow('Summa', money(r.plan.price))}</div>` : ''}
+  box.querySelector('.loading').outerHTML = `${r.plan ? `<div class="pinfo card" style="box-shadow:none;margin-bottom:10px">${infoRow('O\'quvchi', esc(r.name || ''))}${r.plan.free ? infoRow('Qayerda o\'qigan', esc(r.note || '')) : infoRow('Tarif', esc(r.plan.title)) + infoRow('Summa', money(r.plan.price))}</div>` : ''}
     ${d.mime === 'application/pdf' ? `<a class="btn alt" href="${d.data}" download="chek.pdf">📄 PDF chekni ochish</a>` : `<img src="${d.data}" alt="" style="width:100%;border-radius:12px;display:block">`}
     <button class="btn" style="margin-top:10px" onclick="rqForm('${uid}')">✅ Tasdiqlash</button>`;
 }

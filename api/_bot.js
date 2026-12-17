@@ -244,6 +244,7 @@ async function sendDonate(chat) {
   const m = donateMarkup(false); if (m) p.reply_markup = m;
   return tg('sendMessage', p);
 }
+const BTN_NOPHOTO = '⏭ Rasmsiz yuborish';
 const BTN_LOGIN = '🔑 Login-parol olish', BTN_CANCEL = '❌ Bekor qilish', BTN_CONTACT = '📱 Raqamni yuborish';
 function keyboard() {
   const rows = [];
@@ -388,7 +389,17 @@ async function loginStep(msg, user, st, text) {
     const note = text.replace(/\s+/g, ' ').trim();
     if (note.length < 2 || note.length > 200 || note.startsWith('/'))
       return tg('sendMessage', { chat_id: chat, text: "Qayerda va qaysi guruhda o'qiganingizni yozing. Masalan: Andijon, Soy, 142, kechki" });
-    return submitRequest(chat, user, Object.assign({}, st, { note }), null);
+    await setSt(user.id, Object.assign({}, st, { s: 'selfie', note }));
+    return tg('sendMessage', { chat_id: chat, text: "📸 Xohlasangiz, o'z rasmingizni (selfi) yuborishingiz mumkin — ustoz sizni tanib, tezroq tasdiqlaydi.\n\nRasmsiz yuborish uchun pastdagi tugmani bosing.",
+      reply_markup: { keyboard: [[{ text: BTN_NOPHOTO }], [{ text: BTN_CANCEL }]], resize_keyboard: true } });
+  }
+  if (st.s === 'selfie') {
+    if (text === BTN_NOPHOTO) return submitRequest(chat, user, st, null);
+    let photo = null;
+    if (msg.photo && msg.photo.length) photo = { type: 'photo', file_id: msg.photo[msg.photo.length - 1].file_id };
+    else if (msg.document && /^image\//.test(msg.document.mime_type || '')) photo = { type: 'document', file_id: msg.document.file_id, mime: msg.document.mime_type };
+    if (!photo) return tg('sendMessage', { chat_id: chat, text: `Rasmingizni yuboring yoki «${BTN_NOPHOTO}» tugmasini bosing.` });
+    return submitRequest(chat, user, st, photo);
   }
   if (st.s === 'receipt') {
     let receipt = null;
@@ -403,7 +414,8 @@ async function submitRequest(chat, user, st, receipt) {
   const req = { uid: user.id, name: st.name, phone: st.phone, tg: fullName(user), username: user.username || '', at: Date.now(),
     status: 'pending', plan: st.plan || null, receipt, note: st.note || '' };
   await pipe([['SET', reqKey(user.id), JSON.stringify(req)], ['SADD', 'bot:reqs', user.id], ['DEL', stKey(user.id)]]);
-  await sendPrivate(chat, receipt
+  const isFree = !!(st.plan && planOf(st.plan) && planOf(st.plan).free);
+  await sendPrivate(chat, receipt && !isFree
     ? "✅ Chek qabul qilindi!\n\nUstoz to'lovni tekshirib tasdiqlagach, login va parol shu yerga keladi."
     : "✅ So'rovingiz ustozga yuborildi! Ustoz tasdiqlagach, login va parol shu yerga keladi.");
   req.msgs = await notifyAdmins(req);
