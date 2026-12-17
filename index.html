@@ -1942,7 +1942,7 @@ function panelList() {
       <div class="pnav">🙋</div>
       <div class="grow"><b>${esc(r.name)}</b>
         <small>📞 <a href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ''))}">${esc(r.phone)}</a> · ✈️ ${r.username ? `<a href="#" onclick="event.preventDefault();openTG('https://t.me/${esc(r.username)}')">@${esc(r.username)}</a>` : esc(r.tg)}</small>
-        ${r.plan && r.plan.free ? `<small><span class="bdg ok">🎓 O'z o'quvchingiz · bepul</span> ${esc(r.note || '')}</small>` : r.plan ? `<small>📦 ${esc(r.plan.title)} · <b>${money(r.plan.price)}</b></small>` : ''}
+        ${r.plan && r.plan.free ? `<small><span class="bdg ok">🎁 Bepul</span> ${esc(r.note || '')}</small>` : r.plan ? `<small>📦 ${esc(r.plan.title)} · <b>${money(r.plan.price)}</b></small>` : ''}
         <small>${fmtWhen(r.at)}</small>
         <div class="rqbtns">${r.hasReceipt ? `<button class="chip" onclick="rqReceipt('${r.uid}')">🧾 Chek</button>` : ''}<button class="chip ok" onclick="rqForm('${r.uid}')">✅ Tasdiqlash</button>
           <button class="chip bad" onclick="rqReject('${r.uid}')">❌ Rad etish</button></div></div></div>`).join('')}</div>`
@@ -2124,7 +2124,7 @@ function rqForm(uid) {
   pmOpen('✅ So\'rovni tasdiqlash', `
     <form onsubmit="event.preventDefault();rqApprove('${r.uid}')">
       <label class="fld"><span>Ism-familiya</span><input id="r_name" required value="${esc(r.name)}"></label>
-      <div class="pinfo card" style="box-shadow:none;margin-bottom:12px">${infoRow('Telefon', esc(r.phone))}${infoRow('Telegram', esc(r.username ? '@' + r.username : r.tg))}${r.plan ? infoRow('Tarif', r.plan.free ? '🎓 O\'z o\'quvchingiz (bepul)' : esc(r.plan.title) + ' · ' + money(r.plan.price)) : ''}${r.note ? infoRow('Guruhi', esc(r.note)) : ''}</div>
+      <div class="pinfo card" style="box-shadow:none;margin-bottom:12px">${infoRow('Telefon', esc(r.phone))}${infoRow('Telegram', esc(r.username ? '@' + r.username : r.tg))}${r.plan ? infoRow('Tarif', r.plan.free ? '🎁 Bepul foydalanish' : esc(r.plan.title) + ' · ' + money(r.plan.price)) : ''}${r.note ? infoRow('Qayerda o\'qigan', esc(r.note)) : ''}</div>
       <label class="fld"><span>Login</span><input id="r_login" required autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(sug)}"></label>
       <label class="fld"><span>Nechta qurilmada ishlasin</span><select id="r_maxdev">${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${pv === n ? 'selected' : ''}>${n} ta qurilma</option>`).join('')}</select></label>
       <label class="fld"><span>Foydalanish muddati</span><select id="r_days">${[[14, '2 hafta'], ...DAYS_OPTS.filter(([v]) => v !== 14)].sort((a, b) => (a[0] || 1e9) - (b[0] || 1e9)).map(([v, l]) => `<option value="${v}" ${v === pd ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
