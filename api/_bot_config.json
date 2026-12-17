@@ -81,28 +81,36 @@
       "title": "2 hafta · 1 qurilma",
       "days": 14,
       "devices": 1,
-      "price": 150000
+      "price": 149000
     },
     {
       "id": "2w2",
       "title": "2 hafta · 2 qurilma",
       "days": 14,
       "devices": 2,
-      "price": 200000
+      "price": 199000
     },
     {
       "id": "1m1",
       "title": "1 oy · 1 qurilma",
       "days": 30,
       "devices": 1,
-      "price": 250000
+      "price": 249000
     },
     {
       "id": "1m2",
       "title": "1 oy · 2 qurilma",
       "days": 30,
       "devices": 2,
-      "price": 300000
+      "price": 299000
+    },
+    {
+      "id": "6m5",
+      "title": "6 oy · 5 qurilma 👨‍🏫",
+      "days": 180,
+      "devices": 5,
+      "price": 990000,
+      "note": "👨‍🏫 6 oy · 5 qurilma — ustozlar uchun maxsus tarif (bitta login 5 ta qurilmada ishlaydi)."
     }
   ],
   "payment": {

@@ -298,7 +298,8 @@ async function loginStart(chat, user) {
 
 async function askPlan(chat) {
   if (!PLANS.length) return null;
-  await tg('sendMessage', { chat_id: chat, text: "3/4. Tarifni tanlang 👇\n\n📱 Qurilma — login nechta telefon/kompyuterda ishlashi.\n⏳ Muddat — ilovadan foydalanish vaqti.",
+  await tg('sendMessage', { chat_id: chat, text: "3/4. Tarifni tanlang 👇\n\n📱 Qurilma — login nechta telefon/kompyuterda ishlashi.\n⏳ Muddat — ilovadan foydalanish vaqti." +
+    PLANS.filter(p => p.note).map(p => `\n\n${p.note}`).join(''),
     reply_markup: { inline_keyboard: PLANS.map(p => [{ text: planText(p), callback_data: 'plan:' + p.id }]) } });
 }
 
@@ -426,7 +427,7 @@ async function approveRequest(uid, o = {}) {
   const plan = r.plan ? planOf(r.plan) : null;
   const name = String(o.name || r.name).trim().slice(0, 60);
   const days = o.days != null && o.days !== '' ? Math.max(0, Math.min(3650, parseInt(o.days, 10) || 0)) : plan ? plan.days : 30;
-  const maxDevices = (o.maxDevices != null && o.maxDevices !== '' ? +o.maxDevices : plan ? plan.devices : 1) === 2 ? 2 : 1;
+  const maxDevices = Math.max(1, Math.min(5, parseInt(o.maxDevices != null && o.maxDevices !== '' ? o.maxDevices : plan ? plan.devices : 1, 10) || 1));
   const pass = String(crypto.randomInt(100000, 1000000));
   const base = o.login ? L.cleanLogin(o.login) : toLogin(name);
   if (!L.LOGIN_RE.test(base) || base === L.ADMIN_LOGIN) throw Object.assign(new Error('Login 3–24 ta lotin harfi, raqam, «_» yoki «.» dan iborat bo‘lsin'), { code: 400 });

@@ -50,7 +50,7 @@ module.exports = async (req, res) => {
       } else {
         return L.send(res, 403, { code: 'device', error: max === 1
           ? 'Bu login boshqa telefonga bog‘langan. Yangi telefondan kirish uchun ustozingiz bilan bog‘laning.'
-          : 'Bu login allaqachon 2 ta qurilmaga bog‘langan. Yangi qurilmadan kirish uchun ustozingiz bilan bog‘laning.' });
+          : `Bu login allaqachon ${max} ta qurilmaga bog‘langan. Yangi qurilmadan kirish uchun ustozingiz bilan bog‘laning.` });
       }
       u.devices = list; delete u.device; delete u.deviceInfo;
     }

@@ -60,7 +60,7 @@ module.exports = async (req, res) => {
       const days = Math.max(0, Math.min(3650, parseInt(b.days, 10) || 0));
       const u = { login, name, phone, role, teacher, pass: L.hashPass(pass), status: 'active',
         expires: role === 'student' && days ? Date.now() + days * L.DAY : 0,
-        devices: [], maxDevices: role === 'student' && +b.maxDevices === 2 ? 2 : 1, ver: 0, created: Date.now(), createdBy: me.login };
+        devices: [], maxDevices: role === 'student' ? Math.max(1, Math.min(5, parseInt(b.maxDevices, 10) || 1)) : 1, ver: 0, created: Date.now(), createdBy: me.login };
       const ok = await L.redis('SET', 'user:' + login, JSON.stringify(u), 'NX');
       if (ok !== 'OK') return L.send(res, 409, { error: 'Bu login band. Boshqa login tanlang.' });
       if (role === 'teacher') await L.redis('SADD', 'teachers', login);
@@ -115,11 +115,11 @@ module.exports = async (req, res) => {
         u.devices = Number.isInteger(n) && n >= 0 ? list.filter((_, i) => i !== n) : [];
         delete u.device; delete u.deviceInfo; break;
       }
-      case 'max_devices': {    // 1 yoki 2 ta qurilma
+      case 'max_devices': {    // 1 dan 5 tagacha qurilma
         if (u.role !== 'student') return L.send(res, 400, { error: 'Faqat o‘quvchi uchun' });
-        u.maxDevices = +b.max === 2 ? 2 : 1;
+        u.maxDevices = Math.max(1, Math.min(5, parseInt(b.max, 10) || 1));
         const list = L.devList(u);
-        u.devices = list.slice(0, u.maxDevices);   // 1 taga tushirilsa, birinchi qurilma qoladi
+        u.devices = list.slice(0, u.maxDevices);   // kamaytirilsa, birinchi qurilmalar qoladi
         delete u.device; delete u.deviceInfo; break;
       }
       case 'move': {        // faqat admin: o'quvchini boshqa ustozga o'tkazish

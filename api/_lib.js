@@ -128,7 +128,7 @@ function devList(u) {
   if (Array.isArray(u.devices)) return u.devices;
   return u.device ? [{ id: u.device, info: u.deviceInfo || 'Qurilma', at: u.firstLogin || 0 }] : [];
 }
-const maxDev = u => Math.max(1, Math.min(2, parseInt(u.maxDevices, 10) || 1));
+const maxDev = u => Math.max(1, Math.min(5, parseInt(u.maxDevices, 10) || 1));
 function publicUser(u) {
   return { login: u.login, name: u.name, role: u.role, expires: u.expires || 0, teacher: u.teacher || '' };
 }

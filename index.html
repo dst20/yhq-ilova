@@ -2126,8 +2126,8 @@ function rqForm(uid) {
       <label class="fld"><span>Ism-familiya</span><input id="r_name" required value="${esc(r.name)}"></label>
       <div class="pinfo card" style="box-shadow:none;margin-bottom:12px">${infoRow('Telefon', esc(r.phone))}${infoRow('Telegram', esc(r.username ? '@' + r.username : r.tg))}${r.plan ? infoRow('Tarif', esc(r.plan.title) + ' · ' + money(r.plan.price)) : ''}</div>
       <label class="fld"><span>Login</span><input id="r_login" required autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(sug)}"></label>
-      <label class="fld"><span>Nechta qurilmada ishlasin</span><select id="r_maxdev"><option value="1">1 ta qurilma</option><option value="2" ${pv === 2 ? 'selected' : ''}>2 ta qurilma</option></select></label>
-      <label class="fld"><span>Foydalanish muddati</span><select id="r_days">${[[14, '2 hafta'], ...DAYS_OPTS.filter(([v]) => v !== 14)].map(([v, l]) => `<option value="${v}" ${v === pd ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="fld"><span>Nechta qurilmada ishlasin</span><select id="r_maxdev">${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${pv === n ? 'selected' : ''}>${n} ta qurilma</option>`).join('')}</select></label>
+      <label class="fld"><span>Foydalanish muddati</span><select id="r_days">${[[14, '2 hafta'], ...DAYS_OPTS.filter(([v]) => v !== 14)].sort((a, b) => (a[0] || 1e9) - (b[0] || 1e9)).map(([v, l]) => `<option value="${v}" ${v === pd ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <div style="color:var(--muted);font-size:12.5px;margin:-2px 2px 12px">Parol avtomatik yaratiladi. Login va parol o'quvchiga botda o'zi yuboriladi.</div>
       <button class="btn" id="pmbtn" type="submit">✅ Tasdiqlash va yuborish</button>
     </form>`);
@@ -2156,7 +2156,7 @@ function userForm(role) {
       <label class="fld"><span>Telefon raqam (ixtiyoriy)</span><input id="u_phone" type="tel" placeholder="+998 90 123 45 67" autocomplete="off"></label>
       <label class="fld"><span>Login</span><input id="u_login" required autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="masalan: ali.valiyev"></label>
       <label class="fld"><span>Parol</span><input id="u_pass" required autocomplete="off" value="${genPass()}"></label>
-      ${st ? `<label class="fld"><span>Nechta qurilmada ishlasin</span><select id="u_maxdev"><option value="1">1 ta qurilma (telefon)</option><option value="2">2 ta qurilma (masalan, telefon + kompyuter)</option></select></label>` : ''}
+      ${st ? `<label class="fld"><span>Nechta qurilmada ishlasin</span><select id="u_maxdev"><option value="1">1 ta qurilma (telefon)</option><option value="2">2 ta qurilma (masalan, telefon + kompyuter)</option><option value="3">3 ta qurilma</option><option value="4">4 ta qurilma</option><option value="5">5 ta qurilma (ustozlar uchun)</option></select></label>` : ''}
       ${st ? `<label class="fld"><span>Foydalanish muddati</span><select id="u_days">${DAYS_OPTS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>` : ''}
       ${st && A ? `<label class="fld"><span>Ustozi</span><select id="u_teacher"><option value="">Admin (o'zim)</option>
         ${(PL.teachers || []).map(t => `<option value="${esc(t.login)}" ${PF === t.login ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>` : ''}
@@ -2223,7 +2223,7 @@ function devForm(login) {
   pmOpen('📱 Qurilmalar', `
     <div style="margin:0 2px 6px"><b>${esc(u.name)}</b></div>
     <div style="color:var(--muted);font-size:13px;margin:0 2px 12px">Login nechta qurilmada ishlashi mumkin. Qurilma o'quvchi birinchi marta kirganda bog'lanadi.</div>
-    <div class="chips" style="margin-bottom:6px">${[1, 2].map(n => `<button class="chip ${max === n ? 'on' : ''}" onclick="uAct('max_devices','${login}',${n === 1 && list.length > 1 ? `'1 taga tushirilsa, 2-qurilma uziladi. Davom etasizmi?'` : "''"},{max:${n}})">${n} ta qurilma</button>`).join('')}</div>
+    <div class="chips" style="margin-bottom:6px">${[1, 2, 3, 4, 5].map(n => `<button class="chip ${max === n ? 'on' : ''}" onclick="uAct('max_devices','${login}',${n < list.length ? `'${n} taga tushirilsa, ortiqcha qurilmalar uziladi. Davom etasizmi?'` : "''"},{max:${n}})">${n} ta</button>`).join('')}</div>
     <div class="sec">Bog'langan qurilmalar (${list.length}/${max})</div>
     ${list.length ? `<div class="card pinfo" style="box-shadow:none">${list.map((d, i) => `<div class="pir" style="align-items:center"><span style="color:var(--text)">${esc(d.info)}<br><small style="color:var(--muted)">${d.at ? 'Bog\'langan: ' + fmtDate(d.at) : ''}${d.last ? ' · oxirgi: ' + fmtDate(d.last) : ''}</small></span>
       <button class="chip bad" onclick="uAct('reset_device','${login}','Bu qurilma uzilsinmi? O\\'quvchi undan qayta kira olmaydi, o\\'rniga boshqa qurilmadan kirishi mumkin.',{n:${i}})">Uzish</button></div>`).join('')}</div>
