@@ -116,5 +116,12 @@
   "payment": {
     "card": "9860 1604 2326 4219",
     "owner": "Boltaboyev D."
+  },
+  "donate": {
+    "click_url": "https://my.click.uz/clickp2p/A8975E0B19F614F2D273245F1ECC8E7A36D03B33593805290837675AF2D671F0",
+    "payme_url": "https://payme.uz/6b24461c7549a0d8e5bccd70",
+    "card": "9860 1604 2326 4219",
+    "owner": "Boltaboyev D.",
+    "tbc_url": "https://app.tbcbank.uz/SfqR/c5ngszrj"
   }
 }

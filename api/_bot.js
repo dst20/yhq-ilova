@@ -192,8 +192,13 @@ async function checkSchedule() {
     const wd = (t.getUTCDay() + 6) % 7;
     for (const g of GROUPS) {
       let text = await ratingText(g.chat_id, [today], `Bugungi reyting (${fmtDay(today)})`);
-      if (wd === CFG.weekly_rating_weekday) text += '\n\n' + await ratingText(g.chat_id, lastDays(7), 'Haftalik reyting');
-      try { await sendText(g.chat_id, text, g.topic_id); } catch (e) { console.log('Reyting yuborishda xato:', e.message); }
+      let extra;
+      if (wd === CFG.weekly_rating_weekday) {
+        text += '\n\n' + await ratingText(g.chat_id, lastDays(7), 'Haftalik reyting');
+        const dm = donateMarkup(true);   // haftada bir marta: qo'llab-quvvatlash tugmasi
+        if (dm) { text += '\n\n' + (DON.group_text || "☕ Testlar sizga foyda bergan bo'lsa, loyihani qo'llab-quvvatlashingiz mumkin."); extra = { reply_markup: dm }; }
+      }
+      try { await sendText(g.chat_id, text, g.topic_id, extra); } catch (e) { console.log('Reyting yuborishda xato:', e.message); }
     }
     done.push('rating');
   }
@@ -219,12 +224,32 @@ async function isMember(uid) {
 }
 const links = () => [].concat(CFG.group_links || []);
 const BTN_APP = '📱 Ilovada test yechish', BTN_RES = '📊 Natijalarim', BTN_GROUP = '👥 Guruhda test ishlash';
+const BTN_DONATE = '☕ Qo\'llab-quvvatlash';
+const DON = CFG.donate || {};
+const donateOn = () => !!(DON.click_url || DON.payme_url || DON.tbc_url || DON.card);
+// guruhda: botga o'tish tugmasi; botda: Click / Payme tugmalari
+function donateMarkup(inGroup) {
+  if (!donateOn()) return null;
+  if (inGroup) return CFG.bot_username ? { inline_keyboard: [[{ text: '☕ Qo\'llab-quvvatlash', url: `https://t.me/${CFG.bot_username}?start=donat` }]] } : null;
+  const row = [];
+  if (DON.click_url) row.push({ text: '💳 Click', url: DON.click_url });
+  if (DON.payme_url) row.push({ text: '💳 Payme', url: DON.payme_url });
+  if (DON.tbc_url) row.push({ text: '💳 TBC Bank', url: DON.tbc_url });
+  return row.length ? { inline_keyboard: [row] } : null;
+}
+async function sendDonate(chat) {
+  let text = DON.text || "☕ Loyihani qo'llab-quvvatlash\n\nHar kuni tekin testlar, reyting va ilova ustida ishlashni davom ettirishimiz uchun istagan summangizni yuborishingiz mumkin. Rahmat! 🙏";
+  if (DON.card) text += `\n\n💳 Karta: ${DON.card}${DON.owner ? '\n👤 ' + DON.owner : ''}`;
+  const p = { chat_id: chat, text };
+  const m = donateMarkup(false); if (m) p.reply_markup = m;
+  return tg('sendMessage', p);
+}
 const BTN_LOGIN = '🔑 Login-parol olish', BTN_CANCEL = '❌ Bekor qilish', BTN_CONTACT = '📱 Raqamni yuborish';
 function keyboard() {
   const rows = [];
   if (CFG.webapp_url) rows.push([{ text: BTN_APP, web_app: { url: CFG.webapp_url } }]);
   rows.push([{ text: BTN_RES }, { text: BTN_GROUP }]);
-  rows.push([{ text: BTN_LOGIN }]);
+  rows.push(donateOn() ? [{ text: BTN_LOGIN }, { text: BTN_DONATE }] : [{ text: BTN_LOGIN }]);
   return { keyboard: rows, resize_keyboard: true };
 }
 const sendPrivate = (chat, text) => tg('sendMessage', { chat_id: chat, text, reply_markup: keyboard() });
@@ -489,11 +514,12 @@ async function onPrivate(msg, text) {
   if (msg.web_app_data) return onWebapp(msg, user);
   const stRaw = await R('GET', stKey(user.id));
   if (stRaw) {
-    const isMenu = [BTN_RES, BTN_GROUP, BTN_LOGIN].includes(text) || (text.startsWith('/') && text !== '/cancel');
+    const isMenu = [BTN_RES, BTN_GROUP, BTN_LOGIN, BTN_DONATE].includes(text) || (text.startsWith('/') && text !== '/cancel');
     if (!isMenu) return loginStep(msg, user, JSON.parse(stRaw), text);
     await R('DEL', stKey(user.id));
   }
   if (text === BTN_LOGIN || /^\/start\s+login/i.test(text) || /^\/login\b/i.test(text)) return loginStart(chat, user);
+  if (donateOn() && (text === BTN_DONATE || /^\/start\s+donat/i.test(text) || /^\/donat\b/i.test(text))) return sendDonate(chat);
   const cmd = text ? text.split(/\s+/)[0].split('@')[0].toLowerCase() : '';
   if (cmd === '/id') return sendPrivate(chat, 'Sizning ID: ' + chat);
   if (cmd === '/guruh' || text === BTN_GROUP) return sendInvite(chat);
@@ -522,6 +548,7 @@ async function onMessage(msg) {
     const n = parseInt(text.split(/\s+/)[1], 10);
     return sendBatch([group(chat)], Math.max(1, Math.min(n || 1, 10)));
   }
+  if (cmd === '/donat' && donateOn()) return sendText(chat, "☕ Loyihani qo'llab-quvvatlash uchun botga o'ting 👇", thread, { reply_markup: donateMarkup(true) });
   if (cmd === '/start') return sendText(chat, "Salom! Men har kuni guruhga YHQ bo'yicha test tashlayman.\n/reyting — umumiy reyting\n/hafta — haftalik reyting", thread);
 }
 
