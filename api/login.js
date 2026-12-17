@@ -33,22 +33,30 @@ module.exports = async (req, res) => {
     const p = L.userProblem(u);
     if (p) return L.send(res, 403, p);
 
+    let dev = '';
     if (u.role === 'student') {
       // Telegram ichida — Telegram akkaunt, brauzerda — telefon xotirasidagi belgi
       const tg = L.tgUser(b.initData);
-      const dev = tg ? 'tg:' + tg.id : (/^[\w-]{16,64}$/.test(b.device || '') ? 'd:' + b.device : null);
+      dev = tg ? 'tg:' + tg.id : (/^[\w-]{16,64}$/.test(b.device || '') ? 'd:' + b.device : null);
       if (!dev) return L.send(res, 400, { error: 'Qurilmani aniqlab bo‘lmadi' });
-      if (!u.device) {
-        u.device = dev;
-        u.deviceInfo = tg ? `Telegram: ${tg.first_name || ''} ${tg.username ? '@' + tg.username : ''}`.trim() : uaShort(b.ua);
+      // login 1 yoki 2 ta qurilmada ishlaydi (ustoz belgilaydi)
+      const list = L.devList(u), max = L.maxDev(u);
+      const known = list.find(d => d.id === dev);
+      if (known) known.last = Date.now();
+      else if (list.length < max) {
+        list.push({ id: dev, at: Date.now(), last: Date.now(),
+          info: tg ? `Telegram: ${tg.first_name || ''} ${tg.username ? '@' + tg.username : ''}`.trim() : uaShort(b.ua) });
         u.firstLogin = u.firstLogin || Date.now();
-      } else if (u.device !== dev) {
-        return L.send(res, 403, { code: 'device', error: 'Bu login boshqa telefonga bog‘langan. Yangi telefondan kirish uchun ustozingiz bilan bog‘laning.' });
+      } else {
+        return L.send(res, 403, { code: 'device', error: max === 1
+          ? 'Bu login boshqa telefonga bog‘langan. Yangi telefondan kirish uchun ustozingiz bilan bog‘laning.'
+          : 'Bu login allaqachon 2 ta qurilmaga bog‘langan. Yangi qurilmadan kirish uchun ustozingiz bilan bog‘laning.' });
       }
+      u.devices = list; delete u.device; delete u.deviceInfo;
     }
     u.lastLogin = Date.now();
     await L.saveUser(u);
-    const token = L.sign({ l: u.login, d: u.device || '', v: u.ver || 0, t: Date.now() });
+    const token = L.sign({ l: u.login, d: u.role === 'student' ? dev : '', v: u.ver || 0, t: Date.now() });
     L.send(res, 200, { token, user: L.publicUser(u) });
   } catch (e) { console.error(e); L.send(res, 500, { error: 'Server xatosi: ' + e.message }); }
 };

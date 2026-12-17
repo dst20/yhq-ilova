@@ -666,7 +666,7 @@ function authScreen(mode, msg, ok) {
         <label class="fld"><span>Parol</span><input id="f_pass" type="password" autocomplete="current-password" required></label>
         <button class="btn" id="f_btn" type="submit">Kirish</button>
       </form>
-      <div style="color:var(--muted);font-size:12.5px;text-align:center;margin-top:8px">Login va parolni ustozingiz beradi.<br>O'quvchi logini faqat bitta telefonda ishlaydi.</div>
+      <div style="color:var(--muted);font-size:12.5px;text-align:center;margin-top:8px">Login va parolni ustozingiz beradi.<br>Login faqat ustoz ruxsat bergan qurilmada ishlaydi.</div>
     </div>
     <a class="contact" href="${CONTACT}" onclick="event.preventDefault();openYT('${CONTACT}')">✉️ Ustoz bilan bog'lanish</a>
   </div>`;
@@ -1906,7 +1906,7 @@ function panelList() {
     return `<button class="pnr" onclick="studentView('${u.login}')">
       <div class="pnring" style="--p:${r};--c:${rdColor(r)}"><b>${s.at ? r + '%' : '—'}</b></div>
       <div class="grow"><b>${esc(u.name)}</b>${u.status === 'blocked' ? ' <span class="bdg bad">Bloklangan</span>' : exp ? ' <span class="bdg bad">Muddati tugagan</span>' : ''}
-        <small>${esc(u.login)}${ME.role === 'admin' ? ' · ' + esc(tName(u.teacher)) : ''}</small>
+        <small>${esc(u.login)}${ME.role === 'admin' ? ' · ' + esc(tName(u.teacher)) : ''} · 📱 ${(u.devices || []).length}/${u.maxDevices || 1}</small>
         <small>${s.at ? `📝 Imtihon: ${s.ok || 0}/${s.ex || 0} o'tgan · ${s.seen || 0} savol · oxirgi: ${fmtDate(s.last || s.at)}` : u.lastLogin ? 'Hali test yechmagan' : 'Hali kirmagan'}</small></div>
       <span class="arr">›</span></button>`; }).join('')}</div>`
     : `<div class="card empty">${(PL.students || []).length ? 'Hech kim topilmadi' : 'Hali o\'quvchi qo\'shilmagan.<br>«Yangi o\'quvchi qo\'shish» tugmasini bosing.'}</div>`;
@@ -1931,14 +1931,14 @@ async function studentView(login) {
       ${A ? infoRow('Ustozi', esc(tName(u.teacher))) : ''}
       ${infoRow('Muddat', expTxt(u))}
       ${infoRow('Holati', u.status === 'blocked' ? '<span class="bdg bad">Bloklangan</span>' : '<span class="bdg ok">Faol</span>')}
-      ${infoRow('Telefon (qurilma)', u.deviceInfo ? esc(u.deviceInfo) : 'Hali kirmagan')}
+      ${infoRow(`Qurilmalar (${(u.devices || []).length}/${u.maxDevices || 1})`, (u.devices || []).length ? u.devices.map(d => esc(d.info)).join('<br>') : 'Hali kirmagan')}
       ${u.lastLogin ? infoRow('Oxirgi kirish', fmtWhen(u.lastLogin)) : ''}
       ${d.sum && d.sum.at ? infoRow('Oxirgi faollik', fmtWhen(d.sum.at)) : ''}
     </div>
     <div class="chips pact">
       <button class="chip" onclick="passForm('${u.login}','student')">🔑 Parol</button>
       <button class="chip" onclick="expForm('${u.login}')">📅 Muddat</button>
-      ${u.deviceInfo ? `<button class="chip" onclick="uAct('reset_device','${u.login}','Telefon bo\\'shatilsinmi? O\\'quvchi keyingi safar qaysi telefondan kirsa, o\\'shanga bog\\'lanadi.')">📱 Telefonni bo'shatish</button>` : ''}
+      <button class="chip" onclick="devForm('${u.login}')">📱 Qurilmalar</button>
       <button class="chip" onclick="editForm('${u.login}','student')">✏️ Tahrirlash</button>
       ${A ? `<button class="chip" onclick="moveForm('${u.login}')">👨‍🏫 Ustozini o'zgartirish</button>` : ''}
       ${u.status === 'blocked' ? `<button class="chip" onclick="uAct('unblock','${u.login}')">✅ Blokdan chiqarish</button>`
@@ -2017,6 +2017,7 @@ function userForm(role) {
       <label class="fld"><span>Telefon raqam (ixtiyoriy)</span><input id="u_phone" type="tel" placeholder="+998 90 123 45 67" autocomplete="off"></label>
       <label class="fld"><span>Login</span><input id="u_login" required autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="masalan: ali.valiyev"></label>
       <label class="fld"><span>Parol</span><input id="u_pass" required autocomplete="off" value="${genPass()}"></label>
+      ${st ? `<label class="fld"><span>Nechta qurilmada ishlasin</span><select id="u_maxdev"><option value="1">1 ta qurilma (telefon)</option><option value="2">2 ta qurilma (masalan, telefon + kompyuter)</option></select></label>` : ''}
       ${st ? `<label class="fld"><span>Foydalanish muddati</span><select id="u_days">${DAYS_OPTS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>` : ''}
       ${st && A ? `<label class="fld"><span>Ustozi</span><select id="u_teacher"><option value="">Admin (o'zim)</option>
         ${(PL.teachers || []).map(t => `<option value="${esc(t.login)}" ${PF === t.login ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>` : ''}
@@ -2027,7 +2028,7 @@ function userForm(role) {
 async function userCreate(role) {
   const v = id => ($('#' + id) || {}).value || '';
   const data = {action: 'create', role, name: v('u_name').trim(), phone: v('u_phone').trim(), login: v('u_login').trim().toLowerCase(),
-    password: v('u_pass').trim(), days: v('u_days') || 0, teacher: v('u_teacher')};
+    password: v('u_pass').trim(), days: v('u_days') || 0, teacher: v('u_teacher'), maxDevices: +v('u_maxdev') || 1};
   pmErr(''); pmBusy(true);
   try { await api('manage', data); } catch (e) { pmBusy(false); if (e.message !== 'auth') pmErr(e.message); return; }
   await panelLoad().catch(() => {});
@@ -2077,6 +2078,18 @@ function expForm(login) {
     <div class="chips">${DAYS_OPTS.map(([v, l]) => `<button class="chip" onclick="uAct('expiry','${login}','',{days:${v}})">${l}</button>`).join('')}</div>
     ${u.expires ? `<div class="sec">Hozirgi muddatga qo'shish</div>
     <div class="chips">${[[30, '+1 oy'], [60, '+2 oy'], [90, '+3 oy']].map(([v, l]) => `<button class="chip" onclick="uAct('extend','${login}','',{days:${v}})">${l}</button>`).join('')}</div>` : ''}`);
+}
+function devForm(login) {
+  const u = findU(login), list = u.devices || [], max = u.maxDevices || 1;
+  pmOpen('📱 Qurilmalar', `
+    <div style="margin:0 2px 6px"><b>${esc(u.name)}</b></div>
+    <div style="color:var(--muted);font-size:13px;margin:0 2px 12px">Login nechta qurilmada ishlashi mumkin. Qurilma o'quvchi birinchi marta kirganda bog'lanadi.</div>
+    <div class="chips" style="margin-bottom:6px">${[1, 2].map(n => `<button class="chip ${max === n ? 'on' : ''}" onclick="uAct('max_devices','${login}',${n === 1 && list.length > 1 ? `'1 taga tushirilsa, 2-qurilma uziladi. Davom etasizmi?'` : "''"},{max:${n}})">${n} ta qurilma</button>`).join('')}</div>
+    <div class="sec">Bog'langan qurilmalar (${list.length}/${max})</div>
+    ${list.length ? `<div class="card pinfo" style="box-shadow:none">${list.map((d, i) => `<div class="pir" style="align-items:center"><span style="color:var(--text)">${esc(d.info)}<br><small style="color:var(--muted)">${d.at ? 'Bog\'langan: ' + fmtDate(d.at) : ''}${d.last ? ' · oxirgi: ' + fmtDate(d.last) : ''}</small></span>
+      <button class="chip bad" onclick="uAct('reset_device','${login}','Bu qurilma uzilsinmi? O\\'quvchi undan qayta kira olmaydi, o\\'rniga boshqa qurilmadan kirishi mumkin.',{n:${i}})">Uzish</button></div>`).join('')}</div>
+      ${list.length > 1 ? `<button class="btn alt" style="margin-top:10px" onclick="uAct('reset_device','${login}','Barcha qurilmalar uzilsinmi?')">Hammasini uzish</button>` : ''}`
+      : '<div class="card empty" style="box-shadow:none">Hali hech qaysi qurilmadan kirmagan</div>'}`);
 }
 function editForm(login) {
   const u = findU(login);

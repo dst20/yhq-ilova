@@ -6,7 +6,7 @@
 |---|---|
 | **Admin** (siz) | Ustoz va o‘quvchi qo‘shadi. Hamma ustozlarni va hamma o‘quvchilarni ko‘radi. O‘quvchini boshqa ustozga o‘tkazadi. Har qanday o‘quvchining natijalarini ko‘radi. Testlarni ham ishlay oladi. |
 | **Ustoz** | O‘z o‘quvchilariga login-parol beradi. Muddatni belgilaydi. Parolni almashtiradi, bloklaydi, o‘chiradi. O‘quvchilarining barcha natijalarini ko‘radi. Boshqa ustozning o‘quvchilarini ko‘rmaydi. |
-| **O‘quvchi** | Login-parol bilan kiradi va test ishlaydi. Logini faqat bitta telefonda ishlaydi. |
+| **O‘quvchi** | Login-parol bilan kiradi va test ishlaydi. Logini 1 yoki 2 ta qurilmada ishlaydi — buni ustoz belgilaydi. |
 
 O‘quvchi natijalari ustozga ko‘rinadi:
 - tayyorgarlik foizi;
@@ -64,7 +64,7 @@ O‘quvchi natijalari ustozga ko‘rinadi:
 6. O‘quvchi ustiga bosilsa, uning natijalari va quyidagi tugmalar chiqadi:
    - 🔑 Parol
    - 📅 Muddat
-   - 📱 Telefonni bo‘shatish (yangi telefon olgan bo‘lsa)
+   - 📱 Qurilmalar (1 yoki 2 ta qurilma; qurilmani uzish)
    - ✏️ Tahrirlash
    - ⛔ Bloklash
    - 🗑 O‘chirish
@@ -73,10 +73,12 @@ O‘quvchi natijalari ustozga ko‘rinadi:
 ## Bilib qo‘ying
 
 - **Parol saqlanmaydi.** Uni faqat qo‘shilgan paytda ko‘rish mumkin. Esdan chiqsa, **🔑 Parol** tugmasi bilan yangisini berasiz.
-- **Telefon bog‘lanishi.** O‘quvchi logini birinchi kirgan telefoniga bog‘lanadi. Boshqa telefondan kira olmaydi, unda **📱 Telefonni bo‘shatish** kerak.
-  - Telegram ichida ochilsa, login Telegram akkauntga bog‘lanadi.
-  - Brauzerda ochilsa, o‘sha brauzerga bog‘lanadi.
-  - Ustoz va admin istalgan telefondan kiraveradi.
+- **Qurilmalar.** O‘quvchi qo‘shilayotganda «1 ta qurilma» yoki «2 ta qurilma» tanlanadi. Keyin uni **📱 Qurilmalar** tugmasi bilan o‘zgartirish mumkin.
+  - Login o‘quvchi birinchi kirgan qurilma(lar)ga bog‘lanadi. Limit to‘lgach, boshqa qurilmadan kira olmaydi.
+  - Telefon almashsa, **📱 Qurilmalar** oynasida eski qurilmani **Uzish** kerak.
+  - 2 tadan 1 taga tushirilsa, birinchi bog‘langan qurilma qoladi, ikkinchisi uziladi.
+  - Telegram ichida ochilsa, login Telegram akkauntga bog‘lanadi. Brauzerda ochilsa, o‘sha brauzerga bog‘lanadi.
+  - Ustoz va admin istalgan qurilmadan kiraveradi.
 - **Ustozni o‘chirish.** Ustozda o‘quvchi bo‘lsa, uni o‘chirib bo‘lmaydi. Avval o‘quvchilarini boshqa ustozga o‘tkazing.
 - **Oldingi natijalar.** Hozir ilovadan foydalanayotganlarning eski natijalari yo‘qolmaydi: shu telefondan birinchi marta kirganda serverga o‘tadi.
 - **Bot.** Botga hech narsa qilish shart emas.

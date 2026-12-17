@@ -49,7 +49,7 @@ module.exports = async (req, res) => {
       const days = Math.max(0, Math.min(3650, parseInt(b.days, 10) || 0));
       const u = { login, name, phone, role, teacher, pass: L.hashPass(pass), status: 'active',
         expires: role === 'student' && days ? Date.now() + days * L.DAY : 0,
-        device: null, ver: 0, created: Date.now(), createdBy: me.login };
+        devices: [], maxDevices: role === 'student' && +b.maxDevices === 2 ? 2 : 1, ver: 0, created: Date.now(), createdBy: me.login };
       const ok = await L.redis('SET', 'user:' + login, JSON.stringify(u), 'NX');
       if (ok !== 'OK') return L.send(res, 409, { error: 'Bu login band. Boshqa login tanlang.' });
       if (role === 'teacher') await L.redis('SADD', 'teachers', login);
@@ -84,7 +84,18 @@ module.exports = async (req, res) => {
       }
       case 'block':   u.status = 'blocked'; u.ver = (u.ver || 0) + 1; break;
       case 'unblock': u.status = 'active'; break;
-      case 'reset_device': u.device = null; u.deviceInfo = null; u.ver = (u.ver || 0) + 1; break;
+      case 'reset_device': {   // n berilsa — faqat o'sha qurilma, aks holda hammasi bo'shatiladi
+        const list = L.devList(u), n = parseInt(b.n, 10);
+        u.devices = Number.isInteger(n) && n >= 0 ? list.filter((_, i) => i !== n) : [];
+        delete u.device; delete u.deviceInfo; break;
+      }
+      case 'max_devices': {    // 1 yoki 2 ta qurilma
+        if (u.role !== 'student') return L.send(res, 400, { error: 'Faqat o‘quvchi uchun' });
+        u.maxDevices = +b.max === 2 ? 2 : 1;
+        const list = L.devList(u);
+        u.devices = list.slice(0, u.maxDevices);   // 1 taga tushirilsa, birinchi qurilma qoladi
+        delete u.device; delete u.deviceInfo; break;
+      }
       case 'move': {        // faqat admin: o'quvchini boshqa ustozga o'tkazish
         if (!isAdmin || u.role !== 'student') return L.send(res, 403, { error: 'Ruxsat yo‘q' });
         const t = L.cleanLogin(b.teacher);

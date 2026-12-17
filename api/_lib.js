@@ -120,19 +120,27 @@ async function auth(req) {
   const p = userProblem(u);
   if (p) return p;
   if ((u.ver || 0) !== (t.v || 0)) return { code: 'auth', error: 'Qaytadan kiring' };
-  if (u.role === 'student' && u.device !== t.d) return { code: 'device', error: 'Bu login boshqa telefonga bog‘langan. Ustozingiz bilan bog‘laning.' };
+  if (u.role === 'student' && !devList(u).some(d => d.id === t.d)) return { code: 'device', error: 'Bu qurilma logindan uzilgan. Ustozingiz bilan bog‘laning.' };
   return { user: u };
 }
+// o'quvchi qurilmalari: [{id, info, at}]. Eski yozuvlar (bitta "device") ham o'qiladi.
+function devList(u) {
+  if (Array.isArray(u.devices)) return u.devices;
+  return u.device ? [{ id: u.device, info: u.deviceInfo || 'Qurilma', at: u.firstLogin || 0 }] : [];
+}
+const maxDev = u => Math.max(1, Math.min(2, parseInt(u.maxDevices, 10) || 1));
 function publicUser(u) {
   return { login: u.login, name: u.name, role: u.role, expires: u.expires || 0, teacher: u.teacher || '' };
 }
 // parol va ichki maydonlarsiz (ustoz/admin ro'yxati uchun)
 function safeUser(u) {
   const o = Object.assign({}, u);
-  delete o.pass; delete o.device;
+  delete o.pass; delete o.device; delete o.deviceInfo;
+  if (o.role === 'student') { o.devices = devList(u).map(d => ({ info: d.info, at: d.at, last: d.last || 0 })); o.maxDevices = maxDev(u); }
+  else delete o.devices;
   return o;
 }
 
 module.exports = { redis, getUser, getUsers, saveUser, hashPass, checkPass, same, sign, unsign, adminVer, adminUser,
-  tgUser, body, send, cleanLogin, LOGIN_RE, userProblem, auth, publicUser, safeUser,
+  tgUser, devList, maxDev, body, send, cleanLogin, LOGIN_RE, userProblem, auth, publicUser, safeUser,
   ADMIN_LOGIN, ADMIN_PASSWORD, DAY };
