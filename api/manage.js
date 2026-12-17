@@ -140,6 +140,10 @@ module.exports = async (req, res) => {
           await L.redis('SREM', 'students:' + (u.teacher || ''), login);
         }
         await L.redis('DEL', 'user:' + login, 'progress:' + login, 'sum:' + login);
+        if (u.tg) {   // botdagi "login berilgan" yozuvi ham o'chsin — qayta so'rov yubora olsin
+          const r = await L.redis('GET', 'bot:req:' + u.tg);
+          if (r && JSON.parse(r).login === login) await L.redis('DEL', 'bot:req:' + u.tg);
+        }
         return L.send(res, 200, { ok: true });
       default: return L.send(res, 400, { error: 'Noma’lum amal' });
     }

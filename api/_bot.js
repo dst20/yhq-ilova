@@ -311,7 +311,9 @@ const planText = p => p.free ? p.title : `${p.title} — ${money(p.price)}`;
 const setSt = (uid, o) => R('SET', stKey(uid), JSON.stringify(o), 'EX', 86400);
 
 async function loginStart(chat, user) {
-  const r = await getReq(user.id);
+  let r = await getReq(user.id);
+  // login o'chirilgan bo'lsa (yoki ilovada topilmasa), eski yozuvni unutamiz
+  if (r && r.status === 'approved' && !(await R('GET', 'user:' + r.login))) { await R('DEL', reqKey(user.id)); r = null; }
   if (r && r.status === 'approved')
     return sendPrivate(chat, `Sizda login bor: ${r.login}\n\nParolni unutgan bo'lsangiz, ustozga yozing — u yangi parol beradi.`);
   if (r && r.status === 'pending')
