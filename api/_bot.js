@@ -387,7 +387,7 @@ async function loginStep(msg, user, st, text) {
   if (st.s === 'group') {
     const note = text.replace(/\s+/g, ' ').trim();
     if (note.length < 2 || note.length > 200 || note.startsWith('/'))
-      return tg('sendMessage', { chat_id: chat, text: "Qayerda va qaysi guruhda o'qiganingizni yozing. Masalan: Toshkent, 15-guruh" });
+      return tg('sendMessage', { chat_id: chat, text: "Qayerda va qaysi guruhda o'qiganingizni yozing. Masalan: Andijon, Soy, 142, kechki" });
     return submitRequest(chat, user, Object.assign({}, st, { note }), null);
   }
   if (st.s === 'receipt') {
@@ -421,7 +421,7 @@ async function onPlanCallback(cq, data) {
   if (plan.free) {   // o'z o'quvchilari: to'lovsiz, faqat guruhini yozadi
     st.s = 'group'; st.plan = plan.id;
     await setSt(uid, st);
-    return tg('sendMessage', { chat_id: chat, text: "4/4. Qayerda va qaysi guruhda o'qigansiz?\nMasalan: Toshkent, Chilonzor, 15-guruh, kechki\n\nUstoz ma'lumotni tekshirib, tasdiqlaydi.",
+    return tg('sendMessage', { chat_id: chat, text: "4/4. Qayerda va qaysi guruhda o'qigansiz?\nMasalan: Andijon, Soy, 142, kechki\n\nUstoz ma'lumotni tekshirib, tasdiqlaydi.",
       reply_markup: { keyboard: [[{ text: BTN_CANCEL }]], resize_keyboard: true } });
   }
   st.s = 'receipt'; st.plan = plan.id;
