@@ -62,7 +62,7 @@ button{font:inherit;color:inherit}
 .hname{position:relative;z-index:1;font-size:24px;font-weight:800;letter-spacing:.06em;text-align:center;margin:0 0 14px;line-height:1.15}
 .hslogan{color:#bcd0ff;font-size:17px;font-weight:600;line-height:1.25}
 @media (max-width:480px){
-  .hname{font-size:clamp(17px,5.6vw,22px);margin-bottom:12px;white-space:nowrap}
+  .hname{font-size:clamp(16px,5vw,22px);margin-bottom:12px;white-space:normal}
   .hslogan{font-size:14px}
   .hrow .htools{gap:6px}
 }
@@ -538,6 +538,38 @@ button{font:inherit;color:inherit}
   .rvs{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
   .rvs .rv{margin:0}
 }
+.pnsearch{margin:12px 0 4px}
+.pnsearch input{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:13px;padding:12px 14px;font:inherit;outline:none}
+.pnsearch input:focus{border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.pnf{flex-wrap:nowrap;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.pnf::-webkit-scrollbar{display:none}
+.pnf .chip{flex:0 0 auto}
+.pnl{padding:2px 12px;margin-top:10px}
+.pnr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;color:var(--text);font:inherit;cursor:pointer}
+.pnr:first-child{border-top:0}
+.pnr .grow{flex:1;min-width:0}
+.pnr .grow b{font-size:15.5px}
+.pnr small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pnr .arr{color:var(--muted);font-size:20px}
+.pnav{width:42px;height:42px;border-radius:50%;background:var(--accentSoft);display:flex;align-items:center;justify-content:center;font-size:21px;flex:0 0 auto}
+.pnring{--p:0;--c:var(--muted);width:46px;height:46px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.pnring b{width:36px;height:36px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800}
+.pnn{text-align:center;flex:0 0 auto}.pnn b{display:block;font-size:18px}.pnn small{margin:0}
+.bdg{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;vertical-align:2px}
+.bdg.bad{background:var(--badSoft);color:var(--badText)}.bdg.ok{background:var(--okSoft);color:var(--okText)}
+.pinfo{padding:4px 14px}
+.pir{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.pir:first-child{border-top:0}.pir span{color:var(--muted)}.pir b{text-align:right;font-weight:600;word-break:break-word}
+.pir a{color:var(--accent);text-decoration:none}
+.pact{margin:12px 0 4px}.chip.bad{color:var(--bad)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;letter-spacing:.04em}
+.pm{position:fixed;inset:0;z-index:60;background:rgba(5,10,25,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.pmbox{width:100%;max-width:460px;max-height:88vh;overflow:auto;padding:16px;margin-bottom:max(0px,env(safe-area-inset-bottom))}
+@media (min-width:600px){.pm{align-items:center}}
+.pmh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.pmh b{font-size:17px}
+.fld select{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:13px;padding:12px 12px;font:inherit;outline:none}
 </style>
 </head>
 <body>
@@ -573,15 +605,16 @@ let Q = [], S = null, timerId = null, view = 'home';
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ls = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v, quiet) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (!quiet && SYNC_KEYS.includes(k)) schedulePush(); },
+  get(k, d) { if (VIEW && SYNC_KEYS.includes(k)) return VIEW[k] != null ? VIEW[k] : d;
+    try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v, quiet) { if (VIEW && SYNC_KEYS.includes(k)) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (!quiet && SYNC_KEYS.includes(k)) schedulePush(); },
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 /* ---------- login / server bilan sinxronlash ---------- */
-const USE_LOGIN = false;   // true qilinsa, login-parol bilan kirish yoqiladi (server qismi kerak bo'ladi)
+const USE_LOGIN = true;    // login-parol bilan kirish (api/ papkasidagi server qismi bilan ishlaydi)
 const CONTACT = 'https://t.me/dostoncheek_20';           // ustoz bilan bog'lanish havolasi
 const SYNC_KEYS = ['yhq_tickets', 'yhq_mistakes', 'yhq_saved', 'yhq_topic_best', 'yhq_best', 'yhq_qstat', 'yhq_history', 'yhq_days'];
-let ME = null, pushT = null;
+let ME = null, pushT = null, VIEW = null;
 function devId() {
   let d = ls.get('yhq_dev', null);
   if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^\w-]/g, ''); ls.set('yhq_dev', d); }
@@ -600,44 +633,46 @@ async function api(path, data) {
 }
 function progressData() { const o = {}; SYNC_KEYS.forEach(k => { const v = ls.get(k, null); if (v != null) o[k] = v; }); return o; }
 function schedulePush() { if (!ME) return; clearTimeout(pushT); pushT = setTimeout(pushNow, 1500); }
-function pushNow() { if (!ME) return; clearTimeout(pushT); pushT = null; api('progress', {data: progressData()}).catch(() => {}); }
+function pushNow() { if (!ME) return; clearTimeout(pushT); pushT = null; api('progress', {data: progressData(), sum: progressSum()}).catch(() => {}); }
+// ustoz ro'yxatida ko'rinadigan qisqa xulosa
+function progressSum() {
+  try {
+    const rd = readiness(), H = hist.get(), ex = H.filter(h => h.k === 'exam');
+    return {r: rd.R, ex: ex.length, ok: ex.filter(h => h.ok).length, best: ex.length ? Math.max(...ex.map(h => h.s)) : null,
+      last: H.length ? H[0].d : null, tests: H.length, seen: rd.seen, total: rd.total, err: mist.indices().length};
+  } catch (e) { return {}; }
+}
 document.addEventListener('visibilitychange', () => { if (document.hidden && pushT) pushNow(); });
 function clearLocal() { SYNC_KEYS.forEach(k => ls.del(k)); }
-function kickOut(msg) { ME = null; ls.del('yhq_token'); clearLocal(); clearInterval(timerId); S = null; authScreen('login', msg); }
+function kickOut(msg) { ME = null; PL = null; ls.del('yhq_token'); clearLocal(); clearInterval(timerId); S = null; authScreen('login', msg); }
 function logout() {
-  const go = ok => { if (!ok) return; if (pushT) pushNow(); ME = null; ls.del('yhq_token'); clearLocal(); authScreen('login'); };
+  const go = ok => { if (!ok) return; if (pushT) pushNow(); ME = null; PL = null; pmClose(); ls.del('yhq_token'); clearLocal(); authScreen('login'); };
   ask('Hisobdan chiqasizmi?', go);
 }
 const fmtDate = ms => { const d = new Date(ms); return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear(); };
 
 let authMode = 'login';
 function authScreen(mode, msg, ok) {
-  view = 'auth'; authMode = mode || authMode;
+  view = 'auth'; authMode = 'login';
   if (tg) tg.BackButton.hide();
-  const L = authMode === 'login', last = ls.get('yhq_last_login', '');
+  const last = ls.get('yhq_last_login', '');
   $('#app').innerHTML = `<div class="auth">
     <div style="display:flex;justify-content:flex-end;margin-bottom:-10px"><button class="scriptbtn plain nocyr" onclick="toggleScript()">${scriptLabel()}</button></div>
     <div class="logo"><img src="logo.png?v=3" alt="" onerror="this.remove()"><b>AVTO DOSTONBEK</b><span>YHQ imtihoniga tayyorlov</span></div>
-    <div class="tabs"><button class="${L ? 'on' : ''}" onclick="authScreen('login')">Kirish</button>
-      <button class="${L ? '' : 'on'}" onclick="authScreen('register')">Ro'yxatdan o'tish</button></div>
     <div class="card" style="padding:16px">
       ${msg ? `<div class="amsg ${ok ? 'ok' : 'err'}">${esc(msg)}</div>` : ''}
-      <form onsubmit="event.preventDefault();${L ? 'doLogin()' : 'doRegister()'}">
-        ${L ? '' : `<label class="fld"><span>Ism-familiya</span><input id="f_name" autocomplete="name" required></label>
-        <label class="fld"><span>Telefon raqam</span><input id="f_phone" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel" required></label>`}
-        <label class="fld"><span>Login</span><input id="f_login" autocapitalize="none" autocomplete="username" spellcheck="false" value="${esc(L ? last : '')}" required></label>
-        <label class="fld"><span>Parol</span><input id="f_pass" type="password" autocomplete="${L ? 'current-password' : 'new-password'}" required></label>
-        ${L ? '' : `<label class="fld"><span>Parolni takrorlang</span><input id="f_pass2" type="password" autocomplete="new-password" required></label>
-        <div style="color:var(--muted);font-size:12.5px;margin:-2px 2px 10px">Login: lotin harflari, raqam, «_» yoki «.» (3–24 belgi). Parol: kamida 6 belgi.</div>`}
-        <button class="btn" id="f_btn" type="submit">${L ? 'Kirish' : 'Ro\'yxatdan o\'tish'}</button>
+      <form onsubmit="event.preventDefault();doLogin()">
+        <label class="fld"><span>Login</span><input id="f_login" autocapitalize="none" autocomplete="username" spellcheck="false" value="${esc(last)}" required></label>
+        <label class="fld"><span>Parol</span><input id="f_pass" type="password" autocomplete="current-password" required></label>
+        <button class="btn" id="f_btn" type="submit">Kirish</button>
       </form>
-      ${L ? '<div style="color:var(--muted);font-size:12.5px;text-align:center;margin-top:6px">Login faqat bitta telefonda ishlaydi</div>' : ''}
+      <div style="color:var(--muted);font-size:12.5px;text-align:center;margin-top:8px">Login va parolni ustozingiz beradi.<br>O'quvchi logini faqat bitta telefonda ishlaydi.</div>
     </div>
     <a class="contact" href="${CONTACT}" onclick="event.preventDefault();openYT('${CONTACT}')">✉️ Ustoz bilan bog'lanish</a>
   </div>`;
   window.scrollTo(0, 0);
 }
-function busy(on) { const b = $('#f_btn'); if (b) { b.disabled = on; b.textContent = on ? 'Kuting…' : (authMode === 'login' ? 'Kirish' : 'Ro\'yxatdan o\'tish'); } }
+function busy(on) { const b = $('#f_btn'); if (b) { b.disabled = on; b.textContent = on ? 'Kuting…' : 'Kirish'; } }
 async function doLogin() {
   const login = $('#f_login').value.trim().toLowerCase(), password = $('#f_pass').value;
   busy(true);
@@ -646,21 +681,6 @@ async function doLogin() {
     ls.set('yhq_token', r.token); ls.set('yhq_last_login', login);
     await boot();
   } catch (e) { busy(false); authScreen('login', e.message); $('#f_login').value = login; }
-}
-async function doRegister() {
-  const name = $('#f_name').value.trim(), phone = $('#f_phone').value.trim(), login = $('#f_login').value.trim().toLowerCase();
-  const password = $('#f_pass').value;
-  if (password !== $('#f_pass2').value) { authScreen('register', 'Parollar bir xil emas'); return; }
-  busy(true);
-  try {
-    await api('register', {name, phone, login, password});
-    ls.set('yhq_last_login', login);
-    authScreen('login', '✅ So\'rovingiz yuborildi! Ustoz tasdiqlagach, shu login va parol bilan kiring.', true);
-  } catch (e) {
-    busy(false); const v = {name, phone, login};
-    authScreen('register', e.message);
-    $('#f_name').value = v.name; $('#f_phone').value = v.phone; $('#f_login').value = v.login;
-  }
 }
 async function boot() {
   if (!USE_LOGIN) {
@@ -691,8 +711,8 @@ async function boot() {
     Q = d; TOPICS = (t && t.topics) || []; LESSONS = (l && l.sections) || [];
     ME = me.user;
     if (me.progress) { SYNC_KEYS.forEach(k => { if (me.progress[k] != null) ls.set(k, me.progress[k], true); else ls.del(k); }); }
-    else if (Object.keys(progressData()).length) pushNow();
     home();
+    if (me.progress || Object.keys(progressData()).length) schedulePush();   // ustoz ro'yxatidagi xulosa yangilanib tursin
   } catch (e) {
     if (e.message === 'auth') return;
     $('#app').innerHTML = `<div class="loading">Yuklab bo'lmadi. Internetni tekshiring.<br><br><button class="btn alt" style="max-width:220px;margin:0 auto" onclick="boot()">🔄 Qayta urinish</button></div>`;
@@ -1048,7 +1068,7 @@ function home() {
   const hasNew = Q.some(x => x.new);
   $('#app').innerHTML = `
     <div class="hero">
-      <div class="hname nocyr">BOLTABOYEV DOSTONBEK</div>
+      <div class="hname">PRAVA OLISHGA TAYYORMISIZ?</div>
       <div class="hrow"><img src="logo.png?v=3" alt="" onerror="this.remove()">
         <div class="hslogan">Biz bilan prava oling!</div>
         <div class="htools">
@@ -1060,13 +1080,15 @@ function home() {
         <div class="st"><b>${passed}/${n}</b><span>o'tilgan bilet</span></div>
         <div class="st"><b>${best != null ? best + '%' : '—'}</b><span>eng yaxshi test</span></div>
       </div>
-      ${ME ? `<div class="who">👤 <b>${esc(ME.name)}</b><span>· ${fmtDate(ME.expires)} gacha</span><button onclick="logout()">Chiqish</button></div>` : ''}
+      ${ME ? `<div class="who">👤 <b>${esc(ME.name)}</b><span>· ${ME.role === 'admin' ? 'Admin' : ME.role === 'teacher' ? 'Ustoz' : ME.expires ? fmtDate(ME.expires) + ' gacha' : 'O\'quvchi'}</span><button onclick="logout()">Chiqish</button></div>` : ''}
       <div class="prog"><i style="width:${pct}%"></i></div>
       <div class="plabel"><span>Biletlar bo'yicha natija</span><span>${pct}% · ${tried} ta urinilgan</span></div>
     </div>
     ${INSTALL_EVT && !tg ? `<button class="mi wide" style="margin-top:12px;width:100%" onclick="installApp()"><div class="ic c1">💻</div>
       <div><b>Ilovani o'rnatish</b><small>Kompyuter yoki telefonga alohida ilova qilib o'rnating</small></div><span class="arr">›</span></button>` : ''}
     ${hasNew ? `<div class="newnote">🆕 <span>Yangi savollar qo'shildi — <b>YANGI</b> belgili biletlarni ko'ring</span></div>` : ''}
+    ${ME && ME.role !== 'student' ? `<button class="mi wide statcard" style="margin-top:14px" onclick="panel()"><div class="ic c2">👥</div>
+      <div class="grow"><b>Boshqaruv paneli</b><small>${ME.role === 'admin' ? 'Ustozlar, o\'quvchilar va ularning natijalari' : 'O\'quvchilarim: login berish va natijalar'}</small></div><span class="arr">›</span></button>` : ''}
     <div class="duo">${duoErr()}${duoSaved()}${statsCard()}</div>
     <div class="sec">Test turlari</div>
     <div class="menu">
@@ -1379,6 +1401,7 @@ function kwMark(html) {
 const tbest = { get: () => ls.get('yhq_topic_best', {}), set: v => ls.set('yhq_topic_best', v) };
 const TCOL = ['c1', 'c3', 'c2', 'c4', 'c5', 'c6'];
 const ICON = {"umumiy": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"16\" y=\"8\" width=\"68\" height=\"84\" rx=\"8\" fill=\"#1d5fc7\"/><rect x=\"24\" y=\"16\" width=\"52\" height=\"68\" rx=\"4\" fill=\"#fff\"/><path d=\"M32 32h36M32 44h36M32 56h36M32 68h22\" stroke=\"#1d5fc7\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>", "qoidalar_haqida": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 8 L86 22 V36 H14 V22 Z\" fill=\"#1d5fc7\"/><rect x=\"20\" y=\"40\" width=\"10\" height=\"36\" fill=\"#1d5fc7\"/><rect x=\"45\" y=\"40\" width=\"10\" height=\"36\" fill=\"#1d5fc7\"/><rect x=\"70\" y=\"40\" width=\"10\" height=\"36\" fill=\"#1d5fc7\"/><rect x=\"10\" y=\"80\" width=\"80\" height=\"10\" rx=\"2\" fill=\"#1d5fc7\"/></svg>", "atama_yol": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"12\" fill=\"#3a3f4a\"/><rect x=\"14\" y=\"6\" width=\"5\" height=\"88\" fill=\"#fff\"/><rect x=\"81\" y=\"6\" width=\"5\" height=\"88\" fill=\"#fff\"/><path d=\"M50 10 V90\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"12 9\"/></svg>", "atama_tv": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"44\" width=\"80\" height=\"26\" rx=\"8\" fill=\"#2563eb\"/><path d=\"M24 44 L34 26 H64 L76 44 Z\" fill=\"#2563eb\"/><path d=\"M36 42 L41 31 H60 L67 42 Z\" fill=\"#bfdbfe\"/><circle cx=\"28\" cy=\"72\" r=\"9\" fill=\"#111\"/><circle cx=\"72\" cy=\"72\" r=\"9\" fill=\"#111\"/></svg>", "atama_harakat": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"#1d5fc7\"/><path d=\"M30 70 V48 Q30 36 42 36 H62\" stroke=\"#fff\" stroke-width=\"9\" fill=\"none\"/><path d=\"M60 24 L78 36 L60 48 Z\" fill=\"#fff\"/></svg>", "atama_boshqa": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"35\" cy=\"30\" r=\"11\" fill=\"#2563eb\"/><path d=\"M17 78 Q17 48 35 48 Q53 48 53 78 Z\" fill=\"#2563eb\"/><circle cx=\"67\" cy=\"36\" r=\"9\" fill=\"#60a5fa\"/><path d=\"M52 80 Q52 54 67 54 Q82 54 82 80 Z\" fill=\"#60a5fa\"/></svg>", "xavfsizlik": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 6 L88 20 V48 Q88 78 50 94 Q12 78 12 48 V20 Z\" fill=\"#16a34a\"/><path d=\"M32 50 L45 63 L70 36\" stroke=\"#fff\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "tormoz": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#374151\"/><circle cx=\"50\" cy=\"50\" r=\"26\" fill=\"#9ca3af\"/><circle cx=\"50\" cy=\"50\" r=\"9\" fill=\"#374151\"/><path d=\"M20 30 A36 36 0 0 1 44 13\" stroke=\"#ef4444\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "sirpanish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 8 L94 88 H6 Z\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"8\" stroke-linejoin=\"round\"/><rect x=\"38\" y=\"44\" width=\"24\" height=\"16\" rx=\"4\" fill=\"#111\"/><path d=\"M34 76 q6 -8 12 0 t12 0 M48 70 q5 -7 10 0 t10 0\" stroke=\"#111\" stroke-width=\"3.5\" fill=\"none\"/></svg>", "turgunlik": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 8 L94 88 H6 Z\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M42 80 V52 Q42 40 56 40 H60\" stroke=\"#111\" stroke-width=\"7\" fill=\"none\"/><path d=\"M58 32 L70 40 L58 48 Z\" fill=\"#111\"/></svg>", "haydovchi": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"#1d5fc7\"/><path d=\"M18 50 Q50 22 82 50 Q50 78 18 50 Z\" fill=\"#fff\"/><circle cx=\"50\" cy=\"50\" r=\"12\" fill=\"#1d5fc7\"/><circle cx=\"50\" cy=\"50\" r=\"5\" fill=\"#111\"/></svg>", "favqulodda": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 8 L94 88 H6 Z\" fill=\"#facc15\" stroke=\"#111\" stroke-width=\"5\" stroke-linejoin=\"round\"/><rect x=\"45\" y=\"34\" width=\"10\" height=\"30\" rx=\"4\" fill=\"#111\"/><circle cx=\"50\" cy=\"75\" r=\"6\" fill=\"#111\"/></svg>", "manevr": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"#1d5fc7\"/><path d=\"M38 80 V52 Q38 34 56 34 H62\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\"/><path d=\"M60 20 L80 34 L60 48 Z\" fill=\"#fff\"/></svg>", "boshlash": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"12\" y=\"44\" width=\"62\" height=\"22\" rx=\"7\" fill=\"#374151\"/><path d=\"M22 44 L30 30 H56 L66 44 Z\" fill=\"#374151\"/><path d=\"M31 42 L35 34 H53 L58 42 Z\" fill=\"#bfdbfe\"/><circle cx=\"26\" cy=\"68\" r=\"8\" fill=\"#111\"/><circle cx=\"60\" cy=\"68\" r=\"8\" fill=\"#111\"/><circle cx=\"74\" cy=\"50\" r=\"5\" fill=\"#f59e0b\"/><path d=\"M82 42 L92 36 M84 50 H95 M82 58 L92 64\" stroke=\"#f59e0b\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>", "burilish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"#1d5fc7\"/><path d=\"M40 82 V50 Q40 38 52 38 H60\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\"/><path d=\"M58 24 L78 38 L58 52 Z\" fill=\"#fff\"/></svg>", "qayrilish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"#1d5fc7\"/><path d=\"M62 82 V44 A14 14 0 0 0 34 44 V58\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\"/><path d=\"M22 54 L34 74 L46 54 Z\" fill=\"#fff\"/></svg>", "orqaga": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"9\"/><path d=\"M50 30 V74\" stroke=\"#111\" stroke-width=\"9\"/><path d=\"M34 58 L50 78 L66 58 Z\" fill=\"#111\"/></svg>", "joylashuv": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"12\" fill=\"#3a3f4a\"/><rect x=\"12\" y=\"6\" width=\"4\" height=\"88\" fill=\"#fff\"/><rect x=\"84\" y=\"6\" width=\"4\" height=\"88\" fill=\"#fff\"/><path d=\"M38 10 V90 M62 10 V90\" stroke=\"#fff\" stroke-width=\"4\" stroke-dasharray=\"10 8\"/><path d=\"M26 72 V36 M26 36 l-6 8 M26 36 l6 8 M50 72 V36 M50 36 l-6 8 M50 36 l6 8 M74 72 V36 M74 36 l-6 8 M74 36 l6 8\" stroke=\"#fff\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "tasmalar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"12\" fill=\"#3a3f4a\"/><rect x=\"12\" y=\"6\" width=\"4\" height=\"88\" fill=\"#fff\"/><rect x=\"84\" y=\"6\" width=\"4\" height=\"88\" fill=\"#fff\"/><path d=\"M38 10 V90 M62 10 V90\" stroke=\"#fff\" stroke-width=\"4\" stroke-dasharray=\"10 8\"/></svg>", "tasmadan_foydalanish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"12\" fill=\"#3a3f4a\"/><path d=\"M50 10 V90\" stroke=\"#fff\" stroke-width=\"4\" stroke-dasharray=\"10 8\"/><rect x=\"62\" y=\"30\" width=\"20\" height=\"46\" rx=\"3\" fill=\"#f59e0b\"/><rect x=\"64\" y=\"22\" width=\"16\" height=\"12\" rx=\"2\" fill=\"#fbbf24\"/><rect x=\"20\" y=\"40\" width=\"16\" height=\"28\" rx=\"4\" fill=\"#60a5fa\"/></svg>", "oraliq": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"12\" fill=\"#3a3f4a\"/><rect x=\"38\" y=\"10\" width=\"24\" height=\"22\" rx=\"5\" fill=\"#ef4444\"/><rect x=\"38\" y=\"68\" width=\"24\" height=\"22\" rx=\"5\" fill=\"#60a5fa\"/><path d=\"M50 38 V62 M50 38 l-6 7 M50 38 l6 7 M50 62 l-6 -7 M50 62 l6 -7\" stroke=\"#facc15\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "tibbiy": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"84\" height=\"84\" rx=\"12\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"5\"/><path d=\"M40 22h20v18h18v20H60v18H40V60H22V40h18z\" fill=\"#d62828\"/></svg>", "qon_ketish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 10C38 30 24 46 24 62a26 26 0 0 0 52 0C76 46 62 30 50 10z\" fill=\"#d62828\"/><path d=\"M40 62a10 10 0 0 0 10 10\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\".8\"/></svg>", "suyak_sinish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"rotate(-40 50 50)\"><rect x=\"26\" y=\"43\" width=\"48\" height=\"14\" fill=\"#e5e7eb\" stroke=\"#6b7280\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"42\" r=\"10\" fill=\"#e5e7eb\" stroke=\"#6b7280\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"58\" r=\"10\" fill=\"#e5e7eb\" stroke=\"#6b7280\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"42\" r=\"10\" fill=\"#e5e7eb\" stroke=\"#6b7280\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"58\" r=\"10\" fill=\"#e5e7eb\" stroke=\"#6b7280\" stroke-width=\"3\"/><rect x=\"24\" y=\"45\" width=\"52\" height=\"10\" fill=\"#e5e7eb\"/><path d=\"M48 40 L53 50 L47 52 L52 61\" stroke=\"#d62828\" stroke-width=\"4\" fill=\"none\"/></g></svg>", "jarohatlar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"rotate(-35 50 50)\"><rect x=\"12\" y=\"36\" width=\"76\" height=\"28\" rx=\"14\" fill=\"#f4c99b\" stroke=\"#b7791f\" stroke-width=\"3\"/><rect x=\"36\" y=\"38\" width=\"28\" height=\"24\" fill=\"#fde7cf\"/><circle cx=\"44\" cy=\"46\" r=\"2\" fill=\"#b7791f\"/><circle cx=\"56\" cy=\"46\" r=\"2\" fill=\"#b7791f\"/><circle cx=\"44\" cy=\"54\" r=\"2\" fill=\"#b7791f\"/><circle cx=\"56\" cy=\"54\" r=\"2\" fill=\"#b7791f\"/></g></svg>", "jonlantirish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 84C20 62 10 48 10 34a20 20 0 0 1 40-6 20 20 0 0 1 40 6c0 14-10 28-40 50z\" fill=\"#d62828\"/><path d=\"M18 50h18l6-12 8 24 6-14h26\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "quticha": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"16\" width=\"24\" height=\"12\" rx=\"4\" fill=\"none\" stroke=\"#374151\" stroke-width=\"5\"/><rect x=\"12\" y=\"26\" width=\"76\" height=\"58\" rx=\"10\" fill=\"#fff\" stroke=\"#374151\" stroke-width=\"5\"/><path d=\"M44 40h12v10h10v12H56v10H44V62H34V50h10z\" fill=\"#d62828\"/></svg>", "toxtash_mavzu": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#1d5fc7\"/><text x=\"50\" y=\"74\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"66\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">P</text></svg>", "toxtash": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"#d62828\"/><circle cx=\"50\" cy=\"50\" r=\"34\" fill=\"#1d5fc7\"/><path d=\"M27 27 L73 73 M73 27 L27 73\" stroke=\"#d62828\" stroke-width=\"9\"/></svg>", "toxtab_turish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"#d62828\"/><circle cx=\"50\" cy=\"50\" r=\"34\" fill=\"#1d5fc7\"/><path d=\"M27 27 L73 73\" stroke=\"#d62828\" stroke-width=\"9\"/></svg>", "quvib_otish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"#fff\"/><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"10\"/><g transform=\"translate(29 34)\"><rect x=\"0\" y=\"12\" width=\"17\" height=\"11\" rx=\"3\" fill=\"#111\"/><rect x=\"3\" y=\"7\" width=\"11\" height=\"7\" rx=\"2\" fill=\"#111\"/><circle cx=\"4\" cy=\"24\" r=\"3\" fill=\"#111\"/><circle cx=\"13\" cy=\"24\" r=\"3\" fill=\"#111\"/></g><g transform=\"translate(51 34)\"><rect x=\"0\" y=\"12\" width=\"17\" height=\"11\" rx=\"3\" fill=\"#d62828\"/><rect x=\"3\" y=\"7\" width=\"11\" height=\"7\" rx=\"2\" fill=\"#d62828\"/><circle cx=\"4\" cy=\"24\" r=\"3\" fill=\"#d62828\"/><circle cx=\"13\" cy=\"24\" r=\"3\" fill=\"#d62828\"/></g></svg>", "quvib": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"#fff\"/><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"10\"/><g transform=\"translate(29 34)\"><rect x=\"0\" y=\"12\" width=\"17\" height=\"11\" rx=\"3\" fill=\"#111\"/><rect x=\"3\" y=\"7\" width=\"11\" height=\"7\" rx=\"2\" fill=\"#111\"/><circle cx=\"4\" cy=\"24\" r=\"3\" fill=\"#111\"/><circle cx=\"13\" cy=\"24\" r=\"3\" fill=\"#111\"/></g><g transform=\"translate(51 34)\"><rect x=\"0\" y=\"12\" width=\"17\" height=\"11\" rx=\"3\" fill=\"#d62828\"/><rect x=\"3\" y=\"7\" width=\"11\" height=\"7\" rx=\"2\" fill=\"#d62828\"/><circle cx=\"4\" cy=\"24\" r=\"3\" fill=\"#d62828\"/><circle cx=\"13\" cy=\"24\" r=\"3\" fill=\"#d62828\"/></g></svg>", "foydalanish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"9\"/><path d=\"M62 24a14 14 0 0 0-17 18L26 61a6 6 0 0 0 9 9l19-19a14 14 0 0 0 18-17l-8 8-8-2-2-8z\" fill=\"#374151\"/><path d=\"M20 20 L80 80\" stroke=\"#d62828\" stroke-width=\"9\"/></svg>", "shinalar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"#1f2937\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#4b5563\" stroke-width=\"6\" stroke-dasharray=\"7 6\"/><circle cx=\"50\" cy=\"50\" r=\"22\" fill=\"#9ca3af\"/><circle cx=\"50\" cy=\"50\" r=\"8\" fill=\"#4b5563\"/></svg>", "tormoz_rul": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" stroke=\"#374151\" stroke-width=\"10\"/><circle cx=\"50\" cy=\"50\" r=\"9\" fill=\"#374151\"/><path d=\"M14 52 H41 M59 52 H86 M50 59 V88\" stroke=\"#374151\" stroke-width=\"8\"/></svg>", "boshqa_shartlar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 9 L93 85 H7 Z\" fill=\"#facc15\" stroke=\"#111\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M60 34a10 10 0 0 0-12 12L35 59a4.5 4.5 0 0 0 6.5 6.5l13-13a10 10 0 0 0 12-12l-6 6-6-1.5-1.5-6z\" fill=\"#111\"/></svg>", "kalit": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"34\" cy=\"50\" r=\"20\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"10\"/><path d=\"M53 50 H90 M78 50 V64 M88 50 V60\" stroke=\"#f59e0b\" stroke-width=\"10\" stroke-linecap=\"round\"/></svg>", "kw_dyhxx": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"28\" width=\"92\" height=\"44\" rx=\"8\" fill=\"#1d4ed8\"/><text x=\"50\" y=\"59\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">DYHXX</text></svg>", "kw_boshqa": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"28\" width=\"92\" height=\"44\" rx=\"8\" fill=\"#7c3aed\"/><text x=\"50\" y=\"59\" font-family=\"Arial,sans-serif\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">Boshqa</text></svg>", "kw_agar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"28\" width=\"80\" height=\"44\" rx=\"8\" fill=\"#059669\"/><text x=\"50\" y=\"60\" font-family=\"Arial,sans-serif\" font-size=\"27\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">Agar</text></svg>", "raqamli": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"56\" r=\"40\" fill=\"#1f2937\"/><path d=\"M18 62 A32 32 0 0 1 82 62\" stroke=\"#334155\" stroke-width=\"8\" fill=\"none\"/><path d=\"M18 62 A32 32 0 0 1 62 27\" stroke=\"#22c55e\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M50 60 L70 36\" stroke=\"#f8fafc\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"60\" r=\"6\" fill=\"#ef4444\"/><text x=\"50\" y=\"86\" font-family=\"Arial,sans-serif\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">km/s</text></svg>", "tezliklar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"#fff\"/><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"10\"/><text x=\"50\" y=\"63\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"36\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#111\">60</text></svg>", "masofalar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"#fff\"/><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"10\"/><path d=\"M38 66 h24 M38 66 l5 -4 M38 66 l5 4 M62 66 l-5 -4 M62 66 l-5 4\" stroke=\"#111\" stroke-width=\"3\" fill=\"none\"/><text x=\"50\" y=\"55\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"27\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#111\">70m</text></svg>", "belgilar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 9 L93 85 H7 Z\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"8\" stroke-linejoin=\"round\"/><circle cx=\"52\" cy=\"40\" r=\"5\" fill=\"#111\"/><path d=\"M50 47 L45 62 L38 72 M45 62 L54 66 L57 76 M49 50 L58 56 M49 50 L41 55\" stroke=\"#111\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28 77 H72\" stroke=\"#111\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/></svg>", "ogohlantiruvchi": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 9 L93 85 H7 Z\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"8\" stroke-linejoin=\"round\"/><rect x=\"45.5\" y=\"35\" width=\"9\" height=\"28\" rx=\"3\" fill=\"#111\"/><circle cx=\"50\" cy=\"72\" r=\"5.5\" fill=\"#111\"/></svg>", "imtiyoz": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"21\" y=\"21\" width=\"58\" height=\"58\" rx=\"4\" transform=\"rotate(45 50 50)\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"31\" y=\"31\" width=\"38\" height=\"38\" rx=\"2\" transform=\"rotate(45 50 50)\" fill=\"#f5c400\"/></svg>", "taqiqlovchi": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"#d62828\"/><rect x=\"18\" y=\"41\" width=\"64\" height=\"18\" rx=\"2\" fill=\"#fff\"/></svg>", "buyuruvchi": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"#1d5fc7\"/><path d=\"M50 22 L68 44 H56 V78 H44 V44 H32 Z\" fill=\"#fff\"/></svg>", "axborot": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#1d5fc7\"/><text x=\"50\" y=\"74\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"66\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">P</text></svg>", "servis": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"4\" width=\"80\" height=\"92\" rx=\"8\" fill=\"#1d5fc7\"/><rect x=\"18\" y=\"12\" width=\"64\" height=\"58\" rx=\"4\" fill=\"#fff\"/><rect x=\"32\" y=\"22\" width=\"24\" height=\"40\" rx=\"3\" fill=\"#111\"/><rect x=\"36\" y=\"27\" width=\"16\" height=\"10\" fill=\"#fff\"/><path d=\"M56 30 H64 V54 Q64 58 68 58 Q72 58 72 54 V34 L66 28\" stroke=\"#111\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"28\" y=\"62\" width=\"32\" height=\"5\" fill=\"#111\"/></svg>", "qoshimcha": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"28\" width=\"88\" height=\"44\" rx=\"6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"4\"/><text x=\"50\" y=\"61\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"27\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#111\">150 m</text></svg>", "chiziqlar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"12\" fill=\"#3a3f4a\"/><rect x=\"18\" y=\"6\" width=\"5\" height=\"88\" fill=\"#fff\"/><rect x=\"77\" y=\"6\" width=\"5\" height=\"88\" fill=\"#fff\"/><path d=\"M50 10 V90\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"12 9\"/></svg>", "yotiq": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"12\" fill=\"#3a3f4a\"/><rect x=\"16\" y=\"6\" width=\"5\" height=\"88\" fill=\"#fff\"/><rect x=\"79\" y=\"6\" width=\"5\" height=\"88\" fill=\"#fff\"/><path d=\"M50 10 V90\" stroke=\"#fff\" stroke-width=\"5\" stroke-dasharray=\"12 9\"/><path d=\"M33 72 V50 M33 50 l-6 8 M33 50 l6 8 M67 72 V56 Q67 48 59 48 M59 48 l7 -5 M59 48 l7 6\" stroke=\"#fff\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "tik": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"tkc\"><rect x=\"22\" y=\"8\" width=\"56\" height=\"84\" rx=\"6\"/></clipPath></defs><g clip-path=\"url(#tkc)\"><rect x=\"22\" y=\"8\" width=\"56\" height=\"84\" fill=\"#fff\"/><path d=\"M0 30 L100 -10 M0 52 L100 12 M0 74 L100 34 M0 96 L100 56 M0 118 L100 78 M0 140 L100 100\" stroke=\"#111\" stroke-width=\"11\"/></g><rect x=\"22\" y=\"8\" width=\"56\" height=\"84\" rx=\"6\" fill=\"none\" stroke=\"#111\" stroke-width=\"3\"/></svg>", "chorrahalar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 9 L93 85 H7 Z\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"8\" stroke-linejoin=\"round\"/><rect x=\"45\" y=\"32\" width=\"10\" height=\"46\" fill=\"#111\"/><rect x=\"30\" y=\"56\" width=\"40\" height=\"5\" fill=\"#111\"/></svg>", "tartibga_solingan": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 9 L93 85 H7 Z\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"8\" stroke-linejoin=\"round\"/><rect x=\"40\" y=\"30\" width=\"20\" height=\"48\" rx=\"6\" fill=\"#222\"/><circle cx=\"50\" cy=\"40\" r=\"5.5\" fill=\"#e11d1d\"/><circle cx=\"50\" cy=\"54\" r=\"5.5\" fill=\"#f5c400\"/><circle cx=\"50\" cy=\"68\" r=\"5.5\" fill=\"#16a34a\"/></svg>", "teng_emas": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 90 L7 15 H93 Z\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"8\" stroke-linejoin=\"round\"/></svg>", "teng": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 9 L93 85 H7 Z\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M36 40 L64 76 M64 40 L36 76\" stroke=\"#111\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg>", "tartibga_solish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"30\" y=\"4\" width=\"40\" height=\"92\" rx=\"12\" fill=\"#222\"/><circle cx=\"50\" cy=\"24\" r=\"10\" fill=\"#e11d1d\"/><circle cx=\"50\" cy=\"50\" r=\"10\" fill=\"#f5c400\"/><circle cx=\"50\" cy=\"76\" r=\"10\" fill=\"#16a34a\"/></svg>", "svetofor": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"30\" y=\"4\" width=\"40\" height=\"92\" rx=\"12\" fill=\"#222\"/><circle cx=\"50\" cy=\"24\" r=\"10\" fill=\"#e11d1d\"/><circle cx=\"50\" cy=\"50\" r=\"10\" fill=\"#4b4b4b\"/><circle cx=\"50\" cy=\"76\" r=\"10\" fill=\"#4b4b4b\"/><path d=\"M30 18 H22 L30 30 M70 18 H78 L70 30\" fill=\"#222\"/></svg>", "tartibga_soluvchi": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"18\" r=\"9\" fill=\"#f1c59a\"/><path d=\"M40 12 Q50 2 60 12 L61 15 H39 Z\" fill=\"#1e3a8a\"/><rect x=\"38\" y=\"28\" width=\"24\" height=\"34\" rx=\"5\" fill=\"#1e3a8a\"/><rect x=\"8\" y=\"31\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#1e3a8a\"/><rect x=\"60\" y=\"31\" width=\"32\" height=\"8\" rx=\"4\" fill=\"#1e3a8a\"/><rect x=\"40\" y=\"60\" width=\"9\" height=\"32\" rx=\"3\" fill=\"#24304d\"/><rect x=\"51\" y=\"60\" width=\"9\" height=\"32\" rx=\"3\" fill=\"#24304d\"/><rect x=\"40\" y=\"38\" width=\"20\" height=\"5\" fill=\"#a3e635\"/><g transform=\"rotate(-25 92 35)\"><rect x=\"88\" y=\"14\" width=\"7\" height=\"34\" rx=\"2\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><rect x=\"88\" y=\"18\" width=\"7\" height=\"6\" fill=\"#111\"/><rect x=\"88\" y=\"30\" width=\"7\" height=\"6\" fill=\"#111\"/></g></svg>", "majburiyatlar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"35\" cy=\"26\" r=\"10\" fill=\"#1d5fc7\"/><path d=\"M19 82 Q19 44 35 44 Q51 44 51 82 Z\" fill=\"#1d5fc7\"/><circle cx=\"66\" cy=\"26\" r=\"10\" fill=\"#60a5fa\"/><path d=\"M50 82 Q50 44 66 44 Q82 44 82 82 Z\" fill=\"#60a5fa\"/></svg>", "haydovchi_vazifa": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"none\" stroke=\"#1d5fc7\" stroke-width=\"10\"/><circle cx=\"50\" cy=\"50\" r=\"8\" fill=\"#1d5fc7\"/><path d=\"M14 52 H42 M58 52 H86 M50 58 V88\" stroke=\"#1d5fc7\" stroke-width=\"8\"/></svg>", "piyodalar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#1d5fc7\"/><path d=\"M50 16 L86 80 H14 Z\" fill=\"#fff\"/><circle cx=\"52\" cy=\"40\" r=\"5\" fill=\"#111\"/><path d=\"M50 47 L45 62 L38 72 M45 62 L54 66 L57 74 M49 50 L58 56 M49 50 L41 55\" stroke=\"#111\" stroke-width=\"4.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "yolovchilar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"14\" y=\"16\" width=\"72\" height=\"56\" rx=\"10\" fill=\"#16a34a\"/><rect x=\"22\" y=\"24\" width=\"24\" height=\"18\" rx=\"3\" fill=\"#dcfce7\"/><rect x=\"54\" y=\"24\" width=\"24\" height=\"18\" rx=\"3\" fill=\"#dcfce7\"/><circle cx=\"30\" cy=\"78\" r=\"7\" fill=\"#111\"/><circle cx=\"70\" cy=\"78\" r=\"7\" fill=\"#111\"/></svg>", "ishoralar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M30 70 V48 a20 20 0 0 1 40 0 V70 Z\" fill=\"#d62828\"/><rect x=\"22\" y=\"70\" width=\"56\" height=\"12\" rx=\"4\" fill=\"#374151\"/><path d=\"M50 10 V20 M20 22 l7 7 M80 22 l-7 7 M12 48 h10 M78 48 h10\" stroke=\"#f59e0b\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>", "ogoh_ishora": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 9 L93 85 H7 Z\" fill=\"#d62828\"/><path d=\"M50 30 L76 76 H24 Z\" fill=\"#fff\"/><path d=\"M50 44 L64 70 H36 Z\" fill=\"#d62828\"/></svg>", "maxsus_tv": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"40\" width=\"80\" height=\"34\" rx=\"8\" fill=\"#fff\" stroke=\"#374151\" stroke-width=\"4\"/><rect x=\"40\" y=\"28\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#2563eb\"/><path d=\"M44 50h12v6h6v10h-6v6H44v-6h-6V56h6z\" fill=\"#d62828\"/><circle cx=\"28\" cy=\"76\" r=\"7\" fill=\"#111\"/><circle cx=\"72\" cy=\"76\" r=\"7\" fill=\"#111\"/></svg>", "yonalishli_tv": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#1d5fc7\"/><rect x=\"22\" y=\"22\" width=\"56\" height=\"44\" rx=\"8\" fill=\"#fff\"/><rect x=\"28\" y=\"28\" width=\"44\" height=\"16\" rx=\"3\" fill=\"#1d5fc7\"/><circle cx=\"34\" cy=\"74\" r=\"6\" fill=\"#fff\"/><circle cx=\"66\" cy=\"74\" r=\"6\" fill=\"#fff\"/></svg>", "maxsus_joylar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"12\" fill=\"#3a3f4a\"/><path d=\"M6 40 H94 M6 60 H94\" stroke=\"#9ca3af\" stroke-width=\"6\"/><path d=\"M22 30 V70 M38 30 V70 M54 30 V70 M70 30 V70\" stroke=\"#6b7280\" stroke-width=\"5\"/></svg>", "piyoda_otish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"12\" fill=\"#3a3f4a\"/><path d=\"M20 14 V86 M34 14 V86 M48 14 V86 M62 14 V86 M76 14 V86\" stroke=\"#fff\" stroke-width=\"8\"/></svg>", "temir_yol": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 9 L93 85 H7 Z\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"8\" stroke-linejoin=\"round\"/><rect x=\"30\" y=\"50\" width=\"40\" height=\"18\" rx=\"3\" fill=\"#111\"/><rect x=\"36\" y=\"40\" width=\"16\" height=\"12\" fill=\"#111\"/><circle cx=\"38\" cy=\"72\" r=\"4\" fill=\"#111\"/><circle cx=\"62\" cy=\"72\" r=\"4\" fill=\"#111\"/></svg>", "avtomagistral": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#16a34a\"/><path d=\"M28 82 L42 30 M72 82 L58 30\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M50 82 V68 M50 58 V46 M50 38 V30\" stroke=\"#fff\" stroke-width=\"5\"/><rect x=\"38\" y=\"16\" width=\"24\" height=\"12\" rx=\"2\" fill=\"#fff\"/></svg>", "turar_joy": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"6\" width=\"80\" height=\"88\" rx=\"8\" fill=\"#1d5fc7\"/><rect x=\"18\" y=\"14\" width=\"64\" height=\"72\" rx=\"4\" fill=\"#fff\"/><rect x=\"58\" y=\"20\" width=\"18\" height=\"24\" fill=\"#1d5fc7\"/><circle cx=\"36\" cy=\"48\" r=\"5\" fill=\"#111\"/><path d=\"M36 54 L34 70 M34 62 l-6 6 M36 58 l8 6\" stroke=\"#111\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"62\" cy=\"74\" r=\"5\" fill=\"#111\"/></svg>", "qiyalik": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 9 L93 85 H7 Z\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M24 76 L76 44 V76 Z\" fill=\"#111\"/><text x=\"44\" y=\"68\" font-family=\"Arial\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\">%</text></svg>", "yoritish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M58 20 Q86 20 86 50 Q86 80 58 80 Z\" fill=\"#facc15\"/><path d=\"M50 24 H14 M50 38 H10 M50 50 H8 M50 62 H10 M50 76 H14\" stroke=\"#f59e0b\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>", "yoritish_s": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M58 20 Q86 20 86 50 Q86 80 58 80 Z\" fill=\"#60a5fa\"/><path d=\"M50 24 L14 34 M50 38 L10 44 M50 50 L8 54 M50 62 L10 64 M50 76 L14 74\" stroke=\"#2563eb\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>", "shatak": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(6 40)\"><rect x=\"0\" y=\"14\" width=\"36\" height=\"16\" rx=\"5\" fill=\"#2563eb\"/><path d=\"M6 14 L12 4 H26 L32 14 Z\" fill=\"#2563eb\"/><circle cx=\"8\" cy=\"31\" r=\"5\" fill=\"#111\"/><circle cx=\"28\" cy=\"31\" r=\"5\" fill=\"#111\"/></g><g transform=\"translate(58 40)\"><rect x=\"0\" y=\"14\" width=\"36\" height=\"16\" rx=\"5\" fill=\"#d62828\"/><path d=\"M6 14 L12 4 H26 L32 14 Z\" fill=\"#d62828\"/><circle cx=\"8\" cy=\"31\" r=\"5\" fill=\"#111\"/><circle cx=\"28\" cy=\"31\" r=\"5\" fill=\"#111\"/></g><path d=\"M42 64 H58\" stroke=\"#111\" stroke-width=\"5\"/></svg>", "shatak_s": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(6 40)\"><rect x=\"0\" y=\"14\" width=\"36\" height=\"16\" rx=\"5\" fill=\"#2563eb\"/><path d=\"M6 14 L12 4 H26 L32 14 Z\" fill=\"#2563eb\"/><circle cx=\"8\" cy=\"31\" r=\"5\" fill=\"#111\"/><circle cx=\"28\" cy=\"31\" r=\"5\" fill=\"#111\"/></g><g transform=\"translate(58 40)\"><rect x=\"0\" y=\"14\" width=\"36\" height=\"16\" rx=\"5\" fill=\"#d62828\"/><path d=\"M6 14 L12 4 H26 L32 14 Z\" fill=\"#d62828\"/><circle cx=\"8\" cy=\"31\" r=\"5\" fill=\"#111\"/><circle cx=\"28\" cy=\"31\" r=\"5\" fill=\"#111\"/></g><path d=\"M42 64 H58\" stroke=\"#111\" stroke-width=\"5\"/></svg>", "tashish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"26\" width=\"58\" height=\"40\" rx=\"6\" fill=\"#f59e0b\"/><path d=\"M64 38 H80 L92 52 V66 H64 Z\" fill=\"#2563eb\"/><circle cx=\"24\" cy=\"72\" r=\"8\" fill=\"#111\"/><circle cx=\"78\" cy=\"72\" r=\"8\" fill=\"#111\"/></svg>", "odam": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"18\" width=\"80\" height=\"56\" rx=\"10\" fill=\"#16a34a\"/><rect x=\"18\" y=\"26\" width=\"18\" height=\"16\" rx=\"3\" fill=\"#dcfce7\"/><rect x=\"41\" y=\"26\" width=\"18\" height=\"16\" rx=\"3\" fill=\"#dcfce7\"/><rect x=\"64\" y=\"26\" width=\"18\" height=\"16\" rx=\"3\" fill=\"#dcfce7\"/><circle cx=\"28\" cy=\"78\" r=\"7\" fill=\"#111\"/><circle cx=\"72\" cy=\"78\" r=\"7\" fill=\"#111\"/></svg>", "yuk": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"26\" width=\"58\" height=\"40\" rx=\"6\" fill=\"#f59e0b\"/><path d=\"M64 38 H80 L92 52 V66 H64 Z\" fill=\"#2563eb\"/><circle cx=\"24\" cy=\"72\" r=\"8\" fill=\"#111\"/><circle cx=\"78\" cy=\"72\" r=\"8\" fill=\"#111\"/></svg>", "boshqa_qoidalar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"26\" cy=\"64\" r=\"16\" fill=\"none\" stroke=\"#111\" stroke-width=\"6\"/><circle cx=\"74\" cy=\"64\" r=\"16\" fill=\"none\" stroke=\"#111\" stroke-width=\"6\"/><path d=\"M26 64 L42 36 H64 L74 64 M42 36 L54 64 H26 M60 26 H70\" stroke=\"#d62828\" stroke-width=\"6\" fill=\"none\" stroke-linejoin=\"round\"/></svg>", "velosiped": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"26\" cy=\"64\" r=\"16\" fill=\"none\" stroke=\"#111\" stroke-width=\"6\"/><circle cx=\"74\" cy=\"64\" r=\"16\" fill=\"none\" stroke=\"#111\" stroke-width=\"6\"/><path d=\"M26 64 L42 36 H64 L74 64 M42 36 L54 64 H26 M60 26 H70\" stroke=\"#d62828\" stroke-width=\"6\" fill=\"none\" stroke-linejoin=\"round\"/></svg>", "orgatish": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 9 L93 85 H7 Z\" fill=\"#d62828\"/><text x=\"50\" y=\"74\" font-family=\"Arial\" font-size=\"40\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\">U</text></svg>", "mansabdor": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"6\" y=\"32\" width=\"88\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"4\"/><text x=\"50\" y=\"59\" font-family=\"Arial\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#111\">01 A 777</text></svg>", "yth": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 8 L94 88 H6 Z\" fill=\"#facc15\" stroke=\"#111\" stroke-width=\"5\" stroke-linejoin=\"round\"/><rect x=\"45\" y=\"34\" width=\"10\" height=\"30\" rx=\"4\" fill=\"#111\"/><circle cx=\"50\" cy=\"75\" r=\"6\" fill=\"#111\"/></svg>", "tezlik_bob": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"#fff\"/><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"10\"/><text x=\"50\" y=\"63\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"36\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#111\">60</text></svg>", "chorraha_umumiy": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 9 L93 85 H7 Z\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"8\" stroke-linejoin=\"round\"/><rect x=\"45\" y=\"32\" width=\"10\" height=\"46\" fill=\"#111\"/><rect x=\"30\" y=\"56\" width=\"40\" height=\"5\" fill=\"#111\"/></svg>", "chorraha_ts": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 9 L93 85 H7 Z\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"8\" stroke-linejoin=\"round\"/><rect x=\"40\" y=\"30\" width=\"20\" height=\"48\" rx=\"6\" fill=\"#222\"/><circle cx=\"50\" cy=\"40\" r=\"5.5\" fill=\"#e11d1d\"/><circle cx=\"50\" cy=\"54\" r=\"5.5\" fill=\"#f5c400\"/><circle cx=\"50\" cy=\"68\" r=\"5.5\" fill=\"#16a34a\"/></svg>", "chorraha_tsz": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 90 L7 15 H93 Z\" fill=\"#fff\" stroke=\"#d62828\" stroke-width=\"8\" stroke-linejoin=\"round\"/></svg>", "boshqa_savollar": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M50 9 L93 85 H7 Z\" fill=\"#facc15\" stroke=\"#111\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M60 34a10 10 0 0 0-12 12L35 59a4.5 4.5 0 0 0 6.5 6.5l13-13a10 10 0 0 0 12-12l-6 6-6-1.5-1.5-6z\" fill=\"#111\"/></svg>"};
+ICON.manevr_boshqa = ICON.boshqa_savollar; ICON.joylashuv_boshqa = ICON.boshqa_savollar; ICON.chorraha_boshqa = ICON.boshqa_savollar; ICON.ochirilgan = ICON.boshqa_savollar; ICON.ochirilgan_s = ICON.boshqa_savollar;
 const ico = id => ICON[id] ? `<div class="sg">${ICON[id]}</div>` : '';
 function secQs(sec) { return sec.q.map(n => n - 1).filter(i => i >= 0 && i < Q.length); }
 function scoreCell(pct) {
@@ -1773,16 +1796,22 @@ const fmtWhen = ts => { const d = new Date(ts), p = n => String(n).padStart(2, '
 function statsView() {
   clearInterval(timerId); S = null; view = 'stats';
   if (tg) tg.BackButton.show();
+  $('#app').innerHTML = `
+    <div class="top"><button class="iconbtn" onclick="home()">←</button>
+      <div class="grow ttl">📊 Mening natijalarim<small>Tayyorgarlik va statistika</small></div>
+      <button class="iconbtn" id="themebtn" onclick="cycleTheme()">${themeIcon()}</button></div>
+    ${statsBody(false)}`;
+  window.scrollTo(0, 0);
+}
+// other = true — ustoz o'quvchining natijalarini ko'rmoqda (tugmalar bosilmaydi)
+function statsBody(other) {
   const ts = topicStats(), H = hist.get(), st = qstat.get(), seen = Object.keys(st).length;
   const rd = readiness(), [vi, vt, vc] = readyVerdict(rd.R), adv = readyAdvice(rd, ts);
   const bar = (l, v, sub) => `<div class="rdb"><div class="rdl"><span>${l}</span><b>${v}%</b></div>
     <div class="prog sm"><i style="width:${v}%"></i></div><small>${sub}</small></div>`;
   const exams = H.filter(h => h.k === 'exam'), passed = exams.filter(h => h.ok).length;
   const best = exams.length ? Math.max(...exams.map(h => h.s)) : null;
-  $('#app').innerHTML = `
-    <div class="top"><button class="iconbtn" onclick="home()">←</button>
-      <div class="grow ttl">📊 Mening natijalarim<small>Tayyorgarlik va statistika</small></div>
-      <button class="iconbtn" id="themebtn" onclick="cycleTheme()">${themeIcon()}</button></div>
+  return `
     <div class="card rdcard">
       <div class="rdtop">
         <div class="ring" style="--p:${rd.R};--c:${vc}"><div><b>${rd.R}%</b><span>tayyor</span></div></div>
@@ -1793,7 +1822,7 @@ function statsView() {
       ${bar('Bilim', rd.A, rd.seen ? `Yechilgan savollarning oxirgi javobi bo'yicha` : 'Hali savol yechilmagan')}
       ${bar('Qamrov', rd.C, `${rd.seen} / ${rd.total} ta savol yechilgan`)}
     </div>
-    ${adv.length ? `<div class="sec">Maslahat</div>${adv.map(a => `<div class="card adv"><span>${a.t}</span>
+    ${adv.length && !other ? `<div class="sec">Maslahat</div>${adv.map(a => `<div class="card adv"><span>${a.t}</span>
       <button class="chip on" onclick="${a.b}">${a.l} →</button></div>`).join('')}` : ''}
     <div class="sec">Umumiy</div>
     <div class="stgrid">
@@ -1805,7 +1834,7 @@ function statsView() {
       <div class="card st"><b>${H.length}</b><small>test yakunlangan</small></div>
     </div>
     <div class="sec">Mavzular bo'yicha</div>
-    <div class="card tstat">${ts.map(x => `<button class="tsr" onclick="topic(${x.k})">
+    <div class="card tstat">${ts.map(x => `<button class="tsr" ${other ? 'style="cursor:default"' : `onclick="topic(${x.k})"`}>
       <div class="tsn"><span>${x.t.title}</span><b style="color:${x.acc == null ? 'var(--muted)' : x.acc >= 85 ? 'var(--ok)' : x.acc >= 65 ? 'var(--warn)' : 'var(--bad)'}">${x.acc == null ? '—' : x.acc + '%'}</b></div>
       <div class="prog sm"><i style="width:${x.acc || 0}%;background:${x.acc == null ? 'transparent' : x.acc >= 85 ? 'var(--ok)' : x.acc >= 65 ? 'var(--warn)' : 'var(--bad)'}"></i></div>
       <small>${x.seen} / ${x.total} ta savol yechilgan</small></button>`).join('')}</div>
@@ -1813,12 +1842,257 @@ function statsView() {
     ${exams.length ? `<div class="card hlist">${exams.slice(0, 30).map(h => `<div class="hrow2">
       <span class="hok">${h.ok ? '✅' : '❌'}</span>
       <div class="grow"><b>${h.s}/${h.n}</b> · ${h.ok ? 'O\'tdi' : h.f ? '3 ta xato — topshirilmadi' : 'O\'tmadi'}<small>${fmtWhen(h.d)} · ${Math.floor(h.sec / 60)}:${String(h.sec % 60).padStart(2, '0')}</small></div></div>`).join('')}</div>`
-      : `<div class="card empty">Hali imtihon topshirilmagan.<br><button class="btn" style="margin-top:12px" onclick="start(0,20)">📝 Imtihon topshirish</button></div>`}
+      : `<div class="card empty">Hali imtihon topshirilmagan.${other ? '' : '<br><button class="btn" style="margin-top:12px" onclick="start(0,20)">📝 Imtihon topshirish</button>'}</div>`}
     ${H.filter(h => h.k !== 'exam').length ? `<div class="sec">Boshqa testlar</div>
       <div class="card hlist">${H.filter(h => h.k !== 'exam').slice(0, 20).map(h => `<div class="hrow2">
       <span class="hok">${h.p >= 90 ? '🟢' : h.p >= 70 ? '🟡' : '🔴'}</span>
       <div class="grow"><b>${esc(h.t)}</b> · ${h.s}/${h.n}<small>${fmtWhen(h.d)}</small></div><b>${h.p}%</b></div>`).join('')}</div>` : ''}`;
+}
+/* ---------- boshqaruv paneli: admin va ustozlar ---------- */
+// admin — ustozlar va hamma o'quvchilar; ustoz — o'z o'quvchilari: login berish, muddat, natijalar
+let PL = null, PTAB = 'st', PF = '*', PQ = '';
+const roleName = r => r === 'admin' ? 'Admin' : r === 'teacher' ? 'Ustoz' : 'O\'quvchi';
+const tName = l => { if (!l) return ME && ME.role === 'admin' ? 'Admin (o\'zim)' : '—';
+  const t = PL && PL.teachers && PL.teachers.find(x => x.login === l); return t ? t.name : l; };
+const expTxt = u => !u.expires ? 'Muddatsiz' : u.expires < Date.now() ? '⛔ Muddati tugagan (' + fmtDate(u.expires) + ')' : fmtDate(u.expires) + ' gacha';
+const rdColor = r => r >= 85 ? 'var(--ok)' : r >= 50 ? 'var(--warn)' : r > 0 ? 'var(--bad)' : 'var(--muted)';
+async function panelLoad() { PL = await api('manage', {action: 'list'}); return PL; }
+async function panel(tab) {
+  clearInterval(timerId); S = null; view = 'panel';
+  if (tab) PTAB = tab;
+  if (tg) tg.BackButton.show();
+  if (!PL) $('#app').innerHTML = '<div class="loading">Yuklanmoqda…</div>';
+  try { await panelLoad(); } catch (e) { if (e.message === 'auth') return;
+    $('#app').innerHTML = `<div class="loading">${esc(e.message)}<br><br><button class="btn alt" style="max-width:220px;margin:0 auto" onclick="panel()">🔄 Qayta urinish</button></div>`; return; }
+  if (view !== 'panel') return;
+  panelDraw();
+}
+function panelDraw() {
+  view = 'panel';
+  const A = ME.role === 'admin', st = PL.students || [], te = PL.teachers || [];
+  if (!A) PTAB = 'st';
+  $('#app').innerHTML = `
+    <div class="top"><button class="iconbtn" onclick="home()">←</button>
+      <div class="grow ttl">👥 Boshqaruv<small>${A ? 'Admin' : 'Ustoz'} · ${esc(ME.name)}</small></div>
+      <button class="iconbtn" id="themebtn" onclick="cycleTheme()">${themeIcon()}</button></div>
+    ${A ? `<div class="tabs"><button class="${PTAB === 'st' ? 'on' : ''}" onclick="PTAB='st';panelDraw()">O'quvchilar (${st.length})</button>
+      <button class="${PTAB === 'te' ? 'on' : ''}" onclick="PTAB='te';panelDraw()">Ustozlar (${te.length})</button></div>` : ''}
+    <button class="btn" onclick="userForm('${PTAB === 'te' ? 'teacher' : 'student'}')">➕ Yangi ${PTAB === 'te' ? 'ustoz' : 'o\'quvchi'} qo'shish</button>
+    <div class="pnsearch"><input id="pq" placeholder="🔍 Ism, login yoki telefon" value="${esc(PQ)}" oninput="PQ=this.value;panelList()"></div>
+    ${A && PTAB === 'st' && te.length ? `<div class="chips pnf">${[['*', 'Hammasi'], ['', 'Admin (o\'zim)'], ...te.map(t => [t.login, t.name])]
+      .map(([v, l]) => `<button class="chip ${PF === v ? 'on' : ''}" onclick="PF='${esc(v)}';panelDraw()">${esc(l)}</button>`).join('')}</div>` : ''}
+    <div id="pnlist"></div>`;
+  panelList();
+}
+function panelMatch(u) {
+  const q = PQ.trim().toLowerCase();
+  return !q || [u.name, u.login, u.phone].some(x => String(x || '').toLowerCase().includes(q));
+}
+function panelList() {
+  const box = $('#pnlist'); if (!box) return;
+  if (PTAB === 'te') {
+    const list = (PL.teachers || []).filter(panelMatch);
+    box.innerHTML = list.length ? `<div class="card pnl">${list.map(t => `<button class="pnr" onclick="teacherView('${t.login}')">
+      <div class="pnav">👨‍🏫</div>
+      <div class="grow"><b>${esc(t.name)}</b>${t.status === 'blocked' ? ' <span class="bdg bad">Bloklangan</span>' : ''}
+        <small>${esc(t.login)}${t.phone ? ' · ' + esc(t.phone) : ''}</small></div>
+      <div class="pnn"><b>${t.count}</b><small>o'quvchi</small></div></button>`).join('')}</div>`
+      : `<div class="card empty">${(PL.teachers || []).length ? 'Hech kim topilmadi' : 'Hali ustoz qo\'shilmagan'}</div>`;
+    return;
+  }
+  const list = (PL.students || []).filter(u => (PF === '*' || (u.teacher || '') === PF) && panelMatch(u));
+  box.innerHTML = list.length ? `<div class="card pnl">${list.map(u => {
+    const s = u.sum || {}, r = s.r || 0, exp = u.expires && u.expires < Date.now();
+    return `<button class="pnr" onclick="studentView('${u.login}')">
+      <div class="pnring" style="--p:${r};--c:${rdColor(r)}"><b>${s.at ? r + '%' : '—'}</b></div>
+      <div class="grow"><b>${esc(u.name)}</b>${u.status === 'blocked' ? ' <span class="bdg bad">Bloklangan</span>' : exp ? ' <span class="bdg bad">Muddati tugagan</span>' : ''}
+        <small>${esc(u.login)}${ME.role === 'admin' ? ' · ' + esc(tName(u.teacher)) : ''}</small>
+        <small>${s.at ? `📝 Imtihon: ${s.ok || 0}/${s.ex || 0} o'tgan · ${s.seen || 0} savol · oxirgi: ${fmtDate(s.last || s.at)}` : u.lastLogin ? 'Hali test yechmagan' : 'Hali kirmagan'}</small></div>
+      <span class="arr">›</span></button>`; }).join('')}</div>`
+    : `<div class="card empty">${(PL.students || []).length ? 'Hech kim topilmadi' : 'Hali o\'quvchi qo\'shilmagan.<br>«Yangi o\'quvchi qo\'shish» tugmasini bosing.'}</div>`;
+}
+function infoRow(l, v) { return `<div class="pir"><span>${l}</span><b>${v}</b></div>`; }
+async function studentView(login) {
+  clearInterval(timerId); S = null; view = 'ustudent';
+  if (tg) tg.BackButton.show();
+  $('#app').innerHTML = '<div class="loading">Yuklanmoqda…</div>';
+  let d; try { d = await api('manage', {action: 'progress', login}); } catch (e) { if (e.message !== 'auth') { alert(e.message); panel(); } return; }
+  if (view !== 'ustudent') return;
+  const u = d.user, A = ME.role === 'admin';
+  VIEW = d.progress || {};      // statistikani o'quvchi ma'lumotlaridan chizish
+  let body; try { body = statsBody(true); } finally { VIEW = null; }
+  $('#app').innerHTML = `
+    <div class="top"><button class="iconbtn" onclick="panel()">←</button>
+      <div class="grow ttl">🎓 ${esc(u.name)}<small>O'quvchi · ${esc(u.login)}</small></div>
+      <button class="iconbtn" id="themebtn" onclick="cycleTheme()">${themeIcon()}</button></div>
+    <div class="card pinfo">
+      ${infoRow('Login', esc(u.login))}
+      ${u.phone ? infoRow('Telefon', `<a href="tel:${esc(u.phone.replace(/[^\d+]/g, ''))}">${esc(u.phone)}</a>`) : ''}
+      ${A ? infoRow('Ustozi', esc(tName(u.teacher))) : ''}
+      ${infoRow('Muddat', expTxt(u))}
+      ${infoRow('Holati', u.status === 'blocked' ? '<span class="bdg bad">Bloklangan</span>' : '<span class="bdg ok">Faol</span>')}
+      ${infoRow('Telefon (qurilma)', u.deviceInfo ? esc(u.deviceInfo) : 'Hali kirmagan')}
+      ${u.lastLogin ? infoRow('Oxirgi kirish', fmtWhen(u.lastLogin)) : ''}
+      ${d.sum && d.sum.at ? infoRow('Oxirgi faollik', fmtWhen(d.sum.at)) : ''}
+    </div>
+    <div class="chips pact">
+      <button class="chip" onclick="passForm('${u.login}','student')">🔑 Parol</button>
+      <button class="chip" onclick="expForm('${u.login}')">📅 Muddat</button>
+      ${u.deviceInfo ? `<button class="chip" onclick="uAct('reset_device','${u.login}','Telefon bo\\'shatilsinmi? O\\'quvchi keyingi safar qaysi telefondan kirsa, o\\'shanga bog\\'lanadi.')">📱 Telefonni bo'shatish</button>` : ''}
+      <button class="chip" onclick="editForm('${u.login}','student')">✏️ Tahrirlash</button>
+      ${A ? `<button class="chip" onclick="moveForm('${u.login}')">👨‍🏫 Ustozini o'zgartirish</button>` : ''}
+      ${u.status === 'blocked' ? `<button class="chip" onclick="uAct('unblock','${u.login}')">✅ Blokdan chiqarish</button>`
+        : `<button class="chip" onclick="uAct('block','${u.login}','O\\'quvchi bloklansinmi? U ilovaga kira olmaydi.')">⛔ Bloklash</button>`}
+      <button class="chip bad" onclick="uAct('delete','${u.login}','${esc(u.name).replace(/'/g, '')} o\\'chirilsinmi? Barcha natijalari ham o\\'chadi.')">🗑 O'chirish</button>
+    </div>
+    ${body}`;
   window.scrollTo(0, 0);
+}
+function teacherView(login) {
+  clearInterval(timerId); S = null; view = 'uteacher';
+  if (tg) tg.BackButton.show();
+  const t = (PL.teachers || []).find(x => x.login === login); if (!t) return panel('te');
+  const st = (PL.students || []).filter(u => u.teacher === login);
+  $('#app').innerHTML = `
+    <div class="top"><button class="iconbtn" onclick="panel('te')">←</button>
+      <div class="grow ttl">👨‍🏫 ${esc(t.name)}<small>Ustoz · ${esc(t.login)}</small></div>
+      <button class="iconbtn" id="themebtn" onclick="cycleTheme()">${themeIcon()}</button></div>
+    <div class="card pinfo">
+      ${infoRow('Login', esc(t.login))}
+      ${t.phone ? infoRow('Telefon', `<a href="tel:${esc(t.phone.replace(/[^\d+]/g, ''))}">${esc(t.phone)}</a>`) : ''}
+      ${infoRow('O\'quvchilari', st.length + ' ta')}
+      ${infoRow('Holati', t.status === 'blocked' ? '<span class="bdg bad">Bloklangan</span>' : '<span class="bdg ok">Faol</span>')}
+      ${t.lastLogin ? infoRow('Oxirgi kirish', fmtWhen(t.lastLogin)) : infoRow('Oxirgi kirish', 'Hali kirmagan')}
+    </div>
+    <div class="chips pact">
+      <button class="chip" onclick="passForm('${t.login}','teacher')">🔑 Parol</button>
+      <button class="chip" onclick="editForm('${t.login}','teacher')">✏️ Tahrirlash</button>
+      ${t.status === 'blocked' ? `<button class="chip" onclick="uAct('unblock','${t.login}')">✅ Blokdan chiqarish</button>`
+        : `<button class="chip" onclick="uAct('block','${t.login}','Ustoz bloklansinmi? U ilovaga kira olmaydi (o\\'quvchilari kiraveradi).')">⛔ Bloklash</button>`}
+      <button class="chip bad" onclick="uAct('delete','${t.login}','Ustoz o\\'chirilsinmi?')">🗑 O'chirish</button>
+    </div>
+    <div class="sec">O'quvchilari</div>
+    <div id="pnlist"></div>`;
+  const save = [PTAB, PF, PQ]; PTAB = 'st'; PF = login; PQ = ''; panelList(); [PTAB, PF, PQ] = save;
+  window.scrollTo(0, 0);
+}
+// amal → serverga, keyin sahifani yangilash
+async function uAct(action, login, confirmMsg, extra) {
+  const run = async ok => {
+    if (!ok) return;
+    try { await api('manage', Object.assign({action, login}, extra || {})); }
+    catch (e) { if (e.message !== 'auth') alert(e.message); return; }
+    pmClose(); await panelLoad();
+    const u = [...(PL.students || []), ...(PL.teachers || [])].find(x => x.login === login);
+    if (!u) panelDraw(); else if (u.role === 'teacher') teacherView(login); else studentView(login);
+  };
+  confirmMsg ? ask(confirmMsg, run) : run(true);
+}
+/* --- oyna (forma) --- */
+function pmOpen(title, html) {
+  pmClose();
+  const d = document.createElement('div'); d.id = 'pm'; d.className = 'pm';
+  d.innerHTML = `<div class="pmbox card"><div class="pmh"><b>${title}</b><button class="iconbtn" onclick="pmClose()">✕</button></div>
+    <div id="pmerr"></div>${html}</div>`;
+  d.addEventListener('click', e => { if (e.target === d) pmClose(); });
+  document.body.appendChild(d);
+  const f = d.querySelector('input'); if (f && !matchMedia('(pointer:coarse)').matches) f.focus();
+}
+function pmClose() { const d = $('#pm'); if (d) d.remove(); }
+function pmErr(m) { const e = $('#pmerr'); if (e) e.innerHTML = m ? `<div class="amsg err">${esc(m)}</div>` : ''; }
+function pmBusy(on) { const b = $('#pmbtn'); if (b) { b.disabled = on; if (on) { b.dataset.t = b.textContent; b.textContent = 'Kuting…'; } else if (b.dataset.t) b.textContent = b.dataset.t; } }
+const genPass = () => String(Math.floor(100000 + Math.random() * 900000));
+const C2L = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'s',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ў:'o',қ:'q',ғ:'g',ҳ:'h'};
+function toLogin(name) {
+  let s = String(name || '').toLowerCase().trim().replace(/[а-яёўқғҳ]/g, c => C2L[c] != null ? C2L[c] : '');
+  s = s.replace(/[ʻʼ’‘'`]/g, '').replace(/\s+/g, '.').replace(/[^a-z0-9_.]/g, '').replace(/\.+/g, '.').replace(/^\.|\.$/g, '');
+  return s.slice(0, 20);
+}
+const DAYS_OPTS = [[0, 'Muddatsiz'], [30, '1 oy'], [60, '2 oy'], [90, '3 oy'], [180, '6 oy'], [365, '1 yil']];
+function userForm(role) {
+  const A = ME.role === 'admin', st = role === 'student';
+  pmOpen(st ? '➕ Yangi o\'quvchi' : '➕ Yangi ustoz', `
+    <form onsubmit="event.preventDefault();userCreate('${role}')">
+      <label class="fld"><span>Ism-familiya</span><input id="u_name" required autocomplete="off" onblur="if(!$('#u_login').value)$('#u_login').value=toLogin(this.value)"></label>
+      <label class="fld"><span>Telefon raqam (ixtiyoriy)</span><input id="u_phone" type="tel" placeholder="+998 90 123 45 67" autocomplete="off"></label>
+      <label class="fld"><span>Login</span><input id="u_login" required autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="masalan: ali.valiyev"></label>
+      <label class="fld"><span>Parol</span><input id="u_pass" required autocomplete="off" value="${genPass()}"></label>
+      ${st ? `<label class="fld"><span>Foydalanish muddati</span><select id="u_days">${DAYS_OPTS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>` : ''}
+      ${st && A ? `<label class="fld"><span>Ustozi</span><select id="u_teacher"><option value="">Admin (o'zim)</option>
+        ${(PL.teachers || []).map(t => `<option value="${esc(t.login)}" ${PF === t.login ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>` : ''}
+      <div style="color:var(--muted);font-size:12.5px;margin:-2px 2px 12px">Login: lotin harflari, raqam, «_» yoki «.» (3–24 belgi). Parol: kamida 4 belgi.</div>
+      <button class="btn" id="pmbtn" type="submit">Qo'shish</button>
+    </form>`);
+}
+async function userCreate(role) {
+  const v = id => ($('#' + id) || {}).value || '';
+  const data = {action: 'create', role, name: v('u_name').trim(), phone: v('u_phone').trim(), login: v('u_login').trim().toLowerCase(),
+    password: v('u_pass').trim(), days: v('u_days') || 0, teacher: v('u_teacher')};
+  pmErr(''); pmBusy(true);
+  try { await api('manage', data); } catch (e) { pmBusy(false); if (e.message !== 'auth') pmErr(e.message); return; }
+  await panelLoad().catch(() => {});
+  if (view === 'panel') panelDraw();
+  credShow(data.name, data.login, data.password, role === 'teacher' ? 'Ustoz qo\'shildi' : 'O\'quvchi qo\'shildi');
+}
+// login-parolni o'quvchiga yuborish uchun
+function credShow(name, login, pass, title) {
+  const url = location.origin + '/';
+  const head = `AVTO DOSTONBEK — YHQ testlari\n${name}\n\n`, lp = `Login: ${login}\nParol: ${pass}`;
+  const txt = head + `Ilova: ${url}\n` + lp;
+  window._cred = txt;
+  pmOpen('✅ ' + title, `
+    <div class="pinfo card" style="box-shadow:none;margin-bottom:12px">${infoRow('Ism', esc(name))}${infoRow('Login', `<span class="mono">${esc(login)}</span>`)}${infoRow('Parol', `<span class="mono">${esc(pass)}</span>`)}</div>
+    <div style="color:var(--muted);font-size:12.5px;margin:0 2px 12px">Parolni hozir yozib oling yoki yuboring — keyin uni ko'rib bo'lmaydi (faqat yangisini berish mumkin).</div>
+    <button class="btn" onclick="credCopy()">📋 Nusxa olish</button>
+    <button class="btn alt" style="margin-top:8px" onclick="openYT('https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent('\n' + head + lp)}')">✈️ Telegram orqali yuborish</button>`);
+}
+function credCopy() {
+  const t = window._cred || '';
+  const ok = () => { const b = document.querySelector('#pm .btn'); if (b) b.textContent = '✅ Nusxa olindi'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, () => prompt('Nusxa oling:', t));
+  else prompt('Nusxa oling:', t);
+}
+function findU(login) { return [...(PL.students || []), ...(PL.teachers || [])].find(x => x.login === login) || {login, name: login}; }
+function passForm(login) {
+  const u = findU(login);
+  pmOpen('🔑 Yangi parol', `
+    <form onsubmit="event.preventDefault();passSave('${login}')">
+      <div style="margin:0 2px 10px"><b>${esc(u.name)}</b> · ${esc(login)}</div>
+      <label class="fld"><span>Yangi parol</span><input id="u_pass" required autocomplete="off" value="${genPass()}"></label>
+      <button class="btn" id="pmbtn" type="submit">Saqlash</button>
+    </form>`);
+}
+async function passSave(login) {
+  const p = $('#u_pass').value.trim(), u = findU(login);
+  pmErr(''); pmBusy(true);
+  try { await api('manage', {action: 'set_password', login, password: p}); } catch (e) { pmBusy(false); if (e.message !== 'auth') pmErr(e.message); return; }
+  credShow(u.name, login, p, 'Parol almashtirildi');
+}
+function expForm(login) {
+  const u = findU(login);
+  pmOpen('📅 Foydalanish muddati', `
+    <div style="margin:0 2px 6px"><b>${esc(u.name)}</b></div>
+    <div style="color:var(--muted);font-size:13.5px;margin:0 2px 12px">Hozir: ${expTxt(u)}</div>
+    <div class="sec" style="margin-top:4px">Bugundan boshlab</div>
+    <div class="chips">${DAYS_OPTS.map(([v, l]) => `<button class="chip" onclick="uAct('expiry','${login}','',{days:${v}})">${l}</button>`).join('')}</div>
+    ${u.expires ? `<div class="sec">Hozirgi muddatga qo'shish</div>
+    <div class="chips">${[[30, '+1 oy'], [60, '+2 oy'], [90, '+3 oy']].map(([v, l]) => `<button class="chip" onclick="uAct('extend','${login}','',{days:${v}})">${l}</button>`).join('')}</div>` : ''}`);
+}
+function editForm(login) {
+  const u = findU(login);
+  pmOpen('✏️ Tahrirlash', `
+    <form onsubmit="event.preventDefault();uAct('update','${login}','',{name:$('#u_name').value,phone:$('#u_phone').value})">
+      <label class="fld"><span>Ism-familiya</span><input id="u_name" required value="${esc(u.name || '')}"></label>
+      <label class="fld"><span>Telefon raqam</span><input id="u_phone" type="tel" value="${esc(u.phone || '')}"></label>
+      <button class="btn" id="pmbtn" type="submit">Saqlash</button>
+    </form>`);
+}
+function moveForm(login) {
+  const u = findU(login);
+  pmOpen('👨‍🏫 Ustozini o\'zgartirish', `
+    <div style="margin:0 2px 12px"><b>${esc(u.name)}</b> · hozir: ${esc(tName(u.teacher))}</div>
+    <div class="chips">${[['', 'Admin (o\'zim)'], ...(PL.teachers || []).map(t => [t.login, t.name])].map(([v, l]) =>
+      `<button class="chip ${(u.teacher || '') === v ? 'on' : ''}" onclick="uAct('move','${login}','',{teacher:'${esc(v)}'})">${esc(l)}</button>`).join('')}</div>`);
 }
 function statsCard() {
   const rd = readiness(), [vi, vt] = readyVerdict(rd.R);
@@ -2348,7 +2622,7 @@ function sendResult() {
 function back() { const t = S && S.ticket, m = S && S.mode, k = S && S.tk, mix = S && !S.ticket && !S.mode && S.idx.length !== 20; S = null; t ? tickets() : m === 'all' ? allq() : m === 'topic' ? topic(k) : m === 'saved' ? savedView() : mix ? mixView() : home(); }
 document.addEventListener('keydown', e => {
   if (sgOpen) { if (e.key === 'Escape') signClose(); else if (e.key === 'ArrowRight') signOpen(sgOpen[0], sgOpen[1] + 1); else if (e.key === 'ArrowLeft') signOpen(sgOpen[0], sgOpen[1] - 1); return; }
-  if (e.key === 'Escape' && (zoomClose() || shareClose())) return;
+  if (e.key === 'Escape' && (zoomClose() || shareClose() || pmClose2())) return;
   if ($('#zv.on')) { if (e.key === '+' || e.key === '=') zoomStep(1.6); else if (e.key === '-') zoomStep(1 / 1.6); return; }
   // F1–F5 — javob, F6 — oldingi savol, F7 — keyingi savol (raqamlar va strelkalar ham ishlaydi)
   const fk = /^F([1-7])$/.exec(e.key), fn = fk ? +fk[1] : 0;
@@ -2371,8 +2645,12 @@ if (tg) tg.BackButton.onClick(() => {
   else if (view === 'shpSec') shpView();
   else if (view === 'signGroup') signsView();
   else if (view === 'lessonList') lessons();
+  else if (pmClose2()) return;
+  else if (view === 'ustudent') panel();
+  else if (view === 'uteacher') panel('te');
   else home();
 });
+function pmClose2() { if ($('#pm')) { pmClose(); return true; } return false; }
 boot();
 // Kompyuter/telefonga o'rnatish tugmasi (Chrome, Edge, Android)
 let INSTALL_EVT = null;
