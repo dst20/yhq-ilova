@@ -274,19 +274,61 @@ async function onWebapp(msg, user) {
   await sendPrivate(msg.chat.id, text + '\n\nNatija «📊 Natijalarim»ga qo\'shildi.');
 }
 
-/* ---------- botda login-parol so'rash ---------- */
+/* ---------- botda login-parol so'rash: ism → telefon → tarif → to'lov cheki ---------- */
 const reqKey = uid => 'bot:req:' + uid, stKey = uid => 'bot:st:' + uid;
 async function getReq(uid) { const v = await R('GET', reqKey(uid)); return v ? JSON.parse(v) : null; }
+const PLANS = CFG.plans || [];
+const PAY = CFG.payment || {};
+const ADMINS = [].concat(CFG.admin_tg_ids || []).map(Number);
+const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
+const planOf = id => PLANS.find(p => p.id === id);
+const planText = p => `${p.title} — ${money(p.price)}`;
+const setSt = (uid, o) => R('SET', stKey(uid), JSON.stringify(o), 'EX', 86400);
 
 async function loginStart(chat, user) {
   const r = await getReq(user.id);
   if (r && r.status === 'approved')
     return sendPrivate(chat, `Sizda login bor: ${r.login}\n\nParolni unutgan bo'lsangiz, ustozga yozing — u yangi parol beradi.`);
   if (r && r.status === 'pending')
-    return sendPrivate(chat, "⏳ So'rovingiz ustozga yuborilgan. Tasdiqlangach, login va parol shu yerga keladi.");
-  await R('SET', stKey(user.id), JSON.stringify({ s: 'name' }), 'EX', 3600);
-  await tg('sendMessage', { chat_id: chat, text: "🔑 Login-parol olish\n\n1/2. Ism va familiyangizni yozing.\nMasalan: Aliyev Vali",
+    return sendPrivate(chat, "⏳ So'rovingiz va to'lov chekingiz ustozga yuborilgan. Tasdiqlangach, login va parol shu yerga keladi.");
+  await setSt(user.id, { s: 'name' });
+  await tg('sendMessage', { chat_id: chat, text: "🔑 Login-parol olish\n\n1/4. Ism va familiyangizni yozing.\nMasalan: Aliyev Vali",
     reply_markup: { keyboard: [[{ text: BTN_CANCEL }]], resize_keyboard: true } });
+}
+
+async function askPlan(chat) {
+  if (!PLANS.length) return null;
+  await tg('sendMessage', { chat_id: chat, text: "3/4. Tarifni tanlang 👇\n\n📱 Qurilma — login nechta telefon/kompyuterda ishlashi.\n⏳ Muddat — ilovadan foydalanish vaqti.",
+    reply_markup: { inline_keyboard: PLANS.map(p => [{ text: planText(p), callback_data: 'plan:' + p.id }]) } });
+}
+
+async function askReceipt(chat, plan) {
+  const text = `4/4. To'lov\n\nTarif: ${plan.title}\nSumma: ${money(plan.price)}\n\n💳 Karta: ${PAY.card || '—'}\n👤 ${PAY.owner || ''}\n\n` +
+    "Shu kartaga to'lov qiling va to'lov chekini (skrinshot yoki rasm) shu yerga yuboring 📎";
+  await tg('sendMessage', { chat_id: chat, text, reply_markup: { inline_keyboard: [[{ text: '↩️ Boshqa tarif tanlash', callback_data: 'plans' }]] } });
+  await tg('sendMessage', { chat_id: chat, text: 'Chek rasmini kutyapman…', reply_markup: { keyboard: [[{ text: BTN_CANCEL }]], resize_keyboard: true } });
+}
+
+const adminButtons = uid => ({ inline_keyboard: [[{ text: '✅ Tasdiqlash', callback_data: 'ap:' + uid }, { text: '❌ Rad etish', callback_data: 'rj:' + uid }]] });
+function reqCaption(r) {
+  const p = r.plan ? planOf(r.plan) : null;
+  return `🆕 Login so'rovi\n\n👤 ${r.name}\n📞 ${r.phone}\n✈️ ${r.tg}\n` +
+    (p ? `\n📦 ${p.title}\n💰 ${money(p.price)}\n` : '') + `\nChekni tekshiring va tasdiqlang 👇`;
+}
+
+async function notifyAdmins(r) {
+  const msgs = [];
+  for (const a of ADMINS) {
+    try {
+      const base = { chat_id: a, caption: reqCaption(r), reply_markup: adminButtons(r.uid) };
+      let m;
+      if (r.receipt && r.receipt.type === 'photo') m = await tg('sendPhoto', Object.assign(base, { photo: r.receipt.file_id }));
+      else if (r.receipt) m = await tg('sendDocument', Object.assign(base, { document: r.receipt.file_id }));
+      else m = await tg('sendMessage', { chat_id: a, text: reqCaption(r), reply_markup: adminButtons(r.uid) });
+      msgs.push([a, m.message_id, !!r.receipt]);
+    } catch (e) { console.log('Adminga yuborishda xato:', e.message); }
+  }
+  return msgs;
 }
 
 async function loginStep(msg, user, st, text) {
@@ -296,8 +338,8 @@ async function loginStep(msg, user, st, text) {
     const name = text.replace(/\s+/g, ' ').trim();
     if (name.length < 3 || name.length > 60 || name.startsWith('/') || !/\p{L}/u.test(name))
       return tg('sendMessage', { chat_id: chat, text: "Ism va familiyangizni to'liq yozing. Masalan: Aliyev Vali" });
-    await R('SET', stKey(user.id), JSON.stringify({ s: 'phone', name }), 'EX', 3600);
-    return tg('sendMessage', { chat_id: chat, text: "2/2. Telefon raqamingizni yuboring — pastdagi «📱 Raqamni yuborish» tugmasini bosing.",
+    await setSt(user.id, { s: 'phone', name });
+    return tg('sendMessage', { chat_id: chat, text: "2/4. Telefon raqamingizni yuboring — pastdagi «📱 Raqamni yuborish» tugmasini bosing.",
       reply_markup: { keyboard: [[{ text: BTN_CONTACT, request_contact: true }], [{ text: BTN_CANCEL }]], resize_keyboard: true } });
   }
   if (st.s === 'phone') {
@@ -306,25 +348,139 @@ async function loginStep(msg, user, st, text) {
     else if (/^[+\d\s()-]{9,20}$/.test(text) && text.replace(/\D/g, '').length >= 9) phone = text;
     if (!phone) return tg('sendMessage', { chat_id: chat, text: "Pastdagi «📱 Raqamni yuborish» tugmasini bosing yoki raqamni yozing: +998 90 123 45 67" });
     if (!phone.startsWith('+') && phone.replace(/\D/g, '').length >= 12) phone = '+' + phone.replace(/\D/g, '');
-    const req = { uid: user.id, name: st.name, phone, tg: fullName(user), username: user.username || '', at: Date.now(), status: 'pending' };
-    await pipe([['SET', reqKey(user.id), JSON.stringify(req)], ['SADD', 'bot:reqs', user.id], ['DEL', stKey(user.id)]]);
-    await sendPrivate(chat, "✅ So'rovingiz ustozga yuborildi!\n\nUstoz tasdiqlagach, login va parol shu yerga keladi. Odatda bu ko'p vaqt olmaydi.");
-    for (const a of [].concat(CFG.admin_tg_ids || [])) {
-      try { await tg('sendMessage', { chat_id: a, text: `🆕 Login so'rovi\n\n👤 ${req.name}\n📞 ${req.phone}\n✈️ ${req.tg}\n\nIlovada tasdiqlang: Boshqaruv paneli → So'rovlar`,
-        reply_markup: CFG.webapp_url ? { inline_keyboard: [[{ text: '📱 Ilovani ochish', web_app: { url: CFG.webapp_url } }]] } : undefined }); } catch (e) { console.log(e.message); }
-    }
+    st = { s: 'plan', name: st.name, phone };
+    if (!PLANS.length) return submitRequest(chat, user, st, null);
+    await setSt(user.id, st);
+    await tg('sendMessage', { chat_id: chat, text: '✅ Raqam qabul qilindi.', reply_markup: { keyboard: [[{ text: BTN_CANCEL }]], resize_keyboard: true } });
+    return askPlan(chat);
+  }
+  if (st.s === 'plan') return askPlan(chat);
+  if (st.s === 'receipt') {
+    let receipt = null;
+    if (msg.photo && msg.photo.length) receipt = { type: 'photo', file_id: msg.photo[msg.photo.length - 1].file_id };
+    else if (msg.document && /^(image\/|application\/pdf)/.test(msg.document.mime_type || '')) receipt = { type: 'document', file_id: msg.document.file_id, mime: msg.document.mime_type };
+    if (!receipt) return tg('sendMessage', { chat_id: chat, text: "To'lov chekini rasm (skrinshot) qilib yuboring 📎" });
+    return submitRequest(chat, user, st, receipt);
   }
 }
 
-// ilovadagi admin tasdiqlaganda chaqiriladi
-async function sendCredentials(uid, login, pass, days) {
+async function submitRequest(chat, user, st, receipt) {
+  const req = { uid: user.id, name: st.name, phone: st.phone, tg: fullName(user), username: user.username || '', at: Date.now(),
+    status: 'pending', plan: st.plan || null, receipt };
+  await pipe([['SET', reqKey(user.id), JSON.stringify(req)], ['SADD', 'bot:reqs', user.id], ['DEL', stKey(user.id)]]);
+  await sendPrivate(chat, receipt
+    ? "✅ Chek qabul qilindi!\n\nUstoz to'lovni tekshirib tasdiqlagach, login va parol shu yerga keladi."
+    : "✅ So'rovingiz ustozga yuborildi! Tasdiqlangach, login va parol shu yerga keladi.");
+  req.msgs = await notifyAdmins(req);
+  await R('SET', reqKey(user.id), JSON.stringify(req));
+}
+
+async function onPlanCallback(cq, data) {
+  const uid = cq.from.id, chat = cq.message ? cq.message.chat.id : uid;
+  const raw = await R('GET', stKey(uid));
+  const st = raw ? JSON.parse(raw) : null;
+  if (!st || (st.s !== 'plan' && st.s !== 'receipt')) return tg('sendMessage', { chat_id: chat, text: "Bu so'rov eskirgan. Qaytadan boshlash uchun /login deb yozing." });
+  if (data === 'plans') { st.s = 'plan'; await setSt(uid, st); return askPlan(chat); }
+  const plan = planOf(data.slice(5));
+  if (!plan) return;
+  st.s = 'receipt'; st.plan = plan.id;
+  await setSt(uid, st);
+  return askReceipt(chat, plan);
+}
+
+/* ---------- tasdiqlash (Telegramdagi tugma yoki ilovadagi panel) ---------- */
+const C2L = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'s',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ў:'o',қ:'q',ғ:'g',ҳ:'h'};
+function toLogin(name) {
+  let s = String(name || '').toLowerCase().trim().replace(/[а-яёўқғҳ]/g, c => C2L[c] != null ? C2L[c] : '');
+  s = s.replace(/[ʻʼ’‘'`]/g, '').replace(/\s+/g, '.').replace(/[^a-z0-9_.]/g, '').replace(/\.+/g, '.').replace(/^\.|\.$/g, '');
+  s = s.split('.').slice(0, 2).join('.').slice(0, 20);
+  return s.length >= 3 ? s : 'oquvchi';
+}
+
+async function sendCredentials(uid, login, pass, days, devices) {
   const url = CFG.webapp_url || '';
-  let text = `✅ So'rovingiz tasdiqlandi!\n\nLogin: ${login}\nParol: ${pass}`;
+  let text = `✅ To'lovingiz tasdiqlandi!\n\nLogin: ${login}\nParol: ${pass}`;
   if (days) text += `\nMuddat: ${days} kun`;
-  text += `\n\nPastdagi tugma orqali ilovaga kiring 👇\nLogin faqat birinchi kirgan qurilmangizda ishlaydi.`;
+  if (devices) text += `\nQurilmalar: ${devices} ta`;
+  text += `\n\nPastdagi tugma orqali ilovaga kiring 👇\nLogin faqat siz birinchi kirgan qurilma(lar)da ishlaydi.`;
   const p = { chat_id: uid, text };
   if (url) p.reply_markup = { inline_keyboard: [[{ text: '📱 Ilovaga kirish', web_app: { url } }]] };
   return tg('sendMessage', p);
+}
+
+async function markAdminMsgs(r, line) {
+  for (const [chat, id, isMedia] of r.msgs || []) {
+    try {
+      const text = reqCaption(r).replace(/\n\nChekni tekshiring va tasdiqlang 👇$/, '') + '\n\n' + line;
+      if (isMedia) await tg('editMessageCaption', { chat_id: chat, message_id: id, caption: text, reply_markup: { inline_keyboard: [] } });
+      else await tg('editMessageText', { chat_id: chat, message_id: id, text, reply_markup: { inline_keyboard: [] } });
+    } catch (e) {}
+  }
+}
+
+// o = {login?, name?, days?, maxDevices?, by}
+async function approveRequest(uid, o = {}) {
+  uid = String(parseInt(uid, 10) || '');
+  const r = uid && await getReq(uid);
+  if (!r || r.status !== 'pending') throw Object.assign(new Error('So‘rov topilmadi (allaqachon ko‘rib chiqilgan bo‘lishi mumkin)'), { code: 404 });
+  const plan = r.plan ? planOf(r.plan) : null;
+  const name = String(o.name || r.name).trim().slice(0, 60);
+  const days = o.days != null && o.days !== '' ? Math.max(0, Math.min(3650, parseInt(o.days, 10) || 0)) : plan ? plan.days : 30;
+  const maxDevices = (o.maxDevices != null && o.maxDevices !== '' ? +o.maxDevices : plan ? plan.devices : 1) === 2 ? 2 : 1;
+  const pass = String(crypto.randomInt(100000, 1000000));
+  const base = o.login ? L.cleanLogin(o.login) : toLogin(name);
+  if (!L.LOGIN_RE.test(base) || base === L.ADMIN_LOGIN) throw Object.assign(new Error('Login 3–24 ta lotin harfi, raqam, «_» yoki «.» dan iborat bo‘lsin'), { code: 400 });
+  let login = null;
+  for (let i = 0; i < (o.login ? 1 : 8); i++) {
+    const cand = i ? (base.slice(0, 20) + crypto.randomInt(10, 100)) : base;
+    const u = { login: cand, name, phone: r.phone, role: 'student', teacher: '', pass: L.hashPass(pass), status: 'active',
+      expires: days ? Date.now() + days * L.DAY : 0, devices: [], maxDevices, ver: 0,
+      created: Date.now(), createdBy: o.by || 'admin', tg: +uid, source: 'bot', plan: r.plan || null };
+    if (await R('SET', 'user:' + cand, JSON.stringify(u), 'NX') === 'OK') { login = cand; break; }
+  }
+  if (!login) throw Object.assign(new Error('Bu login band. Boshqa login yozing.'), { code: 409 });
+  await pipe([['SADD', 'students', login], ['SADD', 'students:', login], ['SREM', 'bot:reqs', uid]]);
+  r.status = 'approved'; r.login = login; r.done = Date.now();
+  await R('SET', reqKey(uid), JSON.stringify(r));
+  let sent = true;
+  try { await sendCredentials(+uid, login, pass, days, maxDevices); } catch (e) { sent = false; }
+  await markAdminMsgs(r, `✅ Tasdiqlandi · login: ${login}`);
+  return { login, password: pass, name, days, maxDevices, sent };
+}
+
+async function rejectRequest(uid) {
+  uid = String(parseInt(uid, 10) || '');
+  const r = uid && await getReq(uid);
+  if (!r || r.status !== 'pending') throw Object.assign(new Error('So‘rov topilmadi (allaqachon ko‘rib chiqilgan bo‘lishi mumkin)'), { code: 404 });
+  await pipe([['DEL', reqKey(uid)], ['SREM', 'bot:reqs', uid]]);
+  try { await tg('sendMessage', { chat_id: +uid, text: "❌ So'rovingiz tasdiqlanmadi. To'lov bo'yicha savollar bo'lsa, ustozga yozing.\n\nQaytadan urinish: /login" }); } catch (e) {}
+  await markAdminMsgs(r, '❌ Rad etildi');
+}
+
+// chek rasmini ilovada ko'rsatish uchun (data: URL)
+async function receiptData(uid) {
+  const r = await getReq(String(parseInt(uid, 10) || ''));
+  if (!r || !r.receipt) return null;
+  const f = await tg('getFile', { file_id: r.receipt.file_id });
+  const resp = await fetch('https://api.telegram.org/file/bot' + TOKEN() + '/' + f.file_path);
+  const buf = Buffer.from(await resp.arrayBuffer());
+  const mime = r.receipt.mime || (/\.png$/i.test(f.file_path) ? 'image/png' : 'image/jpeg');
+  return { mime, data: 'data:' + mime + ';base64,' + buf.toString('base64') };
+}
+
+async function onAdminCallback(cq, data) {
+  const chat = cq.message ? cq.message.chat.id : cq.from.id;
+  if (!ADMINS.includes(cq.from.id)) return;
+  const uid = data.slice(3);
+  try {
+    if (data.startsWith('ap:')) {
+      const r = await approveRequest(uid, { by: 'telegram' });
+      await tg('sendMessage', { chat_id: chat, text: `✅ ${r.name} tasdiqlandi\nLogin: ${r.login}\nParol: ${r.password}\n${r.days ? r.days + ' kun · ' : ''}${r.maxDevices} qurilma\n\n${r.sent ? 'Login-parol o‘quvchiga botda yuborildi.' : '⚠️ O‘quvchiga yuborib bo‘lmadi — o‘zingiz yuboring.'}` });
+    } else {
+      await rejectRequest(uid);
+      await tg('sendMessage', { chat_id: chat, text: "❌ So'rov rad etildi. O'quvchiga xabar yuborildi." });
+    }
+  } catch (e) { await tg('sendMessage', { chat_id: chat, text: '⚠️ ' + e.message }); }
 }
 
 async function onPrivate(msg, text) {
@@ -371,7 +527,10 @@ async function onMessage(msg) {
 async function onCallback(cq) {
   try { await tg('answerCallbackQuery', { callback_query_id: cq.id }); } catch (e) {}
   const chat = cq.message && cq.message.chat ? cq.message.chat.id : cq.from.id;
-  if (String(cq.data || '').startsWith('bilet:')) await onPrivate({ chat: { id: chat, type: 'private' }, from: cq.from }, '');
+  const data = String(cq.data || '');
+  if (data.startsWith('plan:') || data === 'plans') return onPlanCallback(cq, data);
+  if (data.startsWith('ap:') || data.startsWith('rj:')) return onAdminCallback(cq, data);
+  if (data.startsWith('bilet:')) await onPrivate({ chat: { id: chat, type: 'private' }, from: cq.from }, '');
 }
 
 async function handleUpdate(u) {
@@ -381,4 +540,4 @@ async function handleUpdate(u) {
   if (u.message) return onMessage(u.message);
 }
 
-module.exports = { CFG, Q, GROUPS, tg, pipe, sendCredentials, getReq, reqKey, webhookSecret, cronKey, checkSchedule, handleUpdate, ratingText, now, dayStr };
+module.exports = { CFG, Q, GROUPS, PLANS, tg, pipe, approveRequest, rejectRequest, receiptData, getReq, reqKey, planOf, webhookSecret, cronKey, checkSchedule, handleUpdate, ratingText, now, dayStr };

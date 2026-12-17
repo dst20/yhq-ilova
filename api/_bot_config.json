@@ -74,5 +74,39 @@
   "admin_tg_ids": [
     432075305
   ],
-  "bot_username": "avtodostonbektest_bot"
+  "bot_username": "avtodostonbektest_bot",
+  "plans": [
+    {
+      "id": "2w1",
+      "title": "2 hafta · 1 qurilma",
+      "days": 14,
+      "devices": 1,
+      "price": 150000
+    },
+    {
+      "id": "2w2",
+      "title": "2 hafta · 2 qurilma",
+      "days": 14,
+      "devices": 2,
+      "price": 200000
+    },
+    {
+      "id": "1m1",
+      "title": "1 oy · 1 qurilma",
+      "days": 30,
+      "devices": 1,
+      "price": 250000
+    },
+    {
+      "id": "1m2",
+      "title": "1 oy · 2 qurilma",
+      "days": 30,
+      "devices": 2,
+      "price": 300000
+    }
+  ],
+  "payment": {
+    "card": "9860 1604 2326 4219",
+    "owner": "Boltaboyev D."
+  }
 }

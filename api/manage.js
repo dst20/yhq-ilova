@@ -13,7 +13,12 @@ async function requestList() {
   const ids = await L.redis('SMEMBERS', 'bot:reqs');
   if (!ids || !ids.length) return [];
   const vals = await L.redis('MGET', ...ids.map(i => 'bot:req:' + i));
-  return vals.filter(Boolean).map(v => JSON.parse(v)).filter(r => r.status === 'pending').sort((a, b) => a.at - b.at);
+  let plans = [];
+  try { plans = require('./_bot_config.json').plans || []; } catch (e) {}
+  return vals.filter(Boolean).map(v => JSON.parse(v)).filter(r => r.status === 'pending').sort((a, b) => a.at - b.at)
+    .map(r => { const p = plans.find(x => x.id === r.plan);
+      return { uid: r.uid, name: r.name, phone: r.phone, tg: r.tg, username: r.username, at: r.at, hasReceipt: !!r.receipt,
+        plan: p ? { title: p.title, price: p.price, days: p.days, devices: p.devices } : null }; });
 }
 
 module.exports = async (req, res) => {
@@ -64,31 +69,18 @@ module.exports = async (req, res) => {
     }
 
     /* ---------- botdan kelgan login so'rovlari (faqat admin) ---------- */
-    if (b.action === 'approve' || b.action === 'reject') {
+    if (['approve', 'reject', 'receipt'].includes(b.action)) {
       if (!isAdmin) return L.send(res, 403, { error: 'Faqat admin uchun' });
       const B = require('./_bot');
-      const uid = String(parseInt(b.uid, 10) || ''), r = uid && await B.getReq(uid);
-      if (!r || r.status !== 'pending') return L.send(res, 404, { error: 'So‘rov topilmadi (allaqachon ko‘rib chiqilgan bo‘lishi mumkin)' });
-      if (b.action === 'reject') {
-        await L.redis('DEL', B.reqKey(uid)); await L.redis('SREM', 'bot:reqs', uid);
-        try { await B.tg('sendMessage', { chat_id: +uid, text: "So'rovingiz hozircha tasdiqlanmadi. Savollar bo'lsa, ustozga yozing." }); } catch (e) {}
-        return L.send(res, 200, { ok: true });
-      }
-      const login = L.cleanLogin(b.login), name = String(b.name || r.name).trim().slice(0, 60);
-      if (!L.LOGIN_RE.test(login) || login === L.ADMIN_LOGIN) return L.send(res, 400, { error: 'Login 3–24 ta lotin harfi, raqam, «_» yoki «.» dan iborat bo‘lsin' });
-      const pass = String(Math.floor(100000 + Math.random() * 900000));
-      const days = Math.max(0, Math.min(3650, parseInt(b.days, 10) || 0));
-      const u = { login, name, phone: r.phone, role: 'student', teacher: '', pass: L.hashPass(pass), status: 'active',
-        expires: days ? Date.now() + days * L.DAY : 0, devices: [], maxDevices: +b.maxDevices === 2 ? 2 : 1, ver: 0,
-        created: Date.now(), createdBy: me.login, tg: +uid, source: 'bot' };
-      const ok = await L.redis('SET', 'user:' + login, JSON.stringify(u), 'NX');
-      if (ok !== 'OK') return L.send(res, 409, { error: 'Bu login band. Boshqa login yozing.' });
-      await L.redis('SADD', 'students', login); await L.redis('SADD', 'students:', login);
-      r.status = 'approved'; r.login = login; r.done = Date.now();
-      await L.redis('SET', B.reqKey(uid), JSON.stringify(r)); await L.redis('SREM', 'bot:reqs', uid);
-      let sent = true;
-      try { await B.sendCredentials(+uid, login, pass, days); } catch (e) { sent = false; }
-      return L.send(res, 200, { ok: true, login, password: pass, name, sent });
+      try {
+        if (b.action === 'receipt') {
+          const d = await B.receiptData(b.uid);
+          return d ? L.send(res, 200, d) : L.send(res, 404, { error: 'Chek yo‘q' });
+        }
+        if (b.action === 'reject') { await B.rejectRequest(b.uid); return L.send(res, 200, { ok: true }); }
+        const r = await B.approveRequest(b.uid, { login: b.login, name: b.name, days: b.days, maxDevices: b.maxDevices, by: me.login });
+        return L.send(res, 200, Object.assign({ ok: true }, r));
+      } catch (e) { return L.send(res, e.code || 500, { error: e.message }); }
     }
 
     /* ---------- bitta foydalanuvchi ustida amallar ---------- */

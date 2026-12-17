@@ -177,7 +177,7 @@ button{font:inherit;color:inherit}
 .gcta{padding:16px;margin-bottom:10px}.gcta>b{font-size:17px}
 .gcta ul{margin:10px 0 14px;padding-left:2px;list-style:none;display:grid;gap:6px;font-size:14px}
 .rqn{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--bad);color:#fff;font-size:12px;line-height:20px;margin-left:4px}
-.rqr{cursor:default}.rqr a{color:var(--acc,#3b82f6)}.rqbtns{display:flex;gap:8px;margin-top:8px}.rqbtns .chip{margin:0}
+.rqr{cursor:default}.rqr a{color:var(--acc,#3b82f6)}.rqbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rqbtns .chip{margin:0;white-space:nowrap;padding:6px 10px}
 .chip.ok{color:var(--ok);border-color:var(--ok)}
 .gcta>small{display:block;color:var(--muted);font-size:12.5px;margin-top:8px;text-align:center}
 .tabs{display:flex;background:var(--card2);border-radius:14px;padding:4px;margin-bottom:14px}
@@ -719,7 +719,7 @@ function guestCta(n) {
     <ul><li>📚 1290 ta savol va 64 ta bilet</li><li>🧩 Mavzulashtirilgan testlar va darslar</li>
       <li>❌ Xatolar ustida ishlash, ⭐ saqlangan savollar</li><li>📊 Natijalaringiz ustozga ko'rinadi</li></ul>
     <button class="btn" onclick="getLogin()">🔑 Login-parol olish</button>
-    <small>Telegram botimizga o'tasiz: ism va telefon raqamingizni yuborasiz, ustoz tasdiqlagach login-parol o'sha yerga keladi.</small>
+    <small>Telegram botimizga o'tasiz: tarifni tanlab, to'lov chekini yuborasiz. Ustoz tasdiqlagach, login-parol o'sha yerga keladi.</small>
   </div>
   <button class="btn alt" onclick="guestStart(${n})">🔁 Yana ${n} talik test</button>
   <button class="btn alt" onclick="GUEST=false;authScreen('login')">← Kirish oynasi</button>`;
@@ -1942,10 +1942,11 @@ function panelList() {
       <div class="pnav">🙋</div>
       <div class="grow"><b>${esc(r.name)}</b>
         <small>📞 <a href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ''))}">${esc(r.phone)}</a> · ✈️ ${r.username ? `<a href="#" onclick="event.preventDefault();openTG('https://t.me/${esc(r.username)}')">@${esc(r.username)}</a>` : esc(r.tg)}</small>
+        ${r.plan ? `<small>📦 ${esc(r.plan.title)} · <b>${money(r.plan.price)}</b></small>` : ''}
         <small>${fmtWhen(r.at)}</small>
-        <div class="rqbtns"><button class="chip ok" onclick="rqForm('${r.uid}')">✅ Tasdiqlash</button>
+        <div class="rqbtns">${r.hasReceipt ? `<button class="chip" onclick="rqReceipt('${r.uid}')">🧾 Chek</button>` : ''}<button class="chip ok" onclick="rqForm('${r.uid}')">✅ Tasdiqlash</button>
           <button class="chip bad" onclick="rqReject('${r.uid}')">❌ Rad etish</button></div></div></div>`).join('')}</div>`
-      : `<div class="card empty">Yangi so'rov yo'q.<br><small style="color:var(--muted)">O'quvchilar botda «🔑 Login-parol olish» tugmasini bosib so'rov yuboradi. Yangi so'rov kelsa, bot sizga Telegram'da xabar beradi.</small></div>`;
+      : `<div class="card empty">Yangi so'rov yo'q.<br><small style="color:var(--muted)">O'quvchilar botda «🔑 Login-parol olish» orqali tarif tanlab, to'lov chekini yuboradi. Yangi so'rov kelsa, bot chekni sizga Telegram'da tugmalar bilan yuboradi — u yerda ham tasdiqlash mumkin.</small></div>`;
     return;
   }
   if (PTAB === 'te') {
@@ -2106,16 +2107,27 @@ function toLogin(name) {
   return s.slice(0, 20);
 }
 const DAYS_OPTS = [[0, 'Muddatsiz'], [30, '1 oy'], [60, '2 oy'], [90, '3 oy'], [180, '6 oy'], [365, '1 yil']];
+const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' so\'m';
+async function rqReceipt(uid) {
+  pmOpen('🧾 To\'lov cheki', '<div class="loading" style="padding:30px 0">Yuklanmoqda…</div>');
+  let d; try { d = await api('manage', {action: 'receipt', uid}); } catch (e) { if (e.message !== 'auth') pmErr(e.message); return; }
+  const r = (PL.requests || []).find(x => String(x.uid) === String(uid)) || {};
+  const box = document.querySelector('#pm .pmbox'); if (!box) return;
+  box.querySelector('.loading').outerHTML = `${r.plan ? `<div class="pinfo card" style="box-shadow:none;margin-bottom:10px">${infoRow('O\'quvchi', esc(r.name || ''))}${infoRow('Tarif', esc(r.plan.title))}${infoRow('Summa', money(r.plan.price))}</div>` : ''}
+    ${d.mime === 'application/pdf' ? `<a class="btn alt" href="${d.data}" download="chek.pdf">📄 PDF chekni ochish</a>` : `<img src="${d.data}" alt="" style="width:100%;border-radius:12px;display:block">`}
+    <button class="btn" style="margin-top:10px" onclick="rqForm('${uid}')">✅ Tasdiqlash</button>`;
+}
 function rqForm(uid) {
   const r = (PL.requests || []).find(x => String(x.uid) === String(uid)); if (!r) return;
   const sug = toLogin(r.name).split('.').slice(0, 2).join('.') || 'oquvchi';
+  const pd = r.plan ? r.plan.days : 30, pv = r.plan ? r.plan.devices : 1;
   pmOpen('✅ So\'rovni tasdiqlash', `
     <form onsubmit="event.preventDefault();rqApprove('${r.uid}')">
       <label class="fld"><span>Ism-familiya</span><input id="r_name" required value="${esc(r.name)}"></label>
-      <div class="pinfo card" style="box-shadow:none;margin-bottom:12px">${infoRow('Telefon', esc(r.phone))}${infoRow('Telegram', esc(r.username ? '@' + r.username : r.tg))}</div>
+      <div class="pinfo card" style="box-shadow:none;margin-bottom:12px">${infoRow('Telefon', esc(r.phone))}${infoRow('Telegram', esc(r.username ? '@' + r.username : r.tg))}${r.plan ? infoRow('Tarif', esc(r.plan.title) + ' · ' + money(r.plan.price)) : ''}</div>
       <label class="fld"><span>Login</span><input id="r_login" required autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(sug)}"></label>
-      <label class="fld"><span>Nechta qurilmada ishlasin</span><select id="r_maxdev"><option value="1">1 ta qurilma</option><option value="2">2 ta qurilma</option></select></label>
-      <label class="fld"><span>Foydalanish muddati</span><select id="r_days">${DAYS_OPTS.map(([v, l]) => `<option value="${v}" ${v === 30 ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="fld"><span>Nechta qurilmada ishlasin</span><select id="r_maxdev"><option value="1">1 ta qurilma</option><option value="2" ${pv === 2 ? 'selected' : ''}>2 ta qurilma</option></select></label>
+      <label class="fld"><span>Foydalanish muddati</span><select id="r_days">${[[14, '2 hafta'], ...DAYS_OPTS.filter(([v]) => v !== 14)].map(([v, l]) => `<option value="${v}" ${v === pd ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <div style="color:var(--muted);font-size:12.5px;margin:-2px 2px 12px">Parol avtomatik yaratiladi. Login va parol o'quvchiga botda o'zi yuboriladi.</div>
       <button class="btn" id="pmbtn" type="submit">✅ Tasdiqlash va yuborish</button>
     </form>`);
