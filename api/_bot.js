@@ -219,10 +219,12 @@ async function isMember(uid) {
 }
 const links = () => [].concat(CFG.group_links || []);
 const BTN_APP = '📱 Ilovada test yechish', BTN_RES = '📊 Natijalarim', BTN_GROUP = '👥 Guruhda test ishlash';
+const BTN_LOGIN = '🔑 Login-parol olish', BTN_CANCEL = '❌ Bekor qilish', BTN_CONTACT = '📱 Raqamni yuborish';
 function keyboard() {
   const rows = [];
   if (CFG.webapp_url) rows.push([{ text: BTN_APP, web_app: { url: CFG.webapp_url } }]);
   rows.push([{ text: BTN_RES }, { text: BTN_GROUP }]);
+  rows.push([{ text: BTN_LOGIN }]);
   return { keyboard: rows, resize_keyboard: true };
 }
 const sendPrivate = (chat, text) => tg('sendMessage', { chat_id: chat, text, reply_markup: keyboard() });
@@ -231,7 +233,7 @@ function linkButtons(label) {
   return l.map((url, i) => [{ text: label + (l.length > 1 ? ` (${i + 1})` : ''), url }]);
 }
 async function sendJoin(chat) {
-  const p = { chat_id: chat, text: "Test faqat guruhimiz a'zolari uchun.\n\nAvval guruhga qo'shiling, so'ng test tugmasini qayta bosing 👇" };
+  const p = { chat_id: chat, text: "Test faqat guruhimiz a'zolari uchun.\n\nAvval guruhga qo'shiling, so'ng test tugmasini qayta bosing 👇\n\nIlovaga login-parol olish uchun /login deb yozing." };
   if (links().length) p.reply_markup = { inline_keyboard: linkButtons("👥 Guruhga qo'shilish") };
   await tg('sendMessage', p);
 }
@@ -272,9 +274,69 @@ async function onWebapp(msg, user) {
   await sendPrivate(msg.chat.id, text + '\n\nNatija «📊 Natijalarim»ga qo\'shildi.');
 }
 
+/* ---------- botda login-parol so'rash ---------- */
+const reqKey = uid => 'bot:req:' + uid, stKey = uid => 'bot:st:' + uid;
+async function getReq(uid) { const v = await R('GET', reqKey(uid)); return v ? JSON.parse(v) : null; }
+
+async function loginStart(chat, user) {
+  const r = await getReq(user.id);
+  if (r && r.status === 'approved')
+    return sendPrivate(chat, `Sizda login bor: ${r.login}\n\nParolni unutgan bo'lsangiz, ustozga yozing — u yangi parol beradi.`);
+  if (r && r.status === 'pending')
+    return sendPrivate(chat, "⏳ So'rovingiz ustozga yuborilgan. Tasdiqlangach, login va parol shu yerga keladi.");
+  await R('SET', stKey(user.id), JSON.stringify({ s: 'name' }), 'EX', 3600);
+  await tg('sendMessage', { chat_id: chat, text: "🔑 Login-parol olish\n\n1/2. Ism va familiyangizni yozing.\nMasalan: Aliyev Vali",
+    reply_markup: { keyboard: [[{ text: BTN_CANCEL }]], resize_keyboard: true } });
+}
+
+async function loginStep(msg, user, st, text) {
+  const chat = msg.chat.id;
+  if (text === BTN_CANCEL || text === '/cancel') { await R('DEL', stKey(user.id)); return sendPrivate(chat, 'Bekor qilindi.'); }
+  if (st.s === 'name') {
+    const name = text.replace(/\s+/g, ' ').trim();
+    if (name.length < 3 || name.length > 60 || name.startsWith('/') || !/\p{L}/u.test(name))
+      return tg('sendMessage', { chat_id: chat, text: "Ism va familiyangizni to'liq yozing. Masalan: Aliyev Vali" });
+    await R('SET', stKey(user.id), JSON.stringify({ s: 'phone', name }), 'EX', 3600);
+    return tg('sendMessage', { chat_id: chat, text: "2/2. Telefon raqamingizni yuboring — pastdagi «📱 Raqamni yuborish» tugmasini bosing.",
+      reply_markup: { keyboard: [[{ text: BTN_CONTACT, request_contact: true }], [{ text: BTN_CANCEL }]], resize_keyboard: true } });
+  }
+  if (st.s === 'phone') {
+    let phone = '';
+    if (msg.contact && (!msg.contact.user_id || msg.contact.user_id === user.id)) phone = String(msg.contact.phone_number || '');
+    else if (/^[+\d\s()-]{9,20}$/.test(text) && text.replace(/\D/g, '').length >= 9) phone = text;
+    if (!phone) return tg('sendMessage', { chat_id: chat, text: "Pastdagi «📱 Raqamni yuborish» tugmasini bosing yoki raqamni yozing: +998 90 123 45 67" });
+    if (!phone.startsWith('+') && phone.replace(/\D/g, '').length >= 12) phone = '+' + phone.replace(/\D/g, '');
+    const req = { uid: user.id, name: st.name, phone, tg: fullName(user), username: user.username || '', at: Date.now(), status: 'pending' };
+    await pipe([['SET', reqKey(user.id), JSON.stringify(req)], ['SADD', 'bot:reqs', user.id], ['DEL', stKey(user.id)]]);
+    await sendPrivate(chat, "✅ So'rovingiz ustozga yuborildi!\n\nUstoz tasdiqlagach, login va parol shu yerga keladi. Odatda bu ko'p vaqt olmaydi.");
+    for (const a of [].concat(CFG.admin_tg_ids || [])) {
+      try { await tg('sendMessage', { chat_id: a, text: `🆕 Login so'rovi\n\n👤 ${req.name}\n📞 ${req.phone}\n✈️ ${req.tg}\n\nIlovada tasdiqlang: Boshqaruv paneli → So'rovlar`,
+        reply_markup: CFG.webapp_url ? { inline_keyboard: [[{ text: '📱 Ilovani ochish', web_app: { url: CFG.webapp_url } }]] } : undefined }); } catch (e) { console.log(e.message); }
+    }
+  }
+}
+
+// ilovadagi admin tasdiqlaganda chaqiriladi
+async function sendCredentials(uid, login, pass, days) {
+  const url = CFG.webapp_url || '';
+  let text = `✅ So'rovingiz tasdiqlandi!\n\nLogin: ${login}\nParol: ${pass}`;
+  if (days) text += `\nMuddat: ${days} kun`;
+  text += `\n\nPastdagi tugma orqali ilovaga kiring 👇\nLogin faqat birinchi kirgan qurilmangizda ishlaydi.`;
+  const p = { chat_id: uid, text };
+  if (url) p.reply_markup = { inline_keyboard: [[{ text: '📱 Ilovaga kirish', web_app: { url } }]] };
+  return tg('sendMessage', p);
+}
+
 async function onPrivate(msg, text) {
   const chat = msg.chat.id, user = msg.from || {};
   if (msg.web_app_data) return onWebapp(msg, user);
+  const stRaw = await R('GET', stKey(user.id));
+  if (stRaw) {
+    const isMenu = [BTN_RES, BTN_GROUP, BTN_LOGIN].includes(text) || (text.startsWith('/') && text !== '/cancel');
+    if (!isMenu) return loginStep(msg, user, JSON.parse(stRaw), text);
+    await R('DEL', stKey(user.id));
+  }
+  if (text === BTN_LOGIN || /^\/start\s+login/i.test(text) || /^\/login\b/i.test(text)) return loginStart(chat, user);
   const cmd = text ? text.split(/\s+/)[0].split('@')[0].toLowerCase() : '';
   if (cmd === '/id') return sendPrivate(chat, 'Sizning ID: ' + chat);
   if (cmd === '/guruh' || text === BTN_GROUP) return sendInvite(chat);
@@ -319,4 +381,4 @@ async function handleUpdate(u) {
   if (u.message) return onMessage(u.message);
 }
 
-module.exports = { CFG, Q, GROUPS, tg, pipe, webhookSecret, cronKey, checkSchedule, handleUpdate, ratingText, now, dayStr };
+module.exports = { CFG, Q, GROUPS, tg, pipe, sendCredentials, getReq, reqKey, webhookSecret, cronKey, checkSchedule, handleUpdate, ratingText, now, dayStr };

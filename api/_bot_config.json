@@ -70,5 +70,9 @@
   "group_links": [
     "https://t.me/avtotesttayyorlov"
   ],
-  "webapp_url": "https://davtotest.vercel.app"
+  "webapp_url": "https://davtotest.vercel.app",
+  "admin_tg_ids": [
+    432075305
+  ],
+  "bot_username": "avtodostonbektest_bot"
 }

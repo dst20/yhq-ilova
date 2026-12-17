@@ -169,6 +169,17 @@ button{font:inherit;color:inherit}
 .auth .logo img{width:84px;height:84px;border-radius:50%;box-shadow:var(--shadow)}
 .auth .logo b{font-size:21px;letter-spacing:.03em}
 .auth .logo span{color:var(--muted);font-size:14px}
+.trial{padding:16px;margin-bottom:12px;text-align:center}
+.trial>b{display:block;font-size:17px}.trial>small{display:block;color:var(--muted);font-size:13px;margin:4px 0 12px}
+.trialbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.trialbtns .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;margin:0}
+.trialbtns .btn small{font-size:11.5px;font-weight:600;opacity:.8}
+.gcta{padding:16px;margin-bottom:10px}.gcta>b{font-size:17px}
+.gcta ul{margin:10px 0 14px;padding-left:2px;list-style:none;display:grid;gap:6px;font-size:14px}
+.rqn{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--bad);color:#fff;font-size:12px;line-height:20px;margin-left:4px}
+.rqr{cursor:default}.rqr a{color:var(--acc,#3b82f6)}.rqbtns{display:flex;gap:8px;margin-top:8px}.rqbtns .chip{margin:0}
+.chip.ok{color:var(--ok);border-color:var(--ok)}
+.gcta>small{display:block;color:var(--muted);font-size:12.5px;margin-top:8px;text-align:center}
 .tabs{display:flex;background:var(--card2);border-radius:14px;padding:4px;margin-bottom:14px}
 .tabs button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font-weight:700;color:var(--muted);cursor:pointer}
 .tabs button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
@@ -659,6 +670,12 @@ function authScreen(mode, msg, ok) {
   $('#app').innerHTML = `<div class="auth">
     <div style="display:flex;justify-content:flex-end;margin-bottom:-10px"><button class="scriptbtn plain nocyr" onclick="toggleScript()">${scriptLabel()}</button></div>
     <div class="logo"><img src="logo.png?v=3" alt="" onerror="this.remove()"><b>AVTO DOSTONBEK</b><span>YHQ imtihoniga tayyorlov</span></div>
+    <div class="card trial">
+      <b>🎯 Bilimingizni sinab ko'ring</b>
+      <small>Login shart emas — hoziroq test ishlang</small>
+      <div class="trialbtns"><button class="btn" onclick="guestStart(20)">📝 20 talik test<small>imtihon kabi · 25 daqiqa</small></button>
+        <button class="btn alt" onclick="guestStart(50)">📚 50 talik test<small>aralash savollar</small></button></div>
+    </div>
     <div class="card" style="padding:16px">
       ${msg ? `<div class="amsg ${ok ? 'ok' : 'err'}">${esc(msg)}</div>` : ''}
       <form onsubmit="event.preventDefault();doLogin()">
@@ -666,7 +683,8 @@ function authScreen(mode, msg, ok) {
         <label class="fld"><span>Parol</span><input id="f_pass" type="password" autocomplete="current-password" required></label>
         <button class="btn" id="f_btn" type="submit">Kirish</button>
       </form>
-      <div style="color:var(--muted);font-size:12.5px;text-align:center;margin-top:8px">Login va parolni ustozingiz beradi.<br>Login faqat ustoz ruxsat bergan qurilmada ishlaydi.</div>
+      <div style="color:var(--muted);font-size:12.5px;text-align:center;margin-top:8px">Login faqat ustoz ruxsat bergan qurilmada ishlaydi.</div>
+      <button class="btn alt" style="margin-top:10px" onclick="getLogin()">🔑 Login-parol olish (Telegram bot orqali)</button>
     </div>
     <a class="contact" href="${CONTACT}" onclick="event.preventDefault();openYT('${CONTACT}')">✉️ Ustoz bilan bog'lanish</a>
   </div>`;
@@ -682,7 +700,32 @@ async function doLogin() {
     await boot();
   } catch (e) { busy(false); authScreen('login', e.message); $('#f_login').value = login; }
 }
+/* ---------- mehmon: loginsiz sinov testi ---------- */
+let GUEST = false, GBOT = 'avtodostonbektest_bot';
+function openTG(u) { try { if (tg && tg.openTelegramLink) { tg.openTelegramLink(u); return; } } catch (e) {} window.open(u, '_blank'); }
+function getLogin() { openTG('https://t.me/' + GBOT + '?start=login'); }
+async function guestStart(n) {
+  $('#app').innerHTML = '<div class="loading">Savollar tayyorlanmoqda…</div>';
+  try {
+    const r = await fetch('/api/questions?trial=' + n, {cache: 'no-store'}).then(x => { if (!x.ok) throw new Error(); return x.json(); });
+    Q = r.questions; if (r.bot) GBOT = r.bot;
+    GUEST = true; ME = null;
+    start(0, n);
+  } catch (e) { authScreen('login', 'Savollarni yuklab bo\'lmadi. Internetni tekshiring.'); }
+}
+function guestCta(n) {
+  return `<div class="card gcta">
+    <b>🚀 Ilovaning to'liq versiyasi</b>
+    <ul><li>📚 1290 ta savol va 64 ta bilet</li><li>🧩 Mavzulashtirilgan testlar va darslar</li>
+      <li>❌ Xatolar ustida ishlash, ⭐ saqlangan savollar</li><li>📊 Natijalaringiz ustozga ko'rinadi</li></ul>
+    <button class="btn" onclick="getLogin()">🔑 Login-parol olish</button>
+    <small>Telegram botimizga o'tasiz: ism va telefon raqamingizni yuborasiz, ustoz tasdiqlagach login-parol o'sha yerga keladi.</small>
+  </div>
+  <button class="btn alt" onclick="guestStart(${n})">🔁 Yana ${n} talik test</button>
+  <button class="btn alt" onclick="GUEST=false;authScreen('login')">← Kirish oynasi</button>`;
+}
 async function boot() {
+  GUEST = false;
   if (!USE_LOGIN) {
     // oddiy rejim: login yo'q, savollar to'g'ridan-to'g'ri yuklanadi
     try {
@@ -1869,20 +1912,22 @@ async function panel(tab) {
 }
 function panelDraw() {
   view = 'panel';
-  const A = ME.role === 'admin', st = PL.students || [], te = PL.teachers || [];
+  const A = ME.role === 'admin', st = PL.students || [], te = PL.teachers || [], rq = PL.requests || [];
   if (!A) PTAB = 'st';
   $('#app').innerHTML = `
     <div class="top"><button class="iconbtn" onclick="home()">←</button>
       <div class="grow ttl">👥 Boshqaruv<small>${A ? 'Admin' : 'Ustoz'} · ${esc(ME.name)}</small></div>
       <button class="iconbtn" id="themebtn" onclick="cycleTheme()">${themeIcon()}</button></div>
     ${A ? `<div class="tabs"><button class="${PTAB === 'st' ? 'on' : ''}" onclick="PTAB='st';panelDraw()">O'quvchilar (${st.length})</button>
-      <button class="${PTAB === 'te' ? 'on' : ''}" onclick="PTAB='te';panelDraw()">Ustozlar (${te.length})</button></div>` : ''}
+      <button class="${PTAB === 'te' ? 'on' : ''}" onclick="PTAB='te';panelDraw()">Ustozlar (${te.length})</button>
+      <button class="${PTAB === 'rq' ? 'on' : ''}" onclick="PTAB='rq';panelDraw()">So'rovlar${rq.length ? ` <span class="rqn">${rq.length}</span>` : ''}</button></div>` : ''}
+    ${PTAB === 'rq' ? `<div id="pnlist"></div>` : `
     ${A ? `<button class="btn alt" style="margin-bottom:8px" onclick="botView()">🤖 Telegram bot</button>` : ''}
     <button class="btn" onclick="userForm('${PTAB === 'te' ? 'teacher' : 'student'}')">➕ Yangi ${PTAB === 'te' ? 'ustoz' : 'o\'quvchi'} qo'shish</button>
     <div class="pnsearch"><input id="pq" placeholder="🔍 Ism, login yoki telefon" value="${esc(PQ)}" oninput="PQ=this.value;panelList()"></div>
     ${A && PTAB === 'st' && te.length ? `<div class="chips pnf">${[['*', 'Hammasi'], ['', 'Admin (o\'zim)'], ...te.map(t => [t.login, t.name])]
       .map(([v, l]) => `<button class="chip ${PF === v ? 'on' : ''}" onclick="PF='${esc(v)}';panelDraw()">${esc(l)}</button>`).join('')}</div>` : ''}
-    <div id="pnlist"></div>`;
+    <div id="pnlist"></div>`}`;
   panelList();
 }
 function panelMatch(u) {
@@ -1891,6 +1936,18 @@ function panelMatch(u) {
 }
 function panelList() {
   const box = $('#pnlist'); if (!box) return;
+  if (PTAB === 'rq') {
+    const list = PL.requests || [];
+    box.innerHTML = list.length ? `<div class="card pnl">${list.map(r => `<div class="pnr rqr">
+      <div class="pnav">🙋</div>
+      <div class="grow"><b>${esc(r.name)}</b>
+        <small>📞 <a href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ''))}">${esc(r.phone)}</a> · ✈️ ${r.username ? `<a href="#" onclick="event.preventDefault();openTG('https://t.me/${esc(r.username)}')">@${esc(r.username)}</a>` : esc(r.tg)}</small>
+        <small>${fmtWhen(r.at)}</small>
+        <div class="rqbtns"><button class="chip ok" onclick="rqForm('${r.uid}')">✅ Tasdiqlash</button>
+          <button class="chip bad" onclick="rqReject('${r.uid}')">❌ Rad etish</button></div></div></div>`).join('')}</div>`
+      : `<div class="card empty">Yangi so'rov yo'q.<br><small style="color:var(--muted)">O'quvchilar botda «🔑 Login-parol olish» tugmasini bosib so'rov yuboradi. Yangi so'rov kelsa, bot sizga Telegram'da xabar beradi.</small></div>`;
+    return;
+  }
   if (PTAB === 'te') {
     const list = (PL.teachers || []).filter(panelMatch);
     box.innerHTML = list.length ? `<div class="card pnl">${list.map(t => `<button class="pnr" onclick="teacherView('${t.login}')">
@@ -2049,6 +2106,36 @@ function toLogin(name) {
   return s.slice(0, 20);
 }
 const DAYS_OPTS = [[0, 'Muddatsiz'], [30, '1 oy'], [60, '2 oy'], [90, '3 oy'], [180, '6 oy'], [365, '1 yil']];
+function rqForm(uid) {
+  const r = (PL.requests || []).find(x => String(x.uid) === String(uid)); if (!r) return;
+  const sug = toLogin(r.name).split('.').slice(0, 2).join('.') || 'oquvchi';
+  pmOpen('✅ So\'rovni tasdiqlash', `
+    <form onsubmit="event.preventDefault();rqApprove('${r.uid}')">
+      <label class="fld"><span>Ism-familiya</span><input id="r_name" required value="${esc(r.name)}"></label>
+      <div class="pinfo card" style="box-shadow:none;margin-bottom:12px">${infoRow('Telefon', esc(r.phone))}${infoRow('Telegram', esc(r.username ? '@' + r.username : r.tg))}</div>
+      <label class="fld"><span>Login</span><input id="r_login" required autocapitalize="none" spellcheck="false" autocomplete="off" value="${esc(sug)}"></label>
+      <label class="fld"><span>Nechta qurilmada ishlasin</span><select id="r_maxdev"><option value="1">1 ta qurilma</option><option value="2">2 ta qurilma</option></select></label>
+      <label class="fld"><span>Foydalanish muddati</span><select id="r_days">${DAYS_OPTS.map(([v, l]) => `<option value="${v}" ${v === 30 ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <div style="color:var(--muted);font-size:12.5px;margin:-2px 2px 12px">Parol avtomatik yaratiladi. Login va parol o'quvchiga botda o'zi yuboriladi.</div>
+      <button class="btn" id="pmbtn" type="submit">✅ Tasdiqlash va yuborish</button>
+    </form>`);
+}
+async function rqApprove(uid) {
+  const v = id => ($('#' + id) || {}).value || '';
+  pmErr(''); pmBusy(true);
+  let r; try { r = await api('manage', {action: 'approve', uid, name: v('r_name').trim(), login: v('r_login').trim().toLowerCase(), days: v('r_days'), maxDevices: +v('r_maxdev') || 1}); }
+  catch (e) { pmBusy(false); if (e.message !== 'auth') pmErr(e.message); return; }
+  await panelLoad().catch(() => {});
+  if (view === 'panel') panelDraw();
+  credShow(r.name, r.login, r.password, r.sent ? 'Tasdiqlandi — botda yuborildi' : 'Tasdiqlandi (botga yuborilmadi — o\'zingiz yuboring)');
+}
+function rqReject(uid) {
+  ask('So\'rov rad etilsinmi? O\'quvchiga botda xabar boradi.', async ok => {
+    if (!ok) return;
+    try { await api('manage', {action: 'reject', uid}); } catch (e) { if (e.message !== 'auth') alert(e.message); return; }
+    await panelLoad().catch(() => {}); if (view === 'panel') panelDraw();
+  });
+}
 function userForm(role) {
   const A = ME.role === 'admin', st = role === 'student';
   pmOpen(st ? '➕ Yangi o\'quvchi' : '➕ Yangi ustoz', `
@@ -2653,14 +2740,14 @@ function finish() {
         <div><b>${dur}</b><span>vaqt</span></div></div>
     </div>
     <div class="after">
-      ${S.mode === 'err'
+      ${GUEST ? guestCta(S.idx.length) : S.mode === 'err'
         ? (left ? `<button class="btn alt" onclick="start(0,0,'err')">🔁 Qolgan xatolarni ishlash (${left})</button>` : '<div class="rsub" style="text-align:center;margin:10px 0">🎉 Barcha xatolar tuzatildi!</div>')
         : S.mode === 'all' ? `<button class="btn alt" onclick="allq()">📋 Barcha testlar</button>`
         : S.mode === 'saved' ? `<button class="btn alt" onclick="start(0,0,'saved')">🔁 Qaytadan</button><button class="btn alt" onclick="savedView()">⭐ Saqlangan savollar</button>`
         : S.mode === 'topic' ? `<button class="btn alt" onclick="start(0,0,'topic',0,${S.tk},${S.sj})">🔁 Qaytadan</button><button class="btn alt" onclick="topic(${S.tk})">📚 Bo'limlar ro'yxati</button>`
         : `<button class="btn alt" onclick="${S.ticket ? 'start(' + S.ticket + ')' : 'start(0,' + n + ')'}">🔁 Qaytadan</button>`}
       ${S.ticket ? '<button class="btn alt" onclick="tickets()">🎫 Biletlar ro\'yxati</button>' : ''}
-      <button class="btn alt" onclick="home()">🏠 Bosh sahifa</button>
+      ${GUEST ? '' : '<button class="btn alt" onclick="home()">🏠 Bosh sahifa</button>'}
       <button class="btn" onclick="shareResult()">📤 Natijani rasm qilib ulashish</button>
     </div>
     ${items.length ? '<div class="sec">Barcha savollar · ' + items.length + ' ta</div>' + tabs + '<div class="rvs">' + review + '</div>' : ''}`;
@@ -2672,7 +2759,7 @@ function sendResult() {
   catch (e) { alert('Natijani yuborish uchun ilovani botdagi «📱 Ilovada test yechish» tugmasi orqali oching.'); }
 }
 
-function back() { const t = S && S.ticket, m = S && S.mode, k = S && S.tk, mix = S && !S.ticket && !S.mode && S.idx.length !== 20; S = null; t ? tickets() : m === 'all' ? allq() : m === 'topic' ? topic(k) : m === 'saved' ? savedView() : mix ? mixView() : home(); }
+function back() { if (GUEST) { S = null; authScreen('login'); return; } const t = S && S.ticket, m = S && S.mode, k = S && S.tk, mix = S && !S.ticket && !S.mode && S.idx.length !== 20; S = null; t ? tickets() : m === 'all' ? allq() : m === 'topic' ? topic(k) : m === 'saved' ? savedView() : mix ? mixView() : home(); }
 document.addEventListener('keydown', e => {
   if (sgOpen) { if (e.key === 'Escape') signClose(); else if (e.key === 'ArrowRight') signOpen(sgOpen[0], sgOpen[1] + 1); else if (e.key === 'ArrowLeft') signOpen(sgOpen[0], sgOpen[1] - 1); return; }
   if (e.key === 'Escape' && (zoomClose() || shareClose() || pmClose2())) return;
