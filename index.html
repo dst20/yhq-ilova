@@ -179,6 +179,12 @@ button{font:inherit;color:inherit}
 .rqn{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--bad);color:#fff;font-size:12px;line-height:20px;margin-left:4px}
 .rqr{cursor:default}.rqr a{color:var(--acc,#3b82f6)}.rqbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rqbtns .chip{margin:0;white-space:nowrap;padding:6px 10px}
 .chip.ok{color:var(--ok);border-color:var(--ok)}
+.iconbtn.redo{width:auto;padding:0 12px;font-size:14px;font-weight:700;white-space:nowrap;gap:4px}
+@media (max-width:520px){.iconbtn.redo span{display:none}.iconbtn.redo{padding:0;width:40px}}
+.curcard{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-top:12px;border:1px solid var(--acc,#3b82f6)}
+.curcard .grow b{display:block;font-size:15px}.curcard .grow small{color:var(--muted);font-size:12.5px}
+.curcard .btn{width:auto;margin:0;padding:10px 14px;white-space:nowrap}.curcard .iconbtn{flex:none}
+@media (max-width:520px){.curcard{flex-wrap:wrap}.curcard .grow{flex:1 1 60%}.curcard .btn{flex:1}}
 .gcta>small{display:block;color:var(--muted);font-size:12.5px;margin-top:8px;text-align:center}
 .tabs{display:flex;background:var(--card2);border-radius:14px;padding:4px;margin-bottom:14px}
 .tabs button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font-weight:700;color:var(--muted);cursor:pointer}
@@ -624,7 +630,7 @@ const ls = {
 /* ---------- login / server bilan sinxronlash ---------- */
 const USE_LOGIN = true;    // login-parol bilan kirish (api/ papkasidagi server qismi bilan ishlaydi)
 const CONTACT = 'https://t.me/dostoncheek_20';           // ustoz bilan bog'lanish havolasi
-const SYNC_KEYS = ['yhq_tickets', 'yhq_mistakes', 'yhq_saved', 'yhq_topic_best', 'yhq_best', 'yhq_qstat', 'yhq_history', 'yhq_days'];
+const SYNC_KEYS = ['yhq_cur', 'yhq_tickets', 'yhq_mistakes', 'yhq_saved', 'yhq_topic_best', 'yhq_best', 'yhq_qstat', 'yhq_history', 'yhq_days'];
 let ME = null, pushT = null, VIEW = null;
 function devId() {
   let d = ls.get('yhq_dev', null);
@@ -1129,6 +1135,7 @@ function home() {
     </div>
     ${INSTALL_EVT && !tg ? `<button class="mi wide" style="margin-top:12px;width:100%" onclick="installApp()"><div class="ic c1">💻</div>
       <div><b>Ilovani o'rnatish</b><small>Kompyuter yoki telefonga alohida ilova qilib o'rnating</small></div><span class="arr">›</span></button>` : ''}
+    ${curCard()}
     ${hasNew ? `<div class="newnote">🆕 <span>Yangi savollar qo'shildi — <b>YANGI</b> belgili biletlarni ko'ring</span></div>` : ''}
     ${ME && ME.role !== 'student' ? `<button class="mi wide statcard" style="margin-top:14px" onclick="panel()"><div class="ic c2">👥</div>
       <div class="grow"><b>Boshqaruv paneli</b><small>${ME.role === 'admin' ? 'Ustozlar, o\'quvchilar va ularning natijalari' : 'O\'quvchilarim: login berish va natijalar'}</small></div><span class="arr">›</span></button>` : ''}
@@ -1572,7 +1579,78 @@ function tick() {
   if (left <= 0) { S.timeout = true; finish(); }
 }
 
+/* ---------- tugallanmagan testni saqlash (yangilanish yoki sahifa yopilsa ham yo'qolmasin) ---------- */
+function saveCur() {
+  try {
+    if (!S || S.result || GUEST || VIEW) return;
+    const T = S.tk != null ? TOPICS[S.tk] : null;
+    ls.set('yhq_cur', {v: 1, at: Date.now(), idx: S.idx, pos: S.pos, ans: S.ans,
+      perm: S.opts.map((os, k) => { const q = Q[S.idx[k]]; return os.map(o => q.options.indexOf(o.t)); }),
+      end: S.end, t0: S.t0, mode: S.mode || null, exam: !!S.exam, ticket: S.ticket || 0, failed: !!S.failed,
+      ttl: S.ttl || null, tid: T ? T.id : null, sid: T && T.sections[S.sj] ? T.sections[S.sj].id : null});
+  } catch (e) {}
+}
+function clearCur() { try { if (!GUEST && !VIEW && ls.get('yhq_cur', null)) ls.set('yhq_cur', null); } catch (e) {} }
+function curInfo() {
+  const c = ls.get('yhq_cur', null);
+  if (!c || !c.idx || !c.idx.length || c.idx.some(i => !Q[i])) return null;
+  if (c.end && c.end < Date.now()) return null;                 // imtihon vaqti tugagan
+  if (Date.now() - (c.at || 0) > 30 * 864e5) return null;       // 30 kundan eski
+  const done = c.ans.filter(a => a != null).length;
+  if (!done) return null;
+  const name = c.mode === 'topic' ? (c.ttl || 'Mavzu testi') : c.mode === 'all' ? 'Barcha testlar' : c.mode === 'saved' ? 'Saqlangan savollar'
+    : c.mode === 'err' ? 'Xatolar ustida ishlash' : c.ticket ? c.ticket + '-bilet' : c.exam ? 'Imtihon' : c.idx.length + ' talik test';
+  return {c, done, name};
+}
+function resumeCur() {
+  const info = curInfo(); if (!info) { home(); return; }
+  const c = info.c;
+  try {
+    const opts = c.perm.map((p, k) => { const q = Q[c.idx[k]];
+      if (p.length !== q.options.length || p.some(j => j < 0)) throw new Error('changed');
+      return p.map(j => ({t: q.options[j], ok: j === q.correct})); });
+    S = {ticket: c.ticket || 0, idx: c.idx, pos: Math.min(c.pos || 0, c.idx.length - 1), ans: c.ans, opts, end: c.end, t0: c.t0,
+      mode: c.mode || undefined, exam: c.exam, failed: c.failed, sel: null};
+    if (c.mode === 'topic') {
+      const tk = TOPICS.findIndex(t => t.id === c.tid), sj = tk >= 0 ? TOPICS[tk].sections.findIndex(x => x.id === c.sid) : -1;
+      if (tk >= 0 && sj >= 0) { S.tk = tk; S.sj = sj; S.ttl = TOPICS[tk].sections[sj].title; }
+      else { S.mode = 'saved_topic'; S.ttl = c.ttl; }   // mavzu o'zgargan bo'lsa ham savollar saqlanadi
+    }
+  } catch (e) { clearCur(); toast('Savollar yangilangani uchun bu testni davom ettirib bo\'lmadi'); home(); return; }
+  view = 'quiz';
+  if (tg) tg.BackButton.show();
+  clearInterval(timerId);
+  if (S.end) timerId = setInterval(tick, 1000);
+  render();
+}
+function curCard() {
+  const info = curInfo(); if (!info) return '';
+  const total = info.c.idx.length;
+  return `<div class="card curcard"><div class="ic c3">⏸️</div>
+    <div class="grow"><b>Tugallanmagan test: ${esc(info.name)}</b><small>${info.done} / ${total} ta savolga javob berilgan${info.c.end ? ' · vaqt davom etmoqda' : ''}</small></div>
+    <button class="btn" onclick="resumeCur()">▶️ Davom ettirish</button>
+    <button class="iconbtn" title="O'chirish" onclick="ask('Tugallanmagan test o\'chirilsinmi?', ok => { if (ok) { ls.set('yhq_cur', null); home(); } })">✕</button></div>`;
+}
+
+// testni boshidan qayta ishlash: o'sha savollar, javoblar tozalanadi, variantlar yangidan aralashtiriladi
+function askRedo() {
+  ask('Test boshidan qayta boshlansinmi? Hozirgi javoblar o\'chadi.', ok => { if (ok) redoTest(); });
+}
+function redoTest() {
+  if (!S) return;
+  const keepOrder = S.ticket || S.mode === 'all' || (S.mode === 'topic' && TOPICS[S.tk] && TOPICS[S.tk].home);
+  if (!keepOrder) S.idx = shuffle(S.idx.slice());
+  S.opts = S.idx.map(i => { const q = Q[i], o = q.options.map((t, k) => ({t, ok: k === q.correct})); return q.shuffle === false ? o : shuffle(o); });
+  S.ans = S.idx.map(() => null); S.pos = 0; S.sel = null; S.failed = false; S.warned = false; S.timeout = false; S.nf = 'all';
+  S.t0 = Date.now(); if (S.end) S.end = Date.now() + 25 * 60 * 1000;
+  clearInterval(timerId);
+  if (S.end) timerId = setInterval(tick, 1000);
+  render(); window.scrollTo(0, 0);
+  toast('🔄 Test boshidan boshlandi');
+}
+
 function render() {
+  saveCur();
   const i = S.idx[S.pos], q = Q[i], a = S.ans[S.pos], opts = S.opts[S.pos];
   const total = S.idx.length;
   const answered = S.ans.filter(x => x != null).length;
@@ -1587,12 +1665,13 @@ function render() {
     if (a != null) { if (o.ok) cls = 'ok'; else if (k === a) cls = 'bad'; }
     else if (S.exam && S.sel === k) cls = 'sel';
     return `<button class="opt ${cls}" ${a != null ? 'disabled' : ''} onclick="pick(${k})"><b>${LETTERS[k]}</b><div>${kwMark(esc(o.t))}</div></button>`; }).join('');
-  const title = S.mode === 'saved' ? '⭐ Saqlanganlar' : S.mode === 'topic' ? esc(S.ttl) : S.mode === 'all' ? '📋 Barcha testlar' : S.mode === 'err' ? '❗ Xatolar' : S.ticket ? `${S.ticket}-bilet` : (total === 20 ? 'Imtihon' : `${total} talik test`);
+  const title = S.mode === 'saved' ? '⭐ Saqlanganlar' : (S.mode === 'topic' || S.mode === 'saved_topic') ? esc(S.ttl) : S.mode === 'all' ? '📋 Barcha testlar' : S.mode === 'err' ? '❗ Xatolar' : S.ticket ? `${S.ticket}-bilet` : (total === 20 ? 'Imtihon' : `${total} talik test`);
   $('#app').innerHTML = `
     <div class="top"><button class="iconbtn" onclick="askQuit()">✕</button>
       <div class="grow ttl">${title}<small>Savol ${S.pos + 1} / ${total} · javob berildi: ${answered}</small></div>
       ${S.ticket && tkVideo(S.ticket) ? `<button class="iconbtn" onclick="tkLearn(${S.ticket},true)" title="Biletni o'rganish (video)">🎬</button>` : ''}
       ${S.ticket ? `<button class="iconbtn star ${MUS.on() ? 'on' : ''}" onclick="toggleMusic(this)" title="Bilet musiqasi">${MUS.on() ? '🎵' : '🔇'}</button>` : ''}
+      ${answered ? `<button class="iconbtn redo" onclick="askRedo()" title="Testni qayta ishlash">🔄<span> Qayta ishlash</span></button>` : ''}
       <button class="iconbtn star ${saved.has(q) ? 'on' : ''}" onclick="toggleSave(${i},this)" title="Saqlash">${saved.has(q) ? '★' : '☆'}</button>
       ${S.end ? '<div class="pill" id="timer">⏱</div>' : ''}</div>
     ${(() => { const c = liveStat(); return `<button class="pill stbtn" onclick="S.stat=!S.stat;render()" title="Natija: to'g'ri / xato / belgilanmagan">📊 <span class="o">✓${c.ok}</span> <span class="x">✗${c.bad}</span> <span class="n">○${c.none}</span></button>`
@@ -2705,9 +2784,10 @@ function finish() {
     b[key] = Math.max(b[key] || 0, pct); tbest.set(b); }
   if (!S.ticket && !S.mode) ls.set('yhq_best', Math.max(ls.get('yhq_best', 0), pct));
   S.result = { s: score, n, t: S.ticket || null };
+  clearCur();
   if (n > 0 && S.ans.some(a => a != null)) hist.add({
     d: Date.now(), k: S.exam ? 'exam' : S.ticket ? 'ticket' : (S.mode || 'mix'),
-    t: S.mode === 'topic' ? S.ttl : S.mode === 'saved' ? 'Saqlangan savollar' : S.mode === 'all' ? 'Barcha testlar' : S.mode === 'err' ? 'Xatolar' : S.ticket ? S.ticket + '-bilet' : (n === 20 ? 'Imtihon' : n + ' talik aralash'),
+    t: (S.mode === 'topic' || S.mode === 'saved_topic') ? S.ttl : S.mode === 'saved' ? 'Saqlangan savollar' : S.mode === 'all' ? 'Barcha testlar' : S.mode === 'err' ? 'Xatolar' : S.ticket ? S.ticket + '-bilet' : (n === 20 ? 'Imtihon' : n + ' talik aralash'),
     s: score, n, p: pct, ok: S.exam ? (score >= PASS && !S.failed) : pct >= 90, f: !!S.failed,
     sec: Math.round((Date.now() - S.t0) / 1000) });
   const isExam = n === SIZE && !S.mode, passed = isExam && score >= PASS && !S.failed;
@@ -2733,7 +2813,7 @@ function finish() {
     + `<button onclick="rvFilter('ok',this)">✓ To'g'ri<b>${cnt.ok}</b></button>`
     + `<button onclick="rvFilter('bad',this)">✗ Xato<b>${cnt.bad}</b></button>`
     + (cnt.none ? `<button onclick="rvFilter('none',this)">○ Belgilanmagan<b>${cnt.none}</b></button>` : '') + '</div>';
-  const title = S.mode === 'saved' ? 'Saqlangan savollar' : S.mode === 'topic' ? esc(S.ttl) : S.mode === 'all' ? 'Barcha testlar' : S.mode === 'err' ? 'Xatolar' : S.ticket ? S.ticket + '-bilet' : (n === 20 ? 'Imtihon' : n + ' talik test');
+  const title = S.mode === 'saved' ? 'Saqlangan savollar' : (S.mode === 'topic' || S.mode === 'saved_topic') ? esc(S.ttl) : S.mode === 'all' ? 'Barcha testlar' : S.mode === 'err' ? 'Xatolar' : S.ticket ? S.ticket + '-bilet' : (n === 20 ? 'Imtihon' : n + ' talik test');
   const left = mist.indices().length;
   LAST_SHARE = { title: S.mode === 'topic' ? S.ttl : title, s: score, n, pct, sec: secs, wrong: wrongN + skipped,
     ok: isExam ? passed : pct >= 90, color: isExam ? (passed ? '#22c55e' : '#ef4444') : (pct >= 90 ? '#22c55e' : pct >= 70 ? '#f59e0b' : '#ef4444'),
@@ -2758,6 +2838,7 @@ function finish() {
         : S.mode === 'all' ? `<button class="btn alt" onclick="allq()">📋 Barcha testlar</button>`
         : S.mode === 'saved' ? `<button class="btn alt" onclick="start(0,0,'saved')">🔁 Qaytadan</button><button class="btn alt" onclick="savedView()">⭐ Saqlangan savollar</button>`
         : S.mode === 'topic' ? `<button class="btn alt" onclick="start(0,0,'topic',0,${S.tk},${S.sj})">🔁 Qaytadan</button><button class="btn alt" onclick="topic(${S.tk})">📚 Bo'limlar ro'yxati</button>`
+        : S.mode === 'saved_topic' ? `<button class="btn alt" onclick="topics()">📚 Mavzulashtirilgan testlar</button>`
         : `<button class="btn alt" onclick="${S.ticket ? 'start(' + S.ticket + ')' : 'start(0,' + n + ')'}">🔁 Qaytadan</button>`}
       ${S.ticket ? '<button class="btn alt" onclick="tickets()">🎫 Biletlar ro\'yxati</button>' : ''}
       ${GUEST ? '' : '<button class="btn alt" onclick="home()">🏠 Bosh sahifa</button>'}
