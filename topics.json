@@ -8,19 +8,13 @@
    "desc": "Qoidalar va qonun haqida · Atamalar: yo'l va uning qismlari · Atamalar: transport vositalari va toifalari · Atamalar: harakat, manyovr va to'xtash · Atamalar: harakat qatnashchilari va boshqalar",
    "sections": [
     {
-     "id": "qoidalar_haqida",
-     "title": "Qoidalar va qonun haqida",
+     "id": "umumiy",
+     "title": "Umumiy qoidalar va atamalar",
      "q": [
       1160,
       1251,
       1252,
-      1256
-     ]
-    },
-    {
-     "id": "atama_yol",
-     "title": "Atamalar: yo'l va uning qismlari",
-     "q": [
+      1256,
       551,
       561,
       807,
@@ -40,25 +34,13 @@
       970,
       997,
       1108,
-      1270
-     ]
-    },
-    {
-     "id": "atama_tv",
-     "title": "Atamalar: transport vositalari va toifalari",
-     "q": [
+      1270,
       501,
       521,
       863,
       987,
       992,
-      1223
-     ]
-    },
-    {
-     "id": "atama_harakat",
-     "title": "Atamalar: harakat, manyovr va to'xtash",
-     "q": [
+      1223,
       531,
       581,
       752,
@@ -71,13 +53,7 @@
       1128,
       1129,
       1161,
-      1204
-     ]
-    },
-    {
-     "id": "atama_boshqa",
-     "title": "Atamalar: harakat qatnashchilari va boshqalar",
-     "q": [
+      1204,
       221,
       601,
       805,
