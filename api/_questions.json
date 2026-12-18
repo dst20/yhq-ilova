@@ -7005,10 +7005,10 @@
   "q": "Yuk avtomobili haydovchisi rasmda ko‘rsatilgan holatda maxsus tovush ishorasini eshitib yoki yalt-yalt etuvchi chiroq-mayoqchani ko‘rib nima qilishi kerak?",
   "image": "images/b34_667.jpg",
   "options": [
-   "Qatnov qismidagi o‘z bo‘lagi bo‘ylab harakatni davom ettirishi",
-   "Yo‘l berishi, zarur bo‘lsa yo‘lning o‘ng tomoniga olib to‘xtashi shart"
+   "Haydovchi maxsus tovushli ishoralarini yoqqan holda yaqinlashib kelayotgan transport vositalariga yo‘l berishlari, zarur bo‘lgan hollarda ularning to‘siqsiz o‘tib ketishlari uchun o‘zlarini yo‘lning o‘ng tomoniga olib to‘xtashlari shart",
+   "Qatnov qismidagi o‘z bo‘lagi bo‘ylab harakatni davom ettirish"
   ],
-  "correct": 1
+  "correct": 0
  },
  {
   "q": "Qatnov qismiga bevosita tutashgan trotuar chetida unga to‘la yoki qisman chiqish bilan to‘xtab turishga ruxsat etiladimi?",
@@ -11246,7 +11246,7 @@
  },
  {
   "q": "Qaysi rasmda piyodalar qatnov qismida qoidani buzmay harakatlanmoqda?",
-  "image": "images/b53_1051.jpg",
+  "image": "images/b53_1051b.jpg",
   "options": [
    "Chapdagi rasmda",
    "O‘ngdagi rasmda",
