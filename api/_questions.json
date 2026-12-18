@@ -8668,7 +8668,7 @@
  },
  {
   "q": "Qaysi rasmda ajratuvchi mintaqasi bor bo‘lgan yo‘l ko‘rsatilgan?",
-  "image": "images/b41_820.jpg",
+  "image": "images/b41_820b.jpg",
   "options": [
    "Chap tarafdagisida",
    "Har ikkisida",
@@ -8841,7 +8841,7 @@
   "q": "Yo‘l harakati xavfsizligini ta’minlash - bu ...",
   "options": [
    "Yo‘llarda harakatni boshqarish bo‘yicha huquqiy, tashkiliy-texnik tadbirlar va boshqaruv harakatlari",
-   "YTH sabablarining oldini olishga va ularning og‘ir oqibatlarini kamaytirishga qaratilgan faoliyat"
+   "Yo‘l-transport hodisalari sabablarining oldini olishga va ularning og‘ir oqibatlarini kamaytirishga qaratilgan faoliyat"
   ],
   "correct": 1,
   "new": true
