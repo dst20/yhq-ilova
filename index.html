@@ -1133,7 +1133,7 @@ function home() {
       <div class="prog"><i style="width:${pct}%"></i></div>
       <div class="plabel"><span>Biletlar bo'yicha natija</span><span>${pct}% · ${tried} ta urinilgan</span></div>
     </div>
-    ${INSTALL_EVT && !tg ? `<button class="mi wide" style="margin-top:12px;width:100%" onclick="installApp()"><div class="ic c1">💻</div>
+    ${!tg && !isApp() ? `<button class="mi wide" style="margin-top:12px;width:100%" onclick="installApp()"><div class="ic c1">💻</div>
       <div><b>Ilovani o'rnatish</b><small>Kompyuter yoki telefonga alohida ilova qilib o'rnating</small></div><span class="arr">›</span></button>` : ''}
     ${curCard()}
     ${hasNew ? `<div class="newnote">🆕 <span>Yangi savollar qo'shildi — <b>YANGI</b> belgili biletlarni ko'ring</span></div>` : ''}
@@ -2891,7 +2891,17 @@ boot();
 let INSTALL_EVT = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALL_EVT = e; if (view === 'home') home(); });
 window.addEventListener('appinstalled', () => { INSTALL_EVT = null; toast('✅ Ilova o\'rnatildi'); if (view === 'home') home(); });
-function installApp() { if (!INSTALL_EVT) return; INSTALL_EVT.prompt(); INSTALL_EVT.userChoice.finally(() => { INSTALL_EVT = null; if (view === 'home') home(); }); }
+function isApp() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+function installHelp() {
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/i.test(ua), and = /Android/i.test(ua), edge = /Edg\//.test(ua);
+  const steps = ios ? ['Safari brauzerida oching', 'Pastdagi <b>Ulashish</b> ⬆️ tugmasini bosing', '<b>«На экран Домой»</b> (Add to Home Screen) ni tanlang', '<b>Добавить</b> ni bosing']
+    : and ? ['Chrome brauzerida oching', 'Yuqori o\'ngdagi <b>⋮</b> ni bosing', '<b>«Установить приложение»</b> yoki <b>«Добавить на главный экран»</b> ni tanlang', '<b>Установить</b> ni bosing']
+    : edge ? ['Yuqori o\'ngdagi <b>…</b> ni bosing', '<b>«Приложения» → «Установить этот сайт как приложение»</b> ni tanlang', '<b>Установить</b> ni bosing']
+    : ['Yuqori o\'ngdagi <b>⋮</b> ni bosing', '<b>«Сохранить и поделиться»</b> (Cast, save and share) ni tanlang', '<b>«Установить страницу как приложение…»</b> ni bosing', '<b>Установить</b> ni bosing'];
+  pmOpen('💻 Ilovani o\'rnatish', `<ol style="margin:6px 0 4px 20px;line-height:1.9">${steps.map(x => '<li>' + x + '</li>').join('')}</ol>
+    <small style="opacity:.7">O'rnatilgandan keyin ilova ish stoli yoki telefon ekranida alohida belgi bilan chiqadi.</small>`);
+}
+function installApp() { if (!INSTALL_EVT) { installHelp(); return; } INSTALL_EVT.prompt(); INSTALL_EVT.userChoice.finally(() => { INSTALL_EVT = null; if (view === 'home') home(); }); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
