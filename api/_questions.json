@@ -14213,5 +14213,51 @@
   ],
   "correct": 0,
   "new": true
+ },
+ {
+  "q": "Qaysi yo‘nalishda harakatlanishga ruxsat beriladi?",
+  "image": "images/b65_1299m.jpg",
+  "options": [
+   "B va C",
+   "Barcha yo‘nalishlarda",
+   "A va B",
+   "B"
+  ],
+  "correct": 3,
+  "new": true,
+  "shuffle": false
+ },
+ {
+  "q": "Chorrahani birinchi bo‘lib qaysi transport vositasi kesib o‘tadi?",
+  "image": "images/b65_1300l.jpg",
+  "options": [
+   "Yengil avtomobil",
+   "Yuk avtomobili",
+   "Barcha transport vositalari bir vaqtda",
+   "Yuk avtomobili va avtobus bir vaqtda"
+  ],
+  "correct": 3,
+  "new": true
+ },
+ {
+  "q": "Qaysi rasmda piyodalar yo‘lni kesib o‘tishi to‘g‘ri ko‘rsatilgan?",
+  "image": "images/b65_1301l.jpg",
+  "options": [
+   "1-rasmda",
+   "2-rasmda",
+   "Har ikki rasmda"
+  ],
+  "correct": 2,
+  "new": true
+ },
+ {
+  "q": "L toifadagi transport vositalari shina protektori naqshi necha mm bo‘lishi kerak?",
+  "options": [
+   "0,8 mm",
+   "0,6 mm",
+   "0,4 mm"
+  ],
+  "correct": 0,
+  "new": true
  }
 ]
