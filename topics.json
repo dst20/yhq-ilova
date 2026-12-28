@@ -312,30 +312,16 @@
    "desc": "Harakatni boshlash, ishoralar va qayta tizilish · Burilish · Qayrilib olish · Orqaga harakatlanish · Boshqa savollar (manyovr) · Harakatlanish tasmalari · Tasmalardan foydalanish (yuk avtomobillari, tramvay yo'li) · Oraliq masofa va qarama-qarshi harakat · Boshqa savollar (joylashuv)",
    "sections": [
     {
-     "id": "boshlash",
-     "title": "Harakatni boshlash, ishoralar va qayta tizilish",
+     "id": "manevr_rasmli",
+     "title": "Rasmli savollar",
      "q": [
-      8,
-      158,
       446,
       486,
       687,
-      849,
       901,
-      1035
-     ]
-    },
-    {
-     "id": "burilish",
-     "title": "Burilish",
-     "q": [
-      37,
+      1035,
       45,
-      48,
-      68,
-      409,
       426,
-      458,
       729,
       951,
       1074,
@@ -347,22 +333,9 @@
       1178,
       1179,
       1215,
-      1239
-     ]
-    },
-    {
-     "id": "qayrilish",
-     "title": "Qayrilib olish",
-     "q": [
-      157,
-      177,
-      187,
+      1239,
       416,
-      477,
-      517,
       613,
-      636,
-      688,
       722,
       948,
       952,
@@ -374,31 +347,13 @@
       1171,
       1221,
       1242,
-      1277
-     ]
-    },
-    {
-     "id": "orqaga",
-     "title": "Orqaga harakatlanish",
-     "q": [
-      17,
-      783,
+      1277,
       878,
-      942,
-      1271
-     ]
-    },
-    {
-     "id": "manevr_boshqa",
-     "title": "Boshqa savollar (manyovr)",
-     "q": [
+      1271,
       178,
       236,
-      364,
       388,
-      438,
       456,
-      698,
       1050,
       1059,
       1060,
@@ -415,75 +370,78 @@
       466,
       1133,
       848,
-      1209
-     ]
-    },
-    {
-     "id": "tasmalar",
-     "title": "Harakatlanish tasmalari",
-     "q": [
-      327,
-      357,
-      407,
-      447,
-      538,
-      701,
+      1209,
       705,
       747,
-      958,
-      994,
       1124,
       1181,
-      1213
-     ]
-    },
-    {
-     "id": "tasmadan_foydalanish",
-     "title": "Tasmalardan foydalanish (yuk avtomobillari, tramvay yo'li)",
-     "q": [
-      107,
-      337,
-      338,
-      347,
-      478,
+      1213,
       537,
-      567,
-      1003,
-      1238
-     ]
-    },
-    {
-     "id": "oraliq",
-     "title": "Oraliq masofa va qarama-qarshi harakat",
-     "q": [
       256,
       724,
-      781,
       827,
-      855,
-      945,
-      1127,
-      1162,
-      1236
-     ]
-    },
-    {
-     "id": "joylashuv_boshqa",
-     "title": "Boshqa savollar (joylashuv)",
-     "q": [
-      18,
       82,
       103,
       228,
       316,
       493,
       497,
-      518,
-      628,
       1075,
       1163,
-      1231,
       1244
+     ]
+    },
+    {
+     "id": "manevr_rasmsiz",
+     "title": "Rasmsiz savollar",
+     "q": [
+      8,
+      158,
+      849,
+      37,
+      48,
+      68,
+      409,
+      458,
+      157,
+      177,
+      187,
+      477,
+      517,
+      636,
+      688,
+      17,
+      783,
+      942,
+      364,
+      438,
+      698,
+      327,
+      357,
+      407,
+      447,
+      538,
+      701,
+      958,
+      994,
+      107,
+      337,
+      338,
+      347,
+      478,
+      567,
+      1003,
+      1238,
+      781,
+      855,
+      945,
+      1127,
+      1162,
+      1236,
+      18,
+      518,
+      628,
+      1231
      ]
     }
    ]
