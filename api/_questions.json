@@ -14125,5 +14125,103 @@
   "correct": 0,
   "shuffle": false,
   "new": true
+ },
+ {
+  "q": "Haydovchi yo‘lovchilarga qanday ogohlantirish berishi shart?",
+  "options": [
+   "Avtomobil salonidan tana qismlarini (qo‘ldan tashqari) chiqarish taqiqlanganligi haqida",
+   "Orqa oynalarni ochmaslik haqida",
+   "Haydovchi bilan gaplashmaslik haqida"
+  ],
+  "correct": 0,
+  "new": true
+ },
+ {
+  "q": "Quyidagi qaysi hollarda YPX xodimi haydovchi yoki yo‘lovchilardan transport vositasi kabinasidan chiqishini talab qilishga haqli?",
+  "options": [
+   "Ko‘rsatilgan barcha hollarda",
+   "Haydovchi transport vositasini mast holda boshqarayotgan deb hisoblashga yetarli asoslar mavjud bo‘lganda",
+   "Transport vositasidagi texnik nosozlikni va yuk tashish qoidasi buzilganligini bartaraf etish maqsadida",
+   "Transport vositasiga tegishli hujjatlar yoki unda olib ketilayotgan yuk hujjatlari mavjudligini tekshirish zarurati yuzaga kelganda"
+  ],
+  "correct": 0,
+  "new": true
+ },
+ {
+  "q": "Qaysi avtomobil haydovchisi qoidalarni buzmayapti?",
+  "image": "images/b65_1293.jpg",
+  "options": [
+   "Ikkalasi ham buzmayapti",
+   "Oq avtomobil",
+   "Ko‘k avtomobil"
+  ],
+  "correct": 2,
+  "new": true
+ },
+ {
+  "q": "Ushbu holatda oq avtomobil chorrahaga kirishi mumkinmi?",
+  "image": "images/b65_1294.jpg",
+  "options": [
+   "Mumkin emas",
+   "Mumkin, chunki u asosiy yo‘lda",
+   "Mumkin, chunki u to‘g‘riga harakatlanmoqda"
+  ],
+  "correct": 0,
+  "new": true
+ },
+ {
+  "q": "Ushbu chorrahada transport vositalarining o‘tish tartibi qanday?",
+  "image": "images/b65_1295.jpg",
+  "options": [
+   "Oq, qizil, ko‘k avtomobillar va velosipedchi",
+   "Oq, ko‘k, velosipedchi va qizil avtomobil",
+   "Oq, qizil, velosipedchi va ko‘k avtomobil"
+  ],
+  "correct": 2,
+  "new": true
+ },
+ {
+  "q": "Tartibga soluvchining ushbu ishorasida qaysi yo‘l harakati qatnashchilariga harakatlanishga ruxsat etiladi?",
+  "image": "images/b65_1296.jpg",
+  "options": [
+   "Faqat yashil avtomobilga",
+   "Yashil avtomobil, 2-piyodaga",
+   "Yashil avtomobil, 1- va 2-piyodaga",
+   "Sariq avtomobil, 1-piyodaga"
+  ],
+  "correct": 1,
+  "new": true
+ },
+ {
+  "q": "Ushbu holatda qaysi transport vositasi haydovchisi yo‘l berishi kerak?",
+  "image": "images/b65_1297.jpg",
+  "options": [
+   "Sariq avtomobil",
+   "Qizil avtomobil"
+  ],
+  "correct": 1,
+  "new": true
+ },
+ {
+  "q": "Qaysi transport vositasi haydovchisi chorrahani ikkinchi bo‘lib kesib o‘tadi?",
+  "image": "images/b65_1298.jpg",
+  "options": [
+   "Ko‘k avtomobil",
+   "Sariq avtomobil",
+   "Oq avtomobil"
+  ],
+  "correct": 0,
+  "new": true
+ },
+ {
+  "q": "Ushbu rasmlardan qaysilarida tartibga solingan chorraha ko‘rsatilgan?",
+  "image": "images/b65_1299.jpg",
+  "options": [
+   "1, 2",
+   "1, 3",
+   "2, 3"
+  ],
+  "correct": 1,
+  "new": true
  }
 ]
