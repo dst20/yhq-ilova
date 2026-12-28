@@ -63,10 +63,16 @@
   "batch_delay_seconds": 4,
   "daily_rating_time": "20:30",
   "weekly_rating_weekday": 6,
+  "private_daily": {
+    "enabled": true,
+    "time": "19:30",
+    "count": 1
+  },
   "shuffle_options": true,
   "random_order": true,
   "catch_up_minutes": 30,
   "private_members_only": true,
+  "login_requires_group": true,
   "group_links": [
     "https://t.me/avtotesttayyorlov"
   ],
