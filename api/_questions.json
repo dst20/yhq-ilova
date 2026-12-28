@@ -14149,7 +14149,7 @@
  },
  {
   "q": "Qaysi avtomobil haydovchisi qoidalarni buzmayapti?",
-  "image": "images/b65_1293.jpg",
+  "image": "images/b65_1293l.jpg",
   "options": [
    "Ikkalasi ham buzmayapti",
    "Oq avtomobil",
@@ -14160,7 +14160,7 @@
  },
  {
   "q": "Ushbu holatda oq avtomobil chorrahaga kirishi mumkinmi?",
-  "image": "images/b65_1294.jpg",
+  "image": "images/b65_1294l.jpg",
   "options": [
    "Mumkin emas",
    "Mumkin, chunki u asosiy yo‘lda",
@@ -14171,7 +14171,7 @@
  },
  {
   "q": "Ushbu chorrahada transport vositalarining o‘tish tartibi qanday?",
-  "image": "images/b65_1295.jpg",
+  "image": "images/b65_1295l.jpg",
   "options": [
    "Oq, qizil, ko‘k avtomobillar va velosipedchi",
    "Oq, ko‘k, velosipedchi va qizil avtomobil",
@@ -14182,7 +14182,7 @@
  },
  {
   "q": "Tartibga soluvchining ushbu ishorasida qaysi yo‘l harakati qatnashchilariga harakatlanishga ruxsat etiladi?",
-  "image": "images/b65_1296.jpg",
+  "image": "images/b65_1296l.jpg",
   "options": [
    "Faqat yashil avtomobilga",
    "Yashil avtomobil, 2-piyodaga",
@@ -14194,7 +14194,7 @@
  },
  {
   "q": "Ushbu holatda qaysi transport vositasi haydovchisi yo‘l berishi kerak?",
-  "image": "images/b65_1297.jpg",
+  "image": "images/b65_1297l.jpg",
   "options": [
    "Sariq avtomobil",
    "Qizil avtomobil"
@@ -14204,7 +14204,7 @@
  },
  {
   "q": "Qaysi transport vositasi haydovchisi chorrahani ikkinchi bo‘lib kesib o‘tadi?",
-  "image": "images/b65_1298.jpg",
+  "image": "images/b65_1298l.jpg",
   "options": [
    "Ko‘k avtomobil",
    "Sariq avtomobil",
@@ -14215,7 +14215,7 @@
  },
  {
   "q": "Ushbu rasmlardan qaysilarida tartibga solingan chorraha ko‘rsatilgan?",
-  "image": "images/b65_1299.jpg",
+  "image": "images/b65_1299l.jpg",
   "options": [
    "1, 2",
    "1, 3",
