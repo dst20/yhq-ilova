@@ -1350,8 +1350,7 @@
    "Taqiqlanadi"
   ],
   "correct": 1,
-  "shuffle": false,
-  "explain": "Yengil avtomobil qatnov qismida ikkinchi qator bo‘lib to‘xtab turibdi — bu taqiqlanadi."
+  "shuffle": false
  },
  {
   "q": "Yuk tashish taqiqlanadi, agar:",
@@ -7282,7 +7281,7 @@
   "correct": 1
  },
  {
-  "q": "Chorrahani ikkinchi bo‘lib kim kesib o‘tadi?",
+  "q": "Chorrahani birinchi bo‘lib kim kesib o‘tadi?",
   "image": "images/b35_694.jpg",
   "options": [
    "Yashil avtomobil",
