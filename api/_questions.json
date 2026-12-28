@@ -513,11 +513,12 @@
   "q": "Tartibga soluvchining mazkur ishorasi quyidagini bildiradi:",
   "image": "images/u15.jpg",
   "options": [
-   "Ko‘k, yashil — ruxsat; qizil, sariq, oq — taqiqlanadi",
-   "Ko‘k, qizil, yashil — ruxsat; sariq, oq — taqiqlanadi"
+   "Ko‘k, yashil avtomobillarga harakatlanishga ruxsat etiladi. Qizil, sariq, oq avtomobillarga taqiqlanadi",
+   "Ko‘k, qizil, yashil avtomobillarga harakatlanishga ruxsat etiladi. Sariq, oq avtomobillarga taqiqlanadi"
   ],
   "correct": 1,
-  "explain": "Tartibga soluvchining ishorasiga ko‘ra ko‘k, qizil va yashil avtomobillarga harakatlanish ruxsat, sariq va oqqa taqiqlanadi."
+  "explain": "Tartibga soluvchining ishorasiga ko‘ra ko‘k, qizil va yashil avtomobillarga harakatlanish ruxsat, sariq va oqqa taqiqlanadi.",
+  "shuffle": false
  },
  {
   "q": "Aholi punktlaridan tashqarida yengil avtomobillarning qanday eng katta tezlik bilan harakatlanishiga ruxsat etiladi?",
