@@ -587,6 +587,26 @@ button{font:inherit;color:inherit}
 @media (min-width:600px){.pm{align-items:center}}
 .pmh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.pmh b{font-size:17px}
 .fld select{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:13px;padding:12px 12px;font:inherit;outline:none}
+/* bellashuv: reyting va duel */
+.arow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.arow:last-child{border-bottom:0}
+.arow .rk{width:34px;text-align:center;font-weight:800;font-size:16px;flex:none}
+.arow .nm{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arow .sc{font-weight:800;font-size:16px}
+.arow .sc small{font-weight:600;opacity:.6;font-size:12px;margin-left:3px}
+.arow.me{background:color-mix(in srgb,var(--accent,#3b82f6) 14%,transparent)}
+.alist{padding:0;overflow:hidden}
+.anick{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.anick .grow small{display:block;opacity:.7}
+.dcode{font-size:38px;font-weight:900;letter-spacing:8px;text-align:center;margin:6px 0 2px}
+.dbox{text-align:center;padding:18px}
+.dbox .btn{margin-top:10px}
+.dinp{display:flex;gap:8px;margin-top:4px}
+.dinp input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:4px;font-weight:800;font-size:18px;text-align:center}
+.dcard{display:block;width:100%;text-align:left;cursor:pointer;margin-bottom:10px;font:inherit;color:inherit}
+.dcard .dh{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.dcard .dh span{font-weight:700;font-size:13px;opacity:.7}
+.dcard .dp{font-size:14px;margin-top:6px;opacity:.9;line-height:1.6}
 </style>
 </head>
 <body>
@@ -1140,6 +1160,8 @@ function home() {
     ${ME && ME.role !== 'student' ? `<button class="mi wide statcard" style="margin-top:14px" onclick="panel()"><div class="ic c2">👥</div>
       <div class="grow"><b>Boshqaruv paneli</b><small>${ME.role === 'admin' ? 'Ustozlar, o\'quvchilar va ularning natijalari' : 'O\'quvchilarim: login berish va natijalar'}</small></div><span class="arr">›</span></button>` : ''}
     <div class="duo">${duoErr()}${duoSaved()}${statsCard()}</div>
+    ${ME ? `<button class="mi wide full" style="margin-top:12px" onclick="arena()"><div class="ic c4">🏆</div>
+      <div class="grow"><b>Bellashuv</b><small>Reyting · do'stlar bilan duel ⚔️</small></div><span class="arr">›</span></button>` : ''}
     <div class="sec">Test turlari</div>
     <div class="menu">
       <button class="mi" onclick="allq()"><div class="ic c5">📋</div>
@@ -1165,6 +1187,7 @@ function home() {
 
     </div>`;
   window.scrollTo(0, 0);
+  setTimeout(duelParam, 0);
 }
 
 /* ---------- aralash savollar (50 / 100 / 200) ---------- */
@@ -1551,6 +1574,7 @@ function start(ticket, count, mode, from, tk, sj) {
   else if (mode === 'saved') { idx = saved.indices(); if (!idx.length) { savedView(); return; } }
   else if (mode === 'topic') idx = TOPICS[tk].home ? secQs(TOPICS[tk].sections[sj]) : shuffle(secQs(TOPICS[tk].sections[sj]));   // kalit so'zlarda tartib doim bir xil
   else if (mode === 'err') { idx = mist.indices(); if (!idx.length) { home(); return; } }
+  else if (mode === 'duel') idx = DUEL.q.filter(i => i < Q.length);
   else if (ticket) idx = Array.from({length: SIZE}, (_, k) => (ticket - 1) * SIZE + k).filter(i => i < Q.length);
   else idx = shuffle(Q.map((_, i) => i)).slice(0, count);
   S = { ticket, idx, pos: 0, ans: idx.map(() => null), opts: idx.map(i => {
@@ -1560,6 +1584,7 @@ function start(ticket, count, mode, from, tk, sj) {
         exam: !mode && !ticket && count === 20, sel: null };
   if (mode === 'topic') { S.tk = tk; S.sj = sj; S.ttl = TOPICS[tk].sections[sj].title; }
   if (mode === 'all' && from) S.pos = from;
+  if (mode === 'duel') { S.ttl = DUEL.code; S.end = Date.now() + 25 * 60 * 1000; }
   view = 'quiz';
   if (tg) tg.BackButton.show();
   clearInterval(timerId);
@@ -1598,7 +1623,7 @@ function curInfo() {
   if (Date.now() - (c.at || 0) > 30 * 864e5) return null;       // 30 kundan eski
   const done = c.ans.filter(a => a != null).length;
   if (!done) return null;
-  const name = c.mode === 'topic' ? (c.ttl || 'Mavzu testi') : c.mode === 'all' ? 'Barcha testlar' : c.mode === 'saved' ? 'Saqlangan savollar'
+  const name = c.mode === 'duel' ? '⚔️ Duel ' + (c.ttl || '') : c.mode === 'topic' ? (c.ttl || 'Mavzu testi') : c.mode === 'all' ? 'Barcha testlar' : c.mode === 'saved' ? 'Saqlangan savollar'
     : c.mode === 'err' ? 'Xatolar ustida ishlash' : c.ticket ? c.ticket + '-bilet' : c.exam ? 'Imtihon' : c.idx.length + ' talik test';
   return {c, done, name};
 }
@@ -1616,6 +1641,7 @@ function resumeCur() {
       if (tk >= 0 && sj >= 0) { S.tk = tk; S.sj = sj; S.ttl = TOPICS[tk].sections[sj].title; }
       else { S.mode = 'saved_topic'; S.ttl = c.ttl; }   // mavzu o'zgargan bo'lsa ham savollar saqlanadi
     }
+    if (c.mode === 'duel') S.ttl = c.ttl;
   } catch (e) { clearCur(); toast('Savollar yangilangani uchun bu testni davom ettirib bo\'lmadi'); home(); return; }
   view = 'quiz';
   if (tg) tg.BackButton.show();
@@ -1665,13 +1691,13 @@ function render() {
     if (a != null) { if (o.ok) cls = 'ok'; else if (k === a) cls = 'bad'; }
     else if (S.exam && S.sel === k) cls = 'sel';
     return `<button class="opt ${cls}" ${a != null ? 'disabled' : ''} onclick="pick(${k})"><b>${LETTERS[k]}</b><div>${kwMark(esc(o.t))}</div></button>`; }).join('');
-  const title = S.mode === 'saved' ? '⭐ Saqlanganlar' : (S.mode === 'topic' || S.mode === 'saved_topic') ? esc(S.ttl) : S.mode === 'all' ? '📋 Barcha testlar' : S.mode === 'err' ? '❗ Xatolar' : S.ticket ? `${S.ticket}-bilet` : (total === 20 ? 'Imtihon' : `${total} talik test`);
+  const title = S.mode === 'duel' ? '⚔️ Duel ' + esc(S.ttl) : S.mode === 'saved' ? '⭐ Saqlanganlar' : (S.mode === 'topic' || S.mode === 'saved_topic') ? esc(S.ttl) : S.mode === 'all' ? '📋 Barcha testlar' : S.mode === 'err' ? '❗ Xatolar' : S.ticket ? `${S.ticket}-bilet` : (total === 20 ? 'Imtihon' : `${total} talik test`);
   $('#app').innerHTML = `
     <div class="top"><button class="iconbtn" onclick="askQuit()">✕</button>
       <div class="grow ttl">${title}<small>Savol ${S.pos + 1} / ${total} · javob berildi: ${answered}</small></div>
       ${S.ticket && tkVideo(S.ticket) ? `<button class="iconbtn" onclick="tkLearn(${S.ticket},true)" title="Biletni o'rganish (video)">🎬</button>` : ''}
       ${S.ticket ? `<button class="iconbtn star ${MUS.on() ? 'on' : ''}" onclick="toggleMusic(this)" title="Bilet musiqasi">${MUS.on() ? '🎵' : '🔇'}</button>` : ''}
-      ${answered ? `<button class="iconbtn redo" onclick="askRedo()" title="Testni qayta ishlash">🔄<span> Qayta ishlash</span></button>` : ''}
+      ${answered && S.mode !== 'duel' ? `<button class="iconbtn redo" onclick="askRedo()" title="Testni qayta ishlash">🔄<span> Qayta ishlash</span></button>` : ''}
       <button class="iconbtn star ${saved.has(q) ? 'on' : ''}" onclick="toggleSave(${i},this)" title="Saqlash">${saved.has(q) ? '★' : '☆'}</button>
       ${S.end ? '<div class="pill" id="timer">⏱</div>' : ''}</div>
     ${(() => { const c = liveStat(); return `<button class="pill stbtn" onclick="S.stat=!S.stat;render()" title="Natija: to'g'ri / xato / belgilanmagan">📊 <span class="o">✓${c.ok}</span> <span class="x">✗${c.bad}</span> <span class="n">○${c.none}</span></button>`
@@ -2785,6 +2811,8 @@ function finish() {
   if (!S.ticket && !S.mode) ls.set('yhq_best', Math.max(ls.get('yhq_best', 0), pct));
   S.result = { s: score, n, t: S.ticket || null };
   clearCur();
+  if (!GUEST && !VIEW && ME && S.ans.some(a => a != null)) arenaReport(score, n, S.ticket || 0);
+  if (S.mode === 'duel' && !GUEST) { duelFinish(S.ttl, score, Math.round((Date.now() - S.t0) / 1000)); return; }
   if (n > 0 && S.ans.some(a => a != null)) hist.add({
     d: Date.now(), k: S.exam ? 'exam' : S.ticket ? 'ticket' : (S.mode || 'mix'),
     t: (S.mode === 'topic' || S.mode === 'saved_topic') ? S.ttl : S.mode === 'saved' ? 'Saqlangan savollar' : S.mode === 'all' ? 'Barcha testlar' : S.mode === 'err' ? 'Xatolar' : S.ticket ? S.ticket + '-bilet' : (n === 20 ? 'Imtihon' : n + ' talik aralash'),
@@ -2848,12 +2876,143 @@ function finish() {
   if (tg) tg.BackButton.show();
   window.scrollTo(0, 0);
 }
+/* ---------- bellashuv: reyting va duel ---------- */
+let DUEL = null, ARENA = {tab: 'rating', period: 'week'};
+const fmtSec = t => t == null ? '' : `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+const medal = r => r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : r;
+function arenaReport(ok, n, ticket) { api('arena', {action: 'result', ok, n, ticket}).catch(() => {}); }
+function arenaTop(sub) {
+  return `<div class="top"><button class="iconbtn" onclick="home()">←</button>
+    <div class="grow ttl">🏆 Bellashuv<small>${sub}</small></div>
+    <button class="iconbtn" id="themebtn" onclick="cycleTheme()">${themeIcon()}</button></div>
+    <div class="rvtabs"><button class="${ARENA.tab === 'rating' ? 'on' : ''}" onclick="arena('rating')">🏆 Reyting</button>
+      <button class="${ARENA.tab === 'duel' ? 'on' : ''}" onclick="arena('duel')">⚔️ Duel</button></div>`;
+}
+function arena(tab) {
+  clearInterval(timerId); S = null; view = 'arena';
+  if (tg) tg.BackButton.show();
+  if (tab) ARENA.tab = tab;
+  return ARENA.tab === 'duel' ? duelHome() : arenaRating();
+}
+async function arenaRating(period) {
+  if (period) ARENA.period = period;
+  const P = [['week', 'Bu hafta'], ['all', 'Umumiy'], ['tickets', 'Biletlar']];
+  $('#app').innerHTML = arenaTop("Kim ko'proq to'g'ri javob bergan") + '<div class="loading">Yuklanmoqda…</div>';
+  let d;
+  try { d = await api('arena', {action: 'board', period: ARENA.period}); }
+  catch (e) { if (e.message !== 'auth') $('#app').innerHTML = arenaTop('') + `<div class="loading">${esc(e.message)}</div>`; return; }
+  if (view !== 'arena' || ARENA.tab !== 'rating') return;
+  ARENA.nick = d.nick;
+  const unit = ARENA.period === 'tickets' ? 'bilet' : 'ball';
+  const rows = d.rows.map(r => `<div class="arow ${r.me ? 'me' : ''}"><div class="rk">${medal(r.r)}</div>
+      <div class="nm">${esc(r.nick)}${r.me ? ' (siz)' : ''}</div><div class="sc">${r.s}<small>${unit}</small></div></div>`).join('');
+  const meOut = d.me.ranked && !d.rows.some(r => r.me);
+  $('#app').innerHTML = arenaTop(ARENA.period === 'week' ? 'Haftalik reyting · har dushanba yangilanadi' : ARENA.period === 'all' ? 'Umumiy reyting' : "O'tilgan biletlar soni (18+ ball)") + `
+    <div class="anick card" style="padding:12px 14px"><div class="ic c4" style="flex:none">😎</div>
+      <div class="grow"><b>${esc(d.nick)}</b><small>Reytingdagi ismingiz</small></div>
+      <button class="btn alt" style="width:auto;margin:0;padding:8px 14px" onclick="nickEdit()">✏️ O'zgartirish</button></div>
+    <div class="rvtabs">${P.map(([k, t]) => `<button class="${ARENA.period === k ? 'on' : ''}" onclick="arenaRating('${k}')">${t}</button>`).join('')}</div>
+    ${d.rows.length ? `<div class="card alist">${rows}</div>` : `<div class="loading">Hali hech kim yo'q. Birinchi bo'ling! 🚀</div>`}
+    ${meOut ? `<div class="card alist" style="margin-top:10px"><div class="arow me"><div class="rk">${d.me.rank || '—'}</div>
+      <div class="nm">${esc(d.nick)} (siz)</div><div class="sc">${d.me.s}<small>${unit}</small></div></div></div>` : ''}
+    ${!d.me.ranked ? `<div class="rsub" style="text-align:center;margin-top:10px">Admin natijalari reytingga qo'shilmaydi</div>` : ''}
+    <div class="rsub" style="text-align:center;margin:14px 0 6px;font-size:13px;opacity:.75">Har bir to'g'ri javob — 1 ball. Biletlar, imtihon, mavzu testlari va duellar hisoblanadi.</div>`;
+  window.scrollTo(0, 0);
+}
+function nickEdit() {
+  pmOpen('✏️ Reytingdagi ismingiz', `<input id="nk" maxlength="20" value="${esc(ARENA.nick || '')}" placeholder="Masalan: Vali 🚗" style="width:100%">
+    <small style="display:block;opacity:.7;margin:6px 0 10px">2–20 ta belgi. Boshqa o'quvchilar shu ismni ko'radi.</small>
+    <button class="btn" onclick="nickSave()">Saqlash</button>`);
+}
+async function nickSave() {
+  const v = ($('#nk').value || '').trim();
+  try { const r = await api('arena', {action: 'nick', nick: v}); ARENA.nick = r.nick; pmClose(); toast('✅ Saqlandi'); arenaRating(); }
+  catch (e) { pmErr(e.message); }
+}
+function duelPeople(d) {
+  return d.res.map(r => `${r.done ? medal(r.place) : '⏳'} ${esc(r.nick)}${r.me ? ' (siz)' : ''}${r.done ? ` — <b>${r.s}/${d.size}</b> · ${fmtSec(r.t)}` : ' — ishlamoqda'}`).join('<br>');
+}
+async function duelHome() {
+  $('#app').innerHTML = arenaTop("Do'stingiz bilan kim kuchli?") + '<div class="loading">Yuklanmoqda…</div>';
+  let L;
+  try { L = (await api('arena', {action: 'duel_list'})).list; }
+  catch (e) { if (e.message !== 'auth') $('#app').innerHTML = arenaTop('') + `<div class="loading">${esc(e.message)}</div>`; return; }
+  if (view !== 'arena' || ARENA.tab !== 'duel') return;
+  const cards = L.map(d => {
+    const me = d.res.find(r => r.me), done = d.res.filter(r => r.done).length;
+    const st = !me || !me.done ? '▶️ Siz hali ishlamadingiz' : done < 2 ? "⏳ Raqib kutilmoqda" : me.place === 1 ? '🏆 Siz oldindasiz' : `${me.place}-o'rin`;
+    return `<button class="card dcard" onclick="duelOpen('${d.code}')"><div class="dh">⚔️ ${d.code}<span>${st}</span></div>
+      <div class="dp">${duelPeople(d)}</div></button>`; }).join('');
+  $('#app').innerHTML = arenaTop("Do'stingiz bilan kim kuchli?") + `
+    <div class="card dbox"><b style="font-size:17px">⚔️ Yangi duel</b>
+      <div class="rsub" style="margin-top:4px">20 ta savol · 25 daqiqa. Kim ko'p to'g'ri topsa (teng bo'lsa — tezroq) yutadi.</div>
+      <button class="btn" onclick="duelNew()">➕ Duel yaratish</button></div>
+    <div class="card dbox"><b style="font-size:17px">🔑 Kod bilan qo'shilish</b>
+      <div class="dinp"><input id="dcode" maxlength="5" placeholder="KOD" onkeydown="if(event.key==='Enter')duelJoin()">
+      <button class="btn" style="width:auto;margin:0;padding:0 20px" onclick="duelJoin()">Kirish</button></div></div>
+    ${L.length ? '<div class="sec">Duellarim</div>' + cards : ''}`;
+  window.scrollTo(0, 0);
+}
+async function duelNew() {
+  try { const d = await api('arena', {action: 'duel_new'}); duelShow(d); } catch (e) { if (e.message !== 'auth') toast(e.message); }
+}
+function duelJoin() {
+  const c = ($('#dcode').value || '').trim().toUpperCase();
+  if (c.length !== 5) { toast('Kod 5 ta belgidan iborat'); return; }
+  duelOpen(c);
+}
+async function duelOpen(code) {
+  try { const d = await api('arena', {action: 'duel_get', code}); duelShow(d); } catch (e) { if (e.message !== 'auth') toast(e.message); }
+}
+const duelLink = c => location.origin + '/?duel=' + c;
+function duelShare(code) {
+  const text = `⚔️ Sizni YHQ testida duelga chaqiraman! 20 ta savol, kim ko'p to'g'ri topadi?\nKod: ${code}`;
+  const url = 'https://t.me/share/url?url=' + encodeURIComponent(duelLink(code)) + '&text=' + encodeURIComponent(text);
+  if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+}
+function duelCopy(code) {
+  const t = duelLink(code);
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('📋 Havola nusxalandi'), () => toast(t));
+}
+function duelShow(d) {
+  DUEL = d; view = 'arena'; ARENA.tab = 'duel';
+  if (tg) tg.BackButton.show();
+  $('#app').innerHTML = `<div class="top"><button class="iconbtn" onclick="arena('duel')">←</button>
+      <div class="grow ttl">⚔️ Duel<small>${esc(d.by)} chaqirgan · ${d.size} ta savol</small></div>
+      <button class="iconbtn" onclick="duelOpen('${d.code}')" title="Yangilash">🔄</button></div>
+    <div class="card dbox"><div class="rsub">Duel kodi</div><div class="dcode">${d.code}</div>
+      <div class="rsub">Kodni yoki havolani do'stingizga yuboring</div>
+      <button class="btn alt" onclick="duelShare('${d.code}')">📤 Telegramda yuborish</button>
+      <button class="btn alt" onclick="duelCopy('${d.code}')">📋 Havolani nusxalash</button>
+      ${d.done ? '' : `<button class="btn" onclick="duelStart()">▶️ Boshlash · 25 daqiqa</button>`}</div>
+    <div class="sec">Ishtirokchilar · ${d.res.length}</div>
+    <div class="card" style="padding:14px;line-height:1.9">${duelPeople(d)}</div>
+    <div class="rsub" style="text-align:center;margin:12px 0;font-size:13px;opacity:.75">Duel 7 kun ochiq turadi. Raqib tugatganda Telegram orqali xabar keladi.</div>`;
+  window.scrollTo(0, 0);
+}
+function duelStart() { if (!DUEL || DUEL.done) return; start(0, 0, 'duel'); }
+async function duelFinish(code, s, t) {
+  $('#app').innerHTML = '<div class="loading">Natija yuborilmoqda…</div>';
+  try { const d = await api('arena', {action: 'duel_done', code, s, t}); const me = d.res.find(r => r.me);
+    toast(me && me.place === 1 && d.res.filter(r => r.done).length > 1 ? '🏆 Siz oldindasiz!' : `✅ Natijangiz: ${s}/${d.size}`);
+    S = null; duelShow(d); }
+  catch (e) { $('#app').innerHTML = `<div class="loading">${esc(e.message)}<br><br><button class="btn alt" style="max-width:220px;margin:0 auto" onclick="duelFinish('${code}',${s},${t})">🔄 Qayta yuborish</button></div>`; }
+}
+let DUEL_PARAM_DONE = false;
+function duelParam() {
+  if (DUEL_PARAM_DONE || GUEST || !ME) return;
+  const c = new URLSearchParams(location.search).get('duel') || sessionStorage.getItem('yhq_duel');
+  DUEL_PARAM_DONE = true; sessionStorage.removeItem('yhq_duel');
+  if (c && /^[A-Za-z0-9]{5}$/.test(c)) { history.replaceState(null, '', location.pathname); duelOpen(c.toUpperCase()); }
+}
+try { const c0 = new URLSearchParams(location.search).get('duel'); if (c0) sessionStorage.setItem('yhq_duel', c0); } catch (e) {}
+
 function sendResult() {
   try { tg.sendData(JSON.stringify(S.result)); }
   catch (e) { alert('Natijani yuborish uchun ilovani botdagi «📱 Ilovada test yechish» tugmasi orqali oching.'); }
 }
 
-function back() { if (GUEST) { S = null; authScreen('login'); return; } const t = S && S.ticket, m = S && S.mode, k = S && S.tk, mix = S && !S.ticket && !S.mode && S.idx.length !== 20; S = null; t ? tickets() : m === 'all' ? allq() : m === 'topic' ? topic(k) : m === 'saved' ? savedView() : mix ? mixView() : home(); }
+function back() { if (GUEST) { S = null; authScreen('login'); return; } if (S && S.mode === 'duel') { S = null; arena('duel'); return; } const t = S && S.ticket, m = S && S.mode, k = S && S.tk, mix = S && !S.ticket && !S.mode && S.idx.length !== 20; S = null; t ? tickets() : m === 'all' ? allq() : m === 'topic' ? topic(k) : m === 'saved' ? savedView() : mix ? mixView() : home(); }
 document.addEventListener('keydown', e => {
   if (sgOpen) { if (e.key === 'Escape') signClose(); else if (e.key === 'ArrowRight') signOpen(sgOpen[0], sgOpen[1] + 1); else if (e.key === 'ArrowLeft') signOpen(sgOpen[0], sgOpen[1] - 1); return; }
   if (e.key === 'Escape' && (zoomClose() || shareClose() || pmClose2())) return;
