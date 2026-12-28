@@ -7281,14 +7281,15 @@
   "correct": 1
  },
  {
-  "q": "Chorrahani birinchi bo‘lib kim kesib o‘tadi?",
-  "image": "images/b35_694.jpg",
+  "q": "Ushbu rasmlardan qaysilarida tartibga solingan chorraha ko‘rsatilgan?",
+  "image": "images/b65_1299l.jpg",
   "options": [
-   "Yashil avtomobil",
-   "Qizil avtomobil",
-   "Ko‘k avtomobil"
+   "1, 2",
+   "1, 3",
+   "2, 3"
   ],
-  "correct": 1
+  "correct": 1,
+  "new": true
  },
  {
   "q": "Qaysi transport vositasining haydovchisi yo‘l berishi kerak?",
@@ -14211,17 +14212,6 @@
    "Oq avtomobil"
   ],
   "correct": 0,
-  "new": true
- },
- {
-  "q": "Ushbu rasmlardan qaysilarida tartibga solingan chorraha ko‘rsatilgan?",
-  "image": "images/b65_1299l.jpg",
-  "options": [
-   "1, 2",
-   "1, 3",
-   "2, 3"
-  ],
-  "correct": 1,
   "new": true
  }
 ]
