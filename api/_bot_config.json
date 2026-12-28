@@ -63,6 +63,7 @@
   "batch_delay_seconds": 4,
   "daily_rating_time": "20:30",
   "weekly_rating_weekday": 6,
+  "winner_choice": true,
   "private_daily": {
     "enabled": true,
     "time": "19:30",
