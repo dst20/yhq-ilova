@@ -659,7 +659,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const ls = {
   get(k, d) { if (VIEW && SYNC_KEYS.includes(k)) return VIEW[k] != null ? VIEW[k] : d;
     try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v, quiet) { if (VIEW && SYNC_KEYS.includes(k)) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (!quiet && SYNC_KEYS.includes(k)) schedulePush(); },
+  set(k, v, quiet) { if (VIEW && SYNC_KEYS.includes(k)) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (!quiet && SYNC_KEYS.includes(k)) { try { localStorage.setItem('yhq_dirty', String(Date.now())); } catch (e) {} schedulePush(); } },
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 /* ---------- login / server bilan sinxronlash ---------- */
@@ -673,11 +673,12 @@ function devId() {
   return d;
 }
 async function api(path, data) {
-  const tok = ls.get('yhq_token', null);
+  const tok = ls.get('yhq_token', null), body = data ? JSON.stringify(data) : undefined;
+  // keepalive faqat kichik ma'lumotda: brauzer 64 KB dan kattasini umuman yubormaydi
   const r = await fetch('/api/' + path, {
     method: data ? 'POST' : 'GET', cache: 'no-store',
     headers: Object.assign({'Content-Type': 'application/json'}, tok ? {Authorization: 'Bearer ' + tok} : {}),
-    body: data ? JSON.stringify(data) : undefined, keepalive: !!(data && path === 'progress') });
+    body, keepalive: !!(data && path === 'progress' && body.length < 60000) });
   let j = {}; try { j = await r.json(); } catch (e) {}
   if (r.status === 401 && path !== 'login') { kickOut(j.error || 'Qaytadan kiring'); throw new Error('auth'); }
   if (!r.ok) { const e = new Error(j.error || 'Server xatosi'); e.code = j.code; throw e; }
@@ -685,7 +686,16 @@ async function api(path, data) {
 }
 function progressData() { const o = {}; SYNC_KEYS.forEach(k => { const v = ls.get(k, null); if (v != null) o[k] = v; }); return o; }
 function schedulePush() { if (!ME) return; clearTimeout(pushT); pushT = setTimeout(pushNow, 1500); }
-function pushNow() { if (!ME) return; clearTimeout(pushT); pushT = null; api('progress', {data: progressData(), sum: progressSum()}).catch(() => {}); }
+let pushFail = 0;
+function pushNow() {
+  if (!ME) return; clearTimeout(pushT); pushT = null;
+  const t0 = Date.now();
+  api('progress', {data: progressData(), sum: progressSum()})
+    .then(() => { pushFail = 0; try { if (+(localStorage.getItem('yhq_dirty') || 0) <= t0) localStorage.removeItem('yhq_dirty'); } catch (e) {} })
+    .catch(e => { if (e && e.message === 'auth') return;          // yetib bormasa — biroz kutib qayta yuboradi
+      pushFail++; if (pushFail <= 6 && !pushT) pushT = setTimeout(pushNow, Math.min(60000, 5000 * pushFail)); });
+}
+window.addEventListener('online', () => { if (ME) pushNow(); });
 // ustoz ro'yxatida ko'rinadigan qisqa xulosa
 function progressSum() {
   try {
@@ -695,7 +705,26 @@ function progressSum() {
   } catch (e) { return {}; }
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && pushT) pushNow(); });
-function clearLocal() { SYNC_KEYS.forEach(k => ls.del(k)); }
+function clearLocal() { SYNC_KEYS.forEach(k => ls.del(k)); ls.del('yhq_dirty'); ls.del('yhq_owner'); }
+// serverdagi va shu qurilmadagi (hali yuborilmagan) natijalarni birlashtirish — hech narsa yo'qolmasin
+function mergeProgress(S0, L0) {
+  const o = Object.assign({}, S0), obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  const maxMap = (a, b) => { const r = Object.assign({}, obj(a)); for (const [k, v] of Object.entries(obj(b))) r[k] = Math.max(+r[k] || 0, +v || 0); return r; };
+  for (const k of SYNC_KEYS) {
+    const s = S0[k], l = L0[k];
+    if (l == null) continue;
+    if (s == null) { o[k] = l; continue; }
+    if (k === 'yhq_tickets' || k === 'yhq_topic_best') o[k] = maxMap(s, l);
+    else if (k === 'yhq_best') o[k] = Math.max(+s || 0, +l || 0);
+    else if (k === 'yhq_history') { const m = new Map(); [...(Array.isArray(s) ? s : []), ...(Array.isArray(l) ? l : [])].forEach(h => h && m.set(h.d + '|' + h.t, h));
+      o[k] = [...m.values()].sort((a, b) => b.d - a.d).slice(0, 300); }
+    else if (k === 'yhq_days') o[k] = [...new Set([...(Array.isArray(s) ? s : []), ...(Array.isArray(l) ? l : [])])].sort().slice(-400);
+    else if (k === 'yhq_qstat' || k === 'yhq_curs') { const r = Object.assign({}, obj(s)), f = k === 'yhq_qstat' ? 'l' : 'at';
+      for (const [q, v] of Object.entries(obj(l))) if (!r[q] || (v && (v[f] || 0) >= (r[q][f] || 0))) r[q] = v; o[k] = r; }
+    else o[k] = l;                                     // xatolar, saqlanganlar — shu qurilmadagi oxirgi holat
+  }
+  return o;
+}
 function kickOut(msg) { ME = null; PL = null; ls.del('yhq_token'); clearLocal(); clearInterval(timerId); S = null; authScreen('login', msg); }
 function logout() {
   const go = ok => { if (!ok) return; if (pushT) pushNow(); ME = null; PL = null; pmClose(); ls.del('yhq_token'); clearLocal(); authScreen('login'); };
@@ -841,7 +870,14 @@ async function boot() {
     fetch('refs.json', {cache: 'no-cache'}).then(r => r.json()).then(x => { REFS = x || {}; }).catch(() => {});
     Q = d; TOPICS = (t && t.topics) || []; LESSONS = (l && l.sections) || [];
     ME = me.user;
-    if (me.progress) { SYNC_KEYS.forEach(k => { if (me.progress[k] != null) ls.set(k, me.progress[k], true); else ls.del(k); }); }
+    // shu qurilmada serverga yetib bormagan natijalar bo'lsa — o'chirib yubormasdan birlashtiramiz
+    // yangi versiya birinchi marta ochilganda (yhq_owner hali yo'q) ham — avval yetib bormay qolgan natijalarni qutqarish uchun
+    const owner = ls.get('yhq_owner', null);
+    const dirty = (owner ? owner === ME.login && !!localStorage.getItem('yhq_dirty') : Object.keys(progressData()).length > 0);
+    const P = me.progress && dirty ? mergeProgress(me.progress, progressData()) : me.progress;
+    if (P) { SYNC_KEYS.forEach(k => { if (P[k] != null) ls.set(k, P[k], true); else ls.del(k); }); }
+    ls.set('yhq_owner', ME.login);
+    if (dirty) pushNow();
     if (ME.role === 'student' && !SHIFTS[ME.shift]) shiftScreen(); else home();
     if (me.progress || Object.keys(progressData()).length) schedulePush();   // ustoz ro'yxatidagi xulosa yangilanib tursin
   } catch (e) {
