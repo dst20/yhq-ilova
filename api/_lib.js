@@ -99,6 +99,7 @@ function send(res, code, obj) {
 }
 const cleanLogin = s => String(s || '').trim().toLowerCase();
 const LOGIN_RE = /^[a-z0-9_.]{3,24}$/;
+const SHIFTS = ['10-12', '14-16', '17-19', '19-21'];   // o'quvchi guruhi (dars vaqti): kunduzgi 10-12, 14-16; kechki 17-19, 19-21
 
 // Foydalanuvchi kira oladimi? Muammo bo'lsa {code, error}, bo'lmasa null.
 function userProblem(u, now = Date.now()) {
@@ -130,7 +131,7 @@ function devList(u) {
 }
 const maxDev = u => Math.max(1, Math.min(5, parseInt(u.maxDevices, 10) || 1));
 function publicUser(u) {
-  return { login: u.login, name: u.name, role: u.role, expires: u.expires || 0, teacher: u.teacher || '' };
+  return { login: u.login, name: u.name, role: u.role, expires: u.expires || 0, teacher: u.teacher || '', shift: u.shift || '' };
 }
 // parol va ichki maydonlarsiz (ustoz/admin ro'yxati uchun)
 function safeUser(u) {
@@ -143,4 +144,4 @@ function safeUser(u) {
 
 module.exports = { redis, getUser, getUsers, saveUser, hashPass, checkPass, same, sign, unsign, adminVer, adminUser,
   tgUser, devList, maxDev, body, send, cleanLogin, LOGIN_RE, userProblem, auth, publicUser, safeUser,
-  ADMIN_LOGIN, ADMIN_PASSWORD, DAY };
+  ADMIN_LOGIN, ADMIN_PASSWORD, DAY, SHIFTS };

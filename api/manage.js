@@ -96,6 +96,7 @@ module.exports = async (req, res) => {
       case 'update':
         if (b.name != null) { const n = String(b.name).trim().slice(0, 60); if (n.length < 2) return L.send(res, 400, { error: 'Ism-familiyani yozing' }); u.name = n; }
         if (b.phone != null) u.phone = String(b.phone).trim().slice(0, 25);
+        if (b.shift != null) { if (b.shift && !L.SHIFTS.includes(b.shift)) return L.send(res, 400, { error: 'Noto‘g‘ri guruh' }); u.shift = b.shift || ''; }
         break;
       case 'set_password':
         if (String(b.password || '').length < 4) return L.send(res, 400, { error: 'Parol kamida 4 ta belgi' });
