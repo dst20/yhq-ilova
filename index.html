@@ -117,6 +117,10 @@ button{font:inherit;color:inherit}
 .tk.pass span,.tk.fail span,.tk.cur span{color:inherit;opacity:.85}
 .tp.cur{background:color-mix(in srgb,var(--warn) 14%,var(--card));border-color:color-mix(in srgb,var(--warn) 60%,transparent)}
 .curtag{font-style:normal;font-weight:700;color:color-mix(in srgb,var(--warn) 55%,var(--text))}
+.cov{padding:16px 18px}.covtop{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:10px}
+.covtop b{font-size:34px;font-weight:800;line-height:1}.covtop small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.covn{text-align:right;font-weight:800;font-size:18px}.covrow{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.covrow b{color:var(--text)}
 .curmore{font-size:13px;color:var(--muted);margin:8px 2px 4px}
 .nb{position:absolute;top:-7px;right:-5px;background:var(--warn);color:#111;font-style:normal;font-size:9px;font-weight:800;
   padding:2px 6px;border-radius:99px;letter-spacing:.03em}
@@ -2135,7 +2139,22 @@ function teacherTests() {
     return `<div class="hrow2"><span class="hok">${ex ? (h.ok ? '✅' : '❌') : h.p >= 90 ? '🟢' : h.p >= 70 ? '🟡' : '🔴'}</span>
       <div class="grow"><b>${esc(ex ? 'Imtihon' : h.t)}</b> · ${h.s}/${h.n}${ex && h.f ? ' · 3 ta xato' : ''}<small>${fmtWhen(h.d)}${dur(h.sec)}</small></div>
       <b style="color:${ok ? 'var(--ok)' : h.p >= 70 ? 'var(--warn)' : 'var(--bad)'}">${h.p}%</b></div>`; };
+  const st = qstat.get(), seen = Q.filter(q => st[qkey(q)]).length, pct = Q.length ? Math.round(seen * 100 / Q.length) : 0;
+  const right = Q.filter(q => st[qkey(q)] && st[qkey(q)].r).length;
+  const tk = store.get(), nT = Math.ceil(Q.length / SIZE), tDone = Object.keys(tk).filter(k => k <= nT).length,
+    tPass = Object.entries(tk).filter(([k, v]) => k <= nT && v >= PASS).length;
+  const pc = pct >= 85 ? 'var(--ok)' : pct >= 50 ? 'var(--warn)' : 'var(--bad)';
   return `
+    <div class="sec">Umumiy testlar</div>
+    <div class="card cov">
+      <div class="covtop"><div><b style="color:${pc}">${pct}%</b><small>testlarning ishlangan qismi</small></div>
+        <div class="covn">${seen} / ${Q.length}<small>ta savol ishlangan</small></div></div>
+      <div class="prog"><i style="width:${pct}%;background:${pc}"></i></div>
+      <div class="covrow"><span>✅ To'g'ri javob (oxirgi urinishda): <b>${right}</b></span>
+        <span>❌ Xato: <b>${seen - right}</b></span>
+        <span>⬜ Hali ishlanmagan: <b>${Q.length - seen}</b></span>
+        <span>🎫 Biletlar: <b>${tDone} / ${nT}</b> ishlangan, <b style="color:var(--ok)">${tPass}</b> tasidan o'tgan</span></div>
+    </div>
     ${C.length ? `<div class="sec">Tugallanmagan (${C.length})</div>
       <div class="card hlist">${C.map(i => `<div class="hrow2"><span class="hok">⏸️</span>
       <div class="grow"><b>${esc(i.name)}</b> · ${i.done}/${i.c.idx.length} javob berilgan<small>${fmtWhen(i.c.at)}</small></div></div>`).join('')}</div>` : ''}
