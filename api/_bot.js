@@ -121,14 +121,128 @@ async function sendNextQuiz(groups) {
   }
 }
 
-async function sendBatch(groups, count) {
-  if (count > 1) for (const g of groups) {
-    try { await sendText(g.chat_id, `📝 Test boshlandi: ${count} ta savol. Omad!`, g.topic_id); } catch (e) { console.log(e.message); }
+async function sendBatch(groups, count, manual) {
+  const plans = [];
+  for (const g of groups) {
+    const plan = manual ? null : await todayChoice(g.chat_id);
+    const c = plan && plan.n ? plan.n : count;
+    plans.push({ g, plan, c });
+    let intro = c > 1 ? `📝 Test boshlandi: ${c} ta savol. Omad!` : '';
+    if (plan && plan.title) intro = `📝 Test boshlandi: ${c} ta savol\n🎯 Mavzu: ${plan.title}\n🥇 Tanlagan: ${plan.name}\n\nOmad!`;
+    if (intro) { try { await sendText(g.chat_id, intro, g.topic_id); } catch (e) { console.log(e.message); } }
   }
-  for (let i = 0; i < count; i++) {
-    await sendNextQuiz(groups);
-    if (i < count - 1) await sleep(Math.min(CFG.batch_delay_seconds || 3, 3) * 1000);
+  const max = Math.max(...plans.map(p => p.c));
+  for (let i = 0; i < max; i++) {
+    const common = plans.filter(p => i < p.c && !(p.plan && p.plan.pool));
+    if (common.length) await sendNextQuiz(common.map(p => p.g));
+    for (const p of plans.filter(p => i < p.c && p.plan && p.plan.pool)) {
+      try { await sendQuizTo(p.g, await topicPick(p.g.chat_id, p.plan.pool)); } catch (e) { console.log('Mavzu testi xatosi:', e.message); }
+    }
+    if (i < max - 1) await sleep(Math.min(CFG.batch_delay_seconds || 3, 3) * 1000);
   }
+}
+
+/* ---------- g'olib ertangi mavzuni tanlaydi ---------- */
+let TOPICS = [];
+try { TOPICS = (require('../topics.json').topics || []).filter(t => !t.home); } catch (e) { console.log('topics.json topilmadi'); }
+const shortT = t => String(t || '').replace(/^\d+(–\d+)?-bob(lar)?\.\s*/, '').slice(0, 34);
+const CHOICE_COUNTS = [3, 5, 7, 10];
+const choiceKey = (chat, day) => `bot:choice:${chat}:${day}`;
+const tomorrow = () => dayStr(new Date(now().getTime() + 86400e3));
+function poolOf(ti, si) {
+  const t = TOPICS[ti]; if (!t) return [];
+  const secs = si == null ? t.sections : [t.sections[si]].filter(Boolean);
+  return [...new Set(secs.flatMap(x => x.q))].map(n => n - 1).filter(i => i >= 0 && i < Q.length);
+}
+async function todayChoice(chat) {
+  const v = await R('GET', choiceKey(chat, dayStr(now())));
+  if (!v) return null;
+  const c = JSON.parse(v);
+  if (!c.n && c.t == null) return null;
+  const pool = c.t != null ? poolOf(c.t, c.s) : null;
+  return Object.assign(c, { pool: pool && pool.length ? pool : null });
+}
+async function topicPick(chat, pool) {
+  const key = `bot:tdeck:${chat}:${dayStr(now())}`;
+  let deck = JSON.parse((await R('GET', key)) || '[]');
+  if (!deck.length) deck = shuffle(pool.slice());
+  const idx = deck.shift();
+  await R('SET', key, JSON.stringify(deck), 'EX', 2 * 86400);
+  return idx;
+}
+function firstBatchMin() {
+  const b = (CFG.quiz_batches && CFG.quiz_batches[0] && CFG.quiz_batches[0].time) || (CFG.quiz_times || [])[0] || '09:00';
+  const [h, m] = b.split(':').map(Number); return { min: h * 60 + m, text: b };
+}
+function topicKeyboard() {
+  const rows = [];
+  for (let i = 0; i < TOPICS.length; i += 2)
+    rows.push(TOPICS.slice(i, i + 2).map((t, k) => ({ text: shortT(t.title), callback_data: 'ch:t:' + (i + k) })));
+  rows.push([{ text: '🎲 Aralash (barcha mavzular)', callback_data: 'ch:t:x' }]);
+  return { inline_keyboard: rows };
+}
+function countKeyboard() {
+  return { inline_keyboard: [CHOICE_COUNTS.map(n => ({ text: String(n), callback_data: 'ch:n:' + n })), [{ text: '⬅️ Mavzuni qayta tanlash', callback_data: 'ch:back' }]] };
+}
+async function offerChoice(g, today) {
+  const [ok, n] = await pipe([['HGETALL', `bot:ok:${g.chat_id}:${today}`], ['HGETALL', `bot:n:${g.chat_id}:${today}`]]);
+  const a = toObj(ok), b = toObj(n);
+  const top = Object.keys(b).map(k => [k, a[k] || 0, b[k]]).sort((x, y) => y[1] - x[1] || x[2] - y[2])[0];
+  if (!top || !top[1]) return;
+  const uid = +top[0], name = (await R('HGET', 'bot:names', uid)) || 'G\'olib';
+  const day = tomorrow(), fb = firstBatchMin();
+  const msg = await sendText(g.chat_id, `🥇 Bugungi g'olib: ${name}!\n\nErtangi testlar mavzusini va har soatdagi savollar sonini siz tanlaysiz 👇\n⏰ Ertaga ${fb.text} gacha tanlang. Tanlanmasa, odatdagidek aralash savollar tushadi.`,
+    g.topic_id, { reply_markup: topicKeyboard() });
+  await pipe([['SET', choiceKey(g.chat_id, day), JSON.stringify({ uid, name, t: null, s: null, n: null, msg: msg.message_id }), 'EX', 3 * 86400],
+    ['SET', `bot:choice_pending:${g.chat_id}`, day, 'EX', 2 * 86400]]);
+}
+async function onChoice(cq, data) {
+  const chat = cq.message && cq.message.chat ? cq.message.chat.id : null;
+  const answer = (text, alert) => tg('answerCallbackQuery', { callback_query_id: cq.id, text, show_alert: !!alert }).catch(() => {});
+  if (!chat) return answer();
+  const day = await R('GET', `bot:choice_pending:${chat}`);
+  const raw = day && await R('GET', choiceKey(chat, day));
+  if (!raw) return answer('Tanlov muddati tugagan', true);
+  const c = JSON.parse(raw);
+  if (cq.from.id !== c.uid) return answer(`Faqat bugungi g'olib (${c.name}) tanlaydi 🥇`, true);
+  const t = now(), fb = firstBatchMin();
+  if (day === dayStr(t) && t.getUTCHours() * 60 + t.getUTCMinutes() >= fb.min) return answer('Tanlov vaqti tugadi ⏰', true);
+  const edit = (text, markup) => tg('editMessageText', { chat_id: chat, message_id: cq.message.message_id, text, reply_markup: markup || { inline_keyboard: [] } }).catch(e => console.log(e.message));
+  const save = () => R('SET', choiceKey(chat, day), JSON.stringify(c), 'EX', 3 * 86400);
+  const head = `🥇 ${c.name}, ertangi test uchun tanlov:\n`;
+  if (data === 'ch:back') { c.t = null; c.s = null; await save(); await answer(); return edit(head + '\n1) Mavzuni tanlang 👇', topicKeyboard()); }
+  const p = data.split(':');
+  if (p[1] === 't') {
+    if (p[2] === 'x') { c.t = null; c.s = null; c.title = 'Aralash (barcha mavzular)'; }
+    else {
+      const ti = +p[2], T = TOPICS[ti]; if (!T) return answer();
+      c.t = ti; c.s = null; c.title = shortT(T.title);
+      if (T.sections.length > 1) {
+        await save(); await answer();
+        const rows = T.sections.map((x, k) => [{ text: `${x.title.slice(0, 40)} (${x.q.length})`, callback_data: `ch:s:${ti}:${k}` }]);
+        rows.unshift([{ text: `📚 Hammasi (${poolOf(ti).length} ta savol)`, callback_data: `ch:s:${ti}:a` }]);
+        rows.push([{ text: '⬅️ Orqaga', callback_data: 'ch:back' }]);
+        return edit(head + `\n🎯 ${c.title}\n2) Bo'limni tanlang 👇`, { inline_keyboard: rows });
+      }
+    }
+    await save(); await answer();
+    return edit(head + `\n🎯 Mavzu: ${c.title}\n3) Har soatda nechta savol tushsin? 👇`, countKeyboard());
+  }
+  if (p[1] === 's') {
+    const ti = +p[2], T = TOPICS[ti]; if (!T) return answer();
+    c.t = ti;
+    if (p[3] === 'a') { c.s = null; c.title = shortT(T.title); }
+    else { c.s = +p[3]; c.title = shortT(T.title) + ' → ' + (T.sections[c.s] ? T.sections[c.s].title : ''); }
+    await save(); await answer();
+    return edit(head + `\n🎯 Mavzu: ${c.title}\n3) Har soatda nechta savol tushsin? 👇`, countKeyboard());
+  }
+  if (p[1] === 'n') {
+    const n = +p[2]; if (!CHOICE_COUNTS.includes(n)) return answer();
+    if (!c.title) c.title = 'Aralash (barcha mavzular)';
+    c.n = n; await save(); await answer('✅ Saqlandi');
+    return edit(`✅ ${c.name} ertangi testni tanladi!\n\n🎯 Mavzu: ${c.title}\n🔢 Har soatda: ${n} ta savol\n\nErtaga ${fb.text} dan boshlanadi. Tayyorlaning! 💪`);
+  }
+  return answer();
 }
 
 /* ---------- javoblar va reyting ---------- */
@@ -199,10 +313,74 @@ async function checkSchedule() {
         if (dm) { text += '\n\n' + (DON.group_text || "☕ Testlar sizga foyda bergan bo'lsa, loyihani qo'llab-quvvatlashingiz mumkin."); extra = { reply_markup: dm }; }
       }
       try { await sendText(g.chat_id, text, g.topic_id, extra); } catch (e) { console.log('Reyting yuborishda xato:', e.message); }
+      if (CFG.winner_choice !== false) { try { await offerChoice(g, today); } catch (e) { console.log('G\'olib tanlovi xatosi:', e.message); } }
     }
     done.push('rating');
   }
+  const dd = await dailyPrivate(t, today, mins, at);
+  if (dd) done.push(dd);
   return done;
+}
+
+/* ---------- shaxsiy kunlik savol va eslatma ---------- */
+const PD = Object.assign({ enabled: true, time: '19:30', count: 1, hours: 4, per_run: 20 }, CFG.private_daily || {});
+const BTN_STOP = '🔕 Eslatmani o\'chirish';
+function dailyMarkup() {
+  const rows = [];
+  if (CFG.webapp_url) rows.push([{ text: '📱 Ilovada test yechish', web_app: { url: CFG.webapp_url } }]);
+  rows.push([{ text: BTN_STOP, callback_data: 'pm:off' }]);
+  return { inline_keyboard: rows };
+}
+const deadChat = e => e && e.tg && /blocked|deactivated|chat not found|user not found|can't initiate|PEER_ID_INVALID|kicked/i.test(e.message);
+async function addSubscriber(uid) {
+  if (!(uid > 0)) return;
+  if (await R('SISMEMBER', 'bot:pm_off', uid)) return;
+  await R('SADD', 'bot:pm', uid);
+}
+async function dailyPrivate(t, today, mins, at) {
+  if (!PD.enabled) return null;
+  const start = at(PD.time);
+  if (mins < start || mins >= start + PD.hours * 60) return null;
+  // birinchi marta: guruhda javob bergan hamma foydalanuvchini ro'yxatga olamiz (botni boshlamaganlarga xabar bormaydi va ular o'chiriladi)
+  if (await R('SET', 'bot:pm_seeded', '1', 'NX')) {
+    const ids = ((await R('HKEYS', 'bot:names')) || []).filter(x => +x > 0);
+    for (let i = 0; i < ids.length; i += 500) await R('SADD', 'bot:pm', ...ids.slice(i, i + 500));
+    const off = (await R('SMEMBERS', 'bot:pm_off')) || [];
+    if (off.length) await R('SREM', 'bot:pm', ...off);
+  }
+  const sentKey = 'bot:pm_sent:' + today;
+  const todo = (await R('SDIFF', 'bot:pm', sentKey)) || [];
+  if (!todo.length) return null;
+  let qs = await R('GET', 'bot:pm_q:' + today);
+  if (!qs) {
+    const arr = [];
+    for (let i = 0; i < Math.max(1, Math.min(PD.count, 5)); i++) arr.push(await pickIndex());
+    await R('SET', 'bot:pm_q:' + today, JSON.stringify(arr), 'EX', 3 * 86400);
+    qs = JSON.stringify(arr);
+  }
+  const idxs = JSON.parse(qs), batch = todo.slice(0, PD.per_run);
+  await R('SADD', sentKey, ...batch); await R('EXPIRE', sentKey, 3 * 86400);
+  const intro = PD.text || (idxs.length > 1 ? `🔔 Bugungi ${idxs.length} ta savol! Bilimingizni sinab ko'ring 👇` : "🔔 Bugungi savol! Bilimingizni sinab ko'ring 👇");
+  let ok = 0, gone = 0;
+  for (const uid of batch) {
+    try {
+      await tg('sendMessage', { chat_id: +uid, text: intro, reply_markup: dailyMarkup(), disable_notification: false });
+      for (const i of idxs) await sendQuizTo({ chat_id: +uid }, i);
+      ok++;
+    } catch (e) {
+      if (deadChat(e)) { gone++; await R('SREM', 'bot:pm', uid); }
+      else console.log('Kunlik savol xatosi (' + uid + '):', e.message);
+    }
+    await sleep(60);
+  }
+  return `pm ${ok}/${batch.length}` + (gone ? ` (−${gone})` : '');
+}
+async function setReminder(chat, on) {
+  if (on) await pipe([['SREM', 'bot:pm_off', chat], ['SADD', 'bot:pm', chat]]);
+  else await pipe([['SADD', 'bot:pm_off', chat], ['SREM', 'bot:pm', chat]]);
+  return tg('sendMessage', { chat_id: chat, text: on
+    ? `🔔 Kunlik savol yoqildi. Har kuni soat ${PD.time} da sizga savol yuboriladi.\n\nO'chirish uchun: /eslatma`
+    : "🔕 Kunlik savol o'chirildi.\n\nQayta yoqish uchun: /eslatma", reply_markup: keyboard() });
 }
 
 /* ---------- buyruqlar ---------- */
@@ -272,7 +450,9 @@ const TICKETS = Math.floor(Q.length / 20);
 
 async function personalStats(uid) {
   const rows = ((await R('LRANGE', 'bot:res:' + uid, 0, -1)) || []).map(x => JSON.parse(x));  // [score, total, at, ticket]
-  if (!rows.length) return 'Siz hali test yechmagansiz. Boshlash uchun tugmani bosing 👇';
+  const [dok, dn] = await pipe([['HGET', `bot:ok:${uid}:all`, uid], ['HGET', `bot:n:${uid}:all`, uid]]);
+  const daily = +dn ? `\n\n🔔 Kunlik savollar: ${+dok || 0} / ${+dn} to'g'ri` : '';
+  if (!rows.length) return 'Siz hali ilovada test yechmagansiz. Boshlash uchun tugmani bosing 👇' + daily;
   const right = rows.reduce((s, r) => s + r[0], 0), all = rows.reduce((s, r) => s + r[1], 0);
   const passed = rows.filter(r => r[1] === 20 && r[0] >= 18).length;
   const tk = new Set(rows.filter(r => r[3] && r[0] >= 18).map(r => r[3])).size;
@@ -280,7 +460,7 @@ async function personalStats(uid) {
     `20 talik testdan o'tganlar: ${passed}`, `O'tilgan biletlar: ${tk} / ${TICKETS}\n`, 'Oxirgi testlar:'];
   for (const [sc, tot, at, t] of rows.slice(0, 5))
     lines.push(`• ${at.slice(8, 10)}.${at.slice(5, 7)} ${at.slice(11, 16)} — ${sc}/${tot}${t ? ` (${t}-bilet)` : ''}`);
-  return lines.join('\n');
+  return lines.join('\n') + daily;
 }
 
 async function onWebapp(msg, user) {
@@ -311,6 +491,16 @@ const planOf = id => PLANS.find(p => p.id === id);
 const planText = p => p.free ? p.title : `${p.title} — ${money(p.price)}`;
 const setSt = (uid, o) => R('SET', stKey(uid), JSON.stringify(o), 'EX', 86400);
 
+// true — guruhda, false — guruhda emas, null — tekshirib bo'lmadi (bunda to'sib qo'ymaymiz)
+async function inGroup(uid) {
+  let unknown = false;
+  for (const g of GROUPS) {
+    try { const m = await tg('getChatMember', { chat_id: g.chat_id, user_id: uid });
+      if (['creator', 'administrator', 'member'].includes(m.status) || (m.status === 'restricted' && m.is_member)) return true; }
+    catch (e) { if (!/user not found|PARTICIPANT/i.test(e.message)) unknown = true; }
+  }
+  return unknown ? null : false;
+}
 async function loginStart(chat, user) {
   let r = await getReq(user.id);
   // login o'chirilgan bo'lsa (yoki ilovada topilmasa), eski yozuvni unutamiz
@@ -319,6 +509,10 @@ async function loginStart(chat, user) {
     return sendPrivate(chat, `Sizda login bor: ${r.login}\n\nParolni unutgan bo'lsangiz, ustozga yozing — u yangi parol beradi.`);
   if (r && r.status === 'pending')
     return sendPrivate(chat, "⏳ So'rovingiz va to'lov chekingiz ustozga yuborilgan. Tasdiqlangach, login va parol shu yerga keladi.");
+  if (CFG.login_requires_group !== false && links().length && (await inGroup(user.id)) === false) {
+    return tg('sendMessage', { chat_id: chat, text: "🔑 Login-parol olish\n\n1-qadam: avval guruhimizga qo'shiling 👥\nGuruhda har kuni testlar, reyting va foydali ma'lumotlar bo'ladi.\n\nQo'shilgach, «✅ Qo'shildim» tugmasini bosing 👇",
+      reply_markup: { inline_keyboard: [...linkButtons("👥 Guruhga qo'shilish"), [{ text: "✅ Qo'shildim", callback_data: 'login:check' }]] } });
+  }
   await setSt(user.id, { s: 'name' });
   await tg('sendMessage', { chat_id: chat, text: "🔑 Login-parol olish\n\n1/4. Ism va familiyangizni yozing.\nMasalan: Aliyev Vali",
     reply_markup: { keyboard: [[{ text: BTN_CANCEL }]], resize_keyboard: true } });
@@ -538,6 +732,7 @@ async function onAdminCallback(cq, data) {
 
 async function onPrivate(msg, text) {
   const chat = msg.chat.id, user = msg.from || {};
+  if (user.id) { try { await addSubscriber(user.id); if (!user.is_bot) await R('HSETNX', 'bot:names', user.id, fullName(user)); } catch (e) {} }
   if (msg.web_app_data) return onWebapp(msg, user);
   const stRaw = await R('GET', stKey(user.id));
   if (stRaw) {
@@ -549,6 +744,11 @@ async function onPrivate(msg, text) {
   if (donateOn() && (text === BTN_DONATE || /^\/start\s+donat/i.test(text) || /^\/donat\b/i.test(text))) return sendDonate(chat);
   const cmd = text ? text.split(/\s+/)[0].split('@')[0].toLowerCase() : '';
   if (cmd === '/id') return sendPrivate(chat, 'Sizning ID: ' + chat);
+  if (cmd === '/eslatma') return setReminder(chat, !!(await R('SISMEMBER', 'bot:pm_off', chat)) || !(await R('SISMEMBER', 'bot:pm', chat)));
+  if (cmd === '/obunachilar' && ADMINS.includes(+chat)) {
+    const [a, b, c] = await pipe([['SCARD', 'bot:pm'], ['SCARD', 'bot:pm_off'], ['SCARD', 'bot:pm_sent:' + dayStr(now())]]);
+    return sendPrivate(chat, `🔔 Kunlik savol\nObunachilar: ${a}\nO'chirganlar: ${b}\nBugun yuborildi: ${c}\nVaqt: ${PD.time}`);
+  }
   if (cmd === '/guruh' || text === BTN_GROUP) return sendInvite(chat);
   if (cmd === '/natija' || text === BTN_RES) return sendPrivate(chat, await personalStats(user.id));
   if (CFG.private_members_only && !(await isMember(user.id))) return sendJoin(chat);
@@ -573,16 +773,27 @@ async function onMessage(msg) {
   if (cmd === '/test') {
     if (!(await isAdmin(msg))) return sendText(chat, 'Bu buyruq faqat guruh adminlari uchun.', thread);
     const n = parseInt(text.split(/\s+/)[1], 10);
-    return sendBatch([group(chat)], Math.max(1, Math.min(n || 1, 10)));
+    return sendBatch([group(chat)], Math.max(1, Math.min(n || 1, 10)), true);
   }
   if (cmd === '/donat' && donateOn()) return sendText(chat, "☕ Loyihani qo'llab-quvvatlash uchun botga o'ting 👇", thread, { reply_markup: donateMarkup(true) });
   if (cmd === '/start') return sendText(chat, "Salom! Men har kuni guruhga YHQ bo'yicha test tashlayman.\n/reyting — umumiy reyting\n/hafta — haftalik reyting", thread);
 }
 
 async function onCallback(cq) {
+  if (String(cq.data || '').startsWith('ch:')) return onChoice(cq, String(cq.data));
   try { await tg('answerCallbackQuery', { callback_query_id: cq.id }); } catch (e) {}
   const chat = cq.message && cq.message.chat ? cq.message.chat.id : cq.from.id;
   const data = String(cq.data || '');
+  if (data === 'pm:off' || data === 'pm:on') {
+    if (cq.message) { try { await tg('editMessageReplyMarkup', { chat_id: chat, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [] } }); } catch (e) {} }
+    return setReminder(cq.from.id, data === 'pm:on');
+  }
+  if (data === 'login:check') {
+    if ((await inGroup(cq.from.id)) === false)
+      return tg('sendMessage', { chat_id: chat, text: "❗️ Siz hali guruhga qo'shilmagansiz.\n\n«👥 Guruhga qo'shilish» tugmasini bosib, guruhga kiring, keyin «✅ Qo'shildim» ni qayta bosing." });
+    if (cq.message) { try { await tg('editMessageReplyMarkup', { chat_id: chat, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [] } }); } catch (e) {} }
+    return loginStart(chat, cq.from);
+  }
   if (data.startsWith('plan:') || data === 'plans') return onPlanCallback(cq, data);
   if (data.startsWith('ap:') || data.startsWith('rj:')) return onAdminCallback(cq, data);
   if (data.startsWith('bilet:')) await onPrivate({ chat: { id: chat, type: 'private' }, from: cq.from }, '');

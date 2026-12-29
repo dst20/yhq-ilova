@@ -1350,8 +1350,7 @@
    "Taqiqlanadi"
   ],
   "correct": 1,
-  "shuffle": false,
-  "explain": "Yengil avtomobil qatnov qismida ikkinchi qator bo‘lib to‘xtab turibdi — bu taqiqlanadi."
+  "shuffle": false
  },
  {
   "q": "Yuk tashish taqiqlanadi, agar:",
@@ -7282,14 +7281,15 @@
   "correct": 1
  },
  {
-  "q": "Chorrahani ikkinchi bo‘lib kim kesib o‘tadi?",
-  "image": "images/b35_694.jpg",
+  "q": "Ushbu rasmlardan qaysilarida tartibga solingan chorraha ko‘rsatilgan?",
+  "image": "images/b65_1299l.jpg",
   "options": [
-   "Yashil avtomobil",
-   "Qizil avtomobil",
-   "Ko‘k avtomobil"
+   "1, 2",
+   "1, 3",
+   "2, 3"
   ],
-  "correct": 1
+  "correct": 1,
+  "new": true
  },
  {
   "q": "Qaysi transport vositasining haydovchisi yo‘l berishi kerak?",
@@ -14125,6 +14125,139 @@
   ],
   "correct": 0,
   "shuffle": false,
+  "new": true
+ },
+ {
+  "q": "Haydovchi yo‘lovchilarga qanday ogohlantirish berishi shart?",
+  "options": [
+   "Avtomobil salonidan tana qismlarini (qo‘ldan tashqari) chiqarish taqiqlanganligi haqida",
+   "Orqa oynalarni ochmaslik haqida",
+   "Haydovchi bilan gaplashmaslik haqida"
+  ],
+  "correct": 0,
+  "new": true
+ },
+ {
+  "q": "Quyidagi qaysi hollarda YPX xodimi haydovchi yoki yo‘lovchilardan transport vositasi kabinasidan chiqishini talab qilishga haqli?",
+  "options": [
+   "Ko‘rsatilgan barcha hollarda",
+   "Haydovchi transport vositasini mast holda boshqarayotgan deb hisoblashga yetarli asoslar mavjud bo‘lganda",
+   "Transport vositasidagi texnik nosozlikni va yuk tashish qoidasi buzilganligini bartaraf etish maqsadida",
+   "Transport vositasiga tegishli hujjatlar yoki unda olib ketilayotgan yuk hujjatlari mavjudligini tekshirish zarurati yuzaga kelganda"
+  ],
+  "correct": 0,
+  "new": true
+ },
+ {
+  "q": "Qaysi avtomobil haydovchisi qoidalarni buzmayapti?",
+  "image": "images/b65_1293l.jpg",
+  "options": [
+   "Ikkalasi ham buzmayapti",
+   "Oq avtomobil",
+   "Ko‘k avtomobil"
+  ],
+  "correct": 2,
+  "new": true
+ },
+ {
+  "q": "Ushbu holatda oq avtomobil chorrahaga kirishi mumkinmi?",
+  "image": "images/b65_1294l.jpg",
+  "options": [
+   "Mumkin emas",
+   "Mumkin, chunki u asosiy yo‘lda",
+   "Mumkin, chunki u to‘g‘riga harakatlanmoqda"
+  ],
+  "correct": 0,
+  "new": true
+ },
+ {
+  "q": "Ushbu chorrahada transport vositalarining o‘tish tartibi qanday?",
+  "image": "images/b65_1295l.jpg",
+  "options": [
+   "Oq, qizil, ko‘k avtomobillar va velosipedchi",
+   "Oq, ko‘k, velosipedchi va qizil avtomobil",
+   "Oq, qizil, velosipedchi va ko‘k avtomobil"
+  ],
+  "correct": 2,
+  "new": true
+ },
+ {
+  "q": "Tartibga soluvchining ushbu ishorasida qaysi yo‘l harakati qatnashchilariga harakatlanishga ruxsat etiladi?",
+  "image": "images/b65_1296l.jpg",
+  "options": [
+   "Faqat yashil avtomobilga",
+   "Yashil avtomobil, 2-piyodaga",
+   "Yashil avtomobil, 1- va 2-piyodaga",
+   "Sariq avtomobil, 1-piyodaga"
+  ],
+  "correct": 1,
+  "new": true
+ },
+ {
+  "q": "Ushbu holatda qaysi transport vositasi haydovchisi yo‘l berishi kerak?",
+  "image": "images/b65_1297l.jpg",
+  "options": [
+   "Sariq avtomobil",
+   "Qizil avtomobil"
+  ],
+  "correct": 1,
+  "new": true
+ },
+ {
+  "q": "Qaysi transport vositasi haydovchisi chorrahani ikkinchi bo‘lib kesib o‘tadi?",
+  "image": "images/b65_1298l.jpg",
+  "options": [
+   "Ko‘k avtomobil",
+   "Sariq avtomobil",
+   "Oq avtomobil"
+  ],
+  "correct": 0,
+  "new": true
+ },
+ {
+  "q": "Qaysi yo‘nalishda harakatlanishga ruxsat beriladi?",
+  "image": "images/b65_1299m.jpg",
+  "options": [
+   "B va C",
+   "Barcha yo‘nalishlarda",
+   "A va B",
+   "B"
+  ],
+  "correct": 3,
+  "new": true,
+  "shuffle": false
+ },
+ {
+  "q": "Chorrahani birinchi bo‘lib qaysi transport vositasi kesib o‘tadi?",
+  "image": "images/b65_1300l.jpg",
+  "options": [
+   "Yengil avtomobil",
+   "Yuk avtomobili",
+   "Barcha transport vositalari bir vaqtda",
+   "Yuk avtomobili va avtobus bir vaqtda"
+  ],
+  "correct": 3,
+  "new": true
+ },
+ {
+  "q": "Qaysi rasmda piyodalar yo‘lni kesib o‘tishi to‘g‘ri ko‘rsatilgan?",
+  "image": "images/b65_1301l.jpg",
+  "options": [
+   "1-rasmda",
+   "2-rasmda",
+   "Har ikki rasmda"
+  ],
+  "correct": 2,
+  "new": true
+ },
+ {
+  "q": "L toifadagi transport vositalari shina protektori naqshi necha mm bo‘lishi kerak?",
+  "options": [
+   "0,8 mm",
+   "0,6 mm",
+   "0,4 mm"
+  ],
+  "correct": 0,
   "new": true
  }
 ]
