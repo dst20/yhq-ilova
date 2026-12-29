@@ -1750,7 +1750,7 @@ function curCard() {
 
 // testni boshidan qayta ishlash: o'sha savollar, javoblar tozalanadi, variantlar yangidan aralashtiriladi
 function askRedo() {
-  ask('Test boshidan qayta boshlansinmi? Hozirgi javoblar o\'chadi.', ok => { if (ok) redoTest(); });
+  redoTest();
 }
 function redoTest() {
   if (!S) return;
@@ -1849,11 +1849,7 @@ function nextOpen() {
   finish();
 }
 function askFinish() {
-  const left = S.ans.filter(x => x == null).length;
-  const msg = S.mode === 'all' ? 'Testni yakunlaysizmi? Natija javob berilgan savollar bo\'yicha hisoblanadi.'
-    : `Testni yakunlaysizmi? ${left} ta savolga javob berilmagan — ular xato hisoblanadi.`;
-  const done = ok => { if (ok && S && !S.result) finish(); };
-  ask(msg, done);
+  if (S && !S.result) finish();
 }
 function askQuit() {
   const quit = ok => { if (ok) back(); };
