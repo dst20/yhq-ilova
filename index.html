@@ -113,7 +113,11 @@ button{font:inherit;color:inherit}
 .tk span{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
 .tk.pass{background:var(--okSoft);border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--okText)}
 .tk.fail{background:var(--badSoft);border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--badText)}
-.tk.pass span,.tk.fail span{color:inherit;opacity:.8}
+.tk.cur{background:color-mix(in srgb,var(--warn) 20%,var(--card));border-color:color-mix(in srgb,var(--warn) 65%,transparent);color:color-mix(in srgb,var(--warn) 55%,var(--text))}
+.tk.pass span,.tk.fail span,.tk.cur span{color:inherit;opacity:.85}
+.tp.cur{background:color-mix(in srgb,var(--warn) 14%,var(--card));border-color:color-mix(in srgb,var(--warn) 60%,transparent)}
+.curtag{font-style:normal;font-weight:700;color:color-mix(in srgb,var(--warn) 55%,var(--text))}
+.curmore{font-size:13px;color:var(--muted);margin:8px 2px 4px}
 .nb{position:absolute;top:-7px;right:-5px;background:var(--warn);color:#111;font-style:normal;font-size:9px;font-weight:800;
   padding:2px 6px;border-radius:99px;letter-spacing:.03em}
 
@@ -181,7 +185,7 @@ button{font:inherit;color:inherit}
 .chip.ok{color:var(--ok);border-color:var(--ok)}
 .iconbtn.redo{width:auto;padding:0 12px;font-size:14px;font-weight:700;white-space:nowrap;gap:4px}
 @media (max-width:520px){.iconbtn.redo span{display:none}.iconbtn.redo{padding:0;width:40px}}
-.curcard{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-top:12px;border:1px solid var(--acc,#3b82f6)}
+.curcard{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-top:12px;border:1px solid color-mix(in srgb,var(--warn) 65%,transparent);background:color-mix(in srgb,var(--warn) 10%,var(--card))}
 .curcard .grow b{display:block;font-size:15px}.curcard .grow small{color:var(--muted);font-size:12.5px}
 .curcard .btn{width:auto;margin:0;padding:10px 14px;white-space:nowrap}.curcard .iconbtn{flex:none}
 @media (max-width:520px){.curcard{flex-wrap:wrap}.curcard .grow{flex:1 1 60%}.curcard .btn{flex:1}}
@@ -661,7 +665,7 @@ const ls = {
 /* ---------- login / server bilan sinxronlash ---------- */
 const USE_LOGIN = true;    // login-parol bilan kirish (api/ papkasidagi server qismi bilan ishlaydi)
 const CONTACT = 'https://t.me/dostoncheek_20';           // ustoz bilan bog'lanish havolasi
-const SYNC_KEYS = ['yhq_cur', 'yhq_tickets', 'yhq_mistakes', 'yhq_saved', 'yhq_topic_best', 'yhq_best', 'yhq_qstat', 'yhq_history', 'yhq_days'];
+const SYNC_KEYS = ['yhq_cur', 'yhq_curs', 'yhq_tickets', 'yhq_mistakes', 'yhq_saved', 'yhq_topic_best', 'yhq_best', 'yhq_qstat', 'yhq_history', 'yhq_days'];
 let ME = null, pushT = null, VIEW = null;
 function devId() {
   let d = ls.get('yhq_dev', null);
@@ -1326,10 +1330,11 @@ function tickets() {
   let html = '';
   for (let i = 1; i <= n; i++) {
     const r = done[i];
-    const cls = r != null ? (r >= PASS ? 'pass' : 'fail') : '';
+    const cu = curInfo('t' + i);
+    const cls = cu ? 'cur' : r != null ? (r >= PASS ? 'pass' : 'fail') : '';
     const nw = Q.slice((i - 1) * SIZE, i * SIZE).some(x => x.new);
     const tot = Math.min(SIZE, Q.length - (i - 1) * SIZE);
-    html += `<div class="tkw"><button class="tk ${cls}" onclick="start(${i})">${nw ? '<i class="nb">YANGI</i>' : ''}${i}<span>${r != null ? r + '/' + tot : 'bilet'}</span></button>`
+    html += `<div class="tkw"><button class="tk ${cls}" onclick="start(${i})">${nw ? '<i class="nb">YANGI</i>' : ''}${i}<span>${cu ? '⏸ ' + cu.done + '/' + tot : r != null ? r + '/' + tot : 'bilet'}</span></button>`
       + (tkVideo(i) ? `<button class="tkl" onclick="tkLearn(${i})" title="${i}-biletni o'rganish (video)">▶ O'rganish</button>` : '') + '</div>';
   }
   const passed = Object.values(done).filter(v => v >= PASS).length;
@@ -1338,7 +1343,7 @@ function tickets() {
       <div class="grow ttl">🎫 Biletlar<small>O'tilgan: ${passed} / ${n}</small></div>
       <button class="iconbtn" id="themebtn" onclick="cycleTheme()">${themeIcon()}</button></div>
     <div class="legend"><span><i style="background:var(--ok)"></i>o'tilgan (18+)</span>
-      <span><i style="background:var(--bad)"></i>o'tilmagan</span><span><i style="background:var(--line)"></i>yechilmagan</span></div>
+      <span><i style="background:var(--bad)"></i>o'tilmagan</span><span><i style="background:var(--warn)"></i>tugallanmagan</span><span><i style="background:var(--line)"></i>yechilmagan</span></div>
     <div class="grid">${html}</div>`;
   window.scrollTo(0, 0);
 }
@@ -1598,9 +1603,9 @@ function topic(k) {
   if (tg) tg.BackButton.show();
   const t = TOPICS[k], best = tbest.get();
   const html = t.sections.map((s, j) => {
-    const n = secQs(s).length;
-    return `<button class="tp ${n ? '' : 'disabled'}" ${n ? `onclick="start(0,0,'topic',0,${k},${j})"` : ''}>${ico(s.id)}
-      <div class="grow"><b>${esc(s.title)}</b><small>${n ? n + ' ta savol' : 'Hozircha savol yo\'q'}</small></div>
+    const n = secQs(s).length, cu = n ? curInfo('p:' + t.id + ':' + s.id) : null;
+    return `<button class="tp ${n ? '' : 'disabled'} ${cu ? 'cur' : ''}" ${n ? `onclick="start(0,0,'topic',0,${k},${j})"` : ''}>${ico(s.id)}
+      <div class="grow"><b>${esc(s.title)}</b><small>${n ? n + ' ta savol' : 'Hozircha savol yo\'q'}${cu ? ` · <i class="curtag">⏸ tugallanmagan ${cu.done}/${cu.c.idx.length}</i>` : ''}</small></div>
       ${n ? scoreCell(best[t.id + '/' + s.id]) : ''}</button>`;
   }).join('');
   $('#app').innerHTML = `
@@ -1659,7 +1664,8 @@ function allMore() {
 
 /* ---------- test ---------- */
 function start(ticket, count, mode, from, tk, sj) {
-  if (curMatch(ticket, count, mode, from, tk, sj)) { resumeCur(); return; }
+  const ck0 = curMatch(ticket, count, mode, from, tk, sj);
+  if (ck0) { resumeCur(ck0); return; }
   let idx;
   if (mode === 'all') idx = Q.map((_, i) => i);
   else if (mode === 'saved') { idx = saved.indices(); if (!idx.length) { savedView(); return; } }
@@ -1675,6 +1681,7 @@ function start(ticket, count, mode, from, tk, sj) {
         exam: !mode && !ticket && count === 20, sel: null };
   if (mode === 'topic') { S.tk = tk; S.sj = sj; S.ttl = TOPICS[tk].sections[sj].title; }
   if (mode === 'all' && from) S.pos = from;
+  S.ck = curKeyFor(ticket, count, mode, from, tk, sj);
   if (mode === 'duel') { S.ttl = DUEL.code; S.end = Date.now() + 25 * 60 * 1000; }
   view = 'quiz';
   if (tg) tg.BackButton.show();
@@ -1695,56 +1702,83 @@ function tick() {
   if (left <= 0) { S.timeout = true; finish(); }
 }
 
-/* ---------- tugallanmagan testni saqlash (yangilanish yoki sahifa yopilsa ham yo'qolmasin) ---------- */
+/* ---------- tugallanmagan testlarni saqlash: har bir bilet / bo'lim alohida eslab qolinadi ---------- */
+// kalit: t5 — 5-bilet, p:<mavzu>:<bo'lim>, all, saved, err, d:<duel>, x — imtihon / aralash test
+function curKeyOf(c) {
+  if (c.mode === 'topic' || c.mode === 'saved_topic') return 'p:' + c.tid + ':' + c.sid;
+  if (c.mode === 'duel') return 'd:' + (c.ttl || '');
+  if (c.mode) return c.mode;
+  return c.ticket ? 't' + c.ticket : 'x';
+}
+function curAll() {
+  let m = ls.get('yhq_curs', null);
+  if (!m || typeof m !== 'object') m = {};
+  const old = ls.get('yhq_cur', null);                       // eski (bitta) saqlangan testni yangi ro'yxatga ko'chirish
+  if (old && old.idx) { if (!VIEW) { m[curKeyOf(old)] = old; ls.set('yhq_curs', m, true); ls.set('yhq_cur', null); } else m[curKeyOf(old)] = old; }
+  return m;
+}
+function curPut(k, c) {
+  if (GUEST || VIEW) return;
+  const m = curAll();
+  if (c) m[k] = c; else delete m[k];
+  const ks = Object.keys(m).sort((a, b) => (m[b].at || 0) - (m[a].at || 0));
+  ks.slice(80).forEach(x => delete m[x]);                    // juda ko'payib ketmasin
+  ls.set('yhq_curs', m);
+}
 function saveCur() {
   try {
-    if (!S || S.result || GUEST || VIEW) return;
+    if (!S || S.result || GUEST || VIEW || !S.ck) return;
     const T = S.tk != null ? TOPICS[S.tk] : null;
-    ls.set('yhq_cur', {v: 1, at: Date.now(), idx: S.idx, pos: S.pos, ans: S.ans,
+    curPut(S.ck, {v: 1, at: Date.now(), idx: S.idx, pos: S.pos, ans: S.ans,
       perm: S.opts.map((os, k) => { const q = Q[S.idx[k]]; return os.map(o => q.options.indexOf(o.t)); }),
-      end: S.end, left: S.end ? Math.max(0, S.end - Date.now()) : null, span: S.end ? S.end - S.t0 : null, t0: S.t0, mode: S.mode || null, exam: !!S.exam, ticket: S.ticket || 0, failed: !!S.failed,
-      ttl: S.ttl || null, tid: T ? T.id : null, sid: T && T.sections[S.sj] ? T.sections[S.sj].id : null});
+      end: S.end, left: S.end ? Math.max(0, S.end - Date.now()) : null, span: S.end ? S.end - S.t0 : null, t0: S.t0, mode: S.mode || null,
+      exam: !!S.exam, ticket: S.ticket || 0, failed: !!S.failed,
+      ttl: S.ttl || null, tid: T ? T.id : (S.tid || null), sid: T && T.sections[S.sj] ? T.sections[S.sj].id : (S.sid || null)});
   } catch (e) {}
 }
-function clearCur() { try { if (!GUEST && !VIEW && ls.get('yhq_cur', null)) ls.set('yhq_cur', null); } catch (e) {} }
-function curInfo() {
-  const c = ls.get('yhq_cur', null);
+function clearCur(k) { try { k = k || (S && S.ck); if (k && !GUEST && !VIEW && curAll()[k]) curPut(k, null); } catch (e) {} }
+function curInfo(k) {
+  const c = curAll()[k];
   if (!c || !c.idx || !c.idx.length || c.idx.some(i => !Q[i])) return null;
   if (c.left != null ? c.left < 3000 : (c.end && c.end < Date.now())) return null;   // vaqt tugagan
   if (Date.now() - (c.at || 0) > 30 * 864e5) return null;       // 30 kundan eski
   const done = c.ans.filter(a => a != null).length;
   if (!done) return null;
-  const name = c.mode === 'duel' ? '⚔️ Duel ' + (c.ttl || '') : c.mode === 'topic' ? (c.ttl || 'Mavzu testi') : c.mode === 'all' ? 'Barcha testlar' : c.mode === 'saved' ? 'Saqlangan savollar'
+  const name = c.mode === 'duel' ? '⚔️ Duel ' + (c.ttl || '') : (c.mode === 'topic' || c.mode === 'saved_topic') ? (c.ttl || 'Mavzu testi') : c.mode === 'all' ? 'Barcha testlar' : c.mode === 'saved' ? 'Saqlangan savollar'
     : c.mode === 'err' ? 'Xatolar ustida ishlash' : c.ticket ? c.ticket + '-bilet' : c.exam ? 'Imtihon' : c.idx.length + ' talik test';
-  return {c, done, name};
+  return {k, c, done, name};
 }
-// shu bilet / mavzu / bo'lim yakunlanmay qolganmi — qayta ochilsa o'sha joyidan davom etadi
+function curList() { return Object.keys(curAll()).map(curInfo).filter(Boolean).sort((a, b) => (b.c.at || 0) - (a.c.at || 0)); }
+function curKeyFor(ticket, count, mode, from, tk, sj) {
+  if (mode === 'topic') { const T = TOPICS[tk], X = T && T.sections[sj]; return X ? 'p:' + T.id + ':' + X.id : null; }
+  if (mode === 'all') return from ? null : 'all';
+  if (mode === 'saved' || mode === 'err') return mode;
+  if (mode === 'duel') return 'd:' + (DUEL && DUEL.code || '');
+  return ticket ? 't' + ticket : 'x';
+}
+// shu bilet / bo'lim yakunlanmay qolganmi — qayta ochilsa o'sha joyidan davom etadi
 function curMatch(ticket, count, mode, from, tk, sj) {
-  const info = curInfo(); if (!info) return false;
-  const c = info.c;
-  if (mode === 'topic') { const T = TOPICS[tk], X = T && T.sections[sj]; return c.mode === 'topic' && !!X && c.tid === T.id && c.sid === X.id; }
-  if (mode === 'all') return !from && c.mode === 'all';
-  if (mode === 'saved' || mode === 'err') return c.mode === mode;
-  if (mode) return false;
-  return !!ticket && !c.mode && c.ticket === ticket;
+  if (mode === 'duel' || (!mode && !ticket)) return null;      // imtihon va aralash test har safar yangi
+  const k = curKeyFor(ticket, count, mode, from, tk, sj);
+  return k && curInfo(k) ? k : null;
 }
-function resumeCur() {
-  const info = curInfo(); if (!info) { home(); return; }
-  const c = info.c;
+function resumeCur(k) {
+  const info = k ? curInfo(k) : curList()[0]; if (!info) { home(); return; }
+  const c = info.c; k = info.k;
   if (c.left != null) { c.end = Date.now() + c.left; c.t0 = c.end - (c.span || 25 * 60 * 1000); }   // to'xtatilgan vaqt hisoblanmaydi
   try {
-    const opts = c.perm.map((p, k) => { const q = Q[c.idx[k]];
-      if (p.length !== q.options.length || p.some(j => j < 0)) throw new Error('changed');
-      return p.map(j => ({t: q.options[j], ok: j === q.correct})); });
+    const opts = c.perm.map((p, j) => { const q = Q[c.idx[j]];
+      if (p.length !== q.options.length || p.some(x => x < 0)) throw new Error('changed');
+      return p.map(x => ({t: q.options[x], ok: x === q.correct})); });
     S = {ticket: c.ticket || 0, idx: c.idx, pos: Math.min(c.pos || 0, c.idx.length - 1), ans: c.ans, opts, end: c.end, t0: c.t0,
-      mode: c.mode || undefined, exam: c.exam, failed: c.failed, sel: null};
-    if (c.mode === 'topic') {
-      const tk = TOPICS.findIndex(t => t.id === c.tid), sj = tk >= 0 ? TOPICS[tk].sections.findIndex(x => x.id === c.sid) : -1;
-      if (tk >= 0 && sj >= 0) { S.tk = tk; S.sj = sj; S.ttl = TOPICS[tk].sections[sj].title; }
-      else { S.mode = 'saved_topic'; S.ttl = c.ttl; }   // mavzu o'zgargan bo'lsa ham savollar saqlanadi
+      mode: c.mode || undefined, exam: c.exam, failed: c.failed, sel: null, ck: k};
+    if (c.mode === 'topic' || c.mode === 'saved_topic') {
+      const tk = TOPICS.findIndex(x => x.id === c.tid), sj = tk >= 0 ? TOPICS[tk].sections.findIndex(x => x.id === c.sid) : -1;
+      if (tk >= 0 && sj >= 0) { S.mode = 'topic'; S.tk = tk; S.sj = sj; S.ttl = TOPICS[tk].sections[sj].title; }
+      else { S.mode = 'saved_topic'; S.ttl = c.ttl; S.tid = c.tid; S.sid = c.sid; }   // mavzu o'zgargan bo'lsa ham savollar saqlanadi
     }
     if (c.mode === 'duel') S.ttl = c.ttl;
-  } catch (e) { clearCur(); toast('Savollar yangilangani uchun bu testni davom ettirib bo\'lmadi'); home(); return; }
+  } catch (e) { clearCur(k); toast('Savollar yangilangani uchun bu testni davom ettirib bo\'lmadi'); home(); return; }
   view = 'quiz';
   if (tg) tg.BackButton.show();
   clearInterval(timerId);
@@ -1753,13 +1787,16 @@ function resumeCur() {
   const left = S.ans.filter(x => x == null).length;
   toast(`▶️ Qolgan joyidan davom etyapsiz · ${left} ta savol qoldi`, 3000);
 }
+function curDel(k) { clearCur(k); home(); }
 function curCard() {
-  const info = curInfo(); if (!info) return '';
-  const total = info.c.idx.length;
-  return `<div class="card curcard"><div class="ic c3">⏸️</div>
-    <div class="grow"><b>Tugallanmagan test: ${esc(info.name)}</b><small>${info.done} / ${total} ta savolga javob berilgan${info.c.end ? ' · vaqt davom etmoqda' : ''}</small></div>
-    <button class="btn" onclick="resumeCur()">▶️ Davom ettirish</button>
-    <button class="iconbtn" title="O'chirish" onclick="ask('Tugallanmagan test o\'chirilsinmi?', ok => { if (ok) { ls.set('yhq_cur', null); home(); } })">✕</button></div>`;
+  const L = curList(); if (!L.length) return '';
+  const one = info => { const total = info.c.idx.length;
+    return `<div class="card curcard"><div class="ic c3">⏸️</div>
+    <div class="grow"><b>Tugallanmagan: ${esc(info.name)}</b><small>${info.done} / ${total} ta savolga javob berilgan${info.c.end ? ' · vaqt to\'xtatilgan' : ''}</small></div>
+    <button class="btn" onclick="resumeCur('${info.k.replace(/'/g, '')}')">▶️ Davom ettirish</button>
+    <button class="iconbtn" title="O'chirish" onclick="curDel('${info.k.replace(/'/g, '')}')">✕</button></div>`; };
+  const more = L.length > 3 ? `<div class="curmore">⏸️ Yana ${L.length - 3} ta tugallanmagan test bor — biletlar ro'yxatida sariq rangda</div>` : '';
+  return L.slice(0, 3).map(one).join('') + more;
 }
 
 // testni boshidan qayta ishlash: o'sha savollar, javoblar tozalanadi, variantlar yangidan aralashtiriladi
