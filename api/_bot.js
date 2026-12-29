@@ -424,11 +424,13 @@ async function sendDonate(chat) {
 }
 const BTN_NOPHOTO = '⏭ Rasmsiz yuborish';
 const BTN_LOGIN = '🔑 Login-parol olish', BTN_CANCEL = '❌ Bekor qilish', BTN_CONTACT = '📱 Raqamni yuborish';
+const BTN_CODE = '🔐 Kirish kodi';
 function keyboard() {
   const rows = [];
   if (CFG.webapp_url) rows.push([{ text: BTN_APP, web_app: { url: CFG.webapp_url } }]);
   rows.push([{ text: BTN_RES }, { text: BTN_GROUP }]);
-  rows.push(donateOn() ? [{ text: BTN_LOGIN }, { text: BTN_DONATE }] : [{ text: BTN_LOGIN }]);
+  rows.push([{ text: BTN_CODE }, { text: BTN_LOGIN }]);
+  if (donateOn()) rows.push([{ text: BTN_DONATE }]);
   return { keyboard: rows, resize_keyboard: true };
 }
 const sendPrivate = (chat, text) => tg('sendMessage', { chat_id: chat, text, reply_markup: keyboard() });
@@ -505,8 +507,9 @@ async function loginStart(chat, user) {
   let r = await getReq(user.id);
   // login o'chirilgan bo'lsa (yoki ilovada topilmasa), eski yozuvni unutamiz
   if (r && r.status === 'approved' && !(await R('GET', 'user:' + r.login))) { await R('DEL', reqKey(user.id)); r = null; }
-  if (r && r.status === 'approved')
-    return sendPrivate(chat, `Sizda login bor: ${r.login}\n\nParolni unutgan bo'lsangiz, ustozga yozing — u yangi parol beradi.`);
+  const mine = await L.findByTg(user.id);
+  if (mine || (r && r.status === 'approved'))
+    return sendPrivate(chat, `✅ Sizda ilovaga kirish ruxsati bor${mine ? ': ' + mine.name : ''}.\n\n📱 Telegramda: «${BTN_APP}» tugmasini bosing — avtomatik kirasiz.\n💻 Brauzerda: «${BTN_CODE}» tugmasini bosing — kirish kodi keladi.`);
   if (r && r.status === 'pending')
     return sendPrivate(chat, "⏳ So'rovingiz va to'lov chekingiz ustozga yuborilgan. Tasdiqlangach, login va parol shu yerga keladi.");
   if (CFG.login_requires_group !== false && links().length && (await inGroup(user.id)) === false) {
@@ -555,9 +558,52 @@ async function notifyAdmins(r) {
   return msgs;
 }
 
+/* ---------- brauzer uchun kirish kodi va Telegram akkauntni bog'lash ---------- */
+async function sendCode(chat, u) {
+  const lim = 'bot:codes:' + chat;
+  const n = await R('INCR', lim); if (n === 1) await R('EXPIRE', lim, 3600);
+  if (n > 10) return sendPrivate(chat, "Juda ko'p kod so'raldi. Birozdan keyin qayta urinib ko'ring.");
+  let code = null;
+  for (let i = 0; i < 5 && !code; i++) {
+    const c = String(crypto.randomInt(100000, 1000000));
+    if (await R('SET', 'lcode:' + c, u.login, 'EX', 300, 'NX') === 'OK') code = c;
+  }
+  if (!code) return sendPrivate(chat, "Kod yaratib bo'lmadi, qayta urinib ko'ring.");
+  const url = CFG.webapp_url || '';
+  const p = { chat_id: chat, parse_mode: 'HTML',
+    text: `🔐 Kirish kodi: <code>${code}</code>\n\nKompyuter yoki telefon brauzerida ilovani oching va shu kodni yozing.\n⏱ Kod 5 daqiqa amal qiladi va faqat bir marta ishlaydi.\n\n⚠️ Kodni hech kimga bermang.${url ? '\n\n🌐 Sayt: ' + url : ''}` };
+  if (url) p.reply_markup = { inline_keyboard: [[{ text: '📱 Telegram ichida ochish', web_app: { url } }]] };
+  return tg('sendMessage', p);
+}
+// «🔐 Kirish kodi» yoki ilovadan «raqamni yuborish»: akkaunt bog'langan bo'lsa — kod, bo'lmasa telefon so'raladi
+async function codeStart(chat, user, quiet) {
+  const u = await L.findByTg(user.id);
+  if (u) return quiet ? sendPrivate(chat, `✅ Akkauntingiz ulangan: ${u.name}\n\nIlovani pastdagi «${BTN_APP}» tugmasi orqali oching — avtomatik kirasiz.`) : sendCode(chat, u);
+  await setSt(user.id, { s: 'link', quiet: !!quiet });
+  return tg('sendMessage', { chat_id: chat, text: "📱 Ilovaga kirish uchun Telegram akkauntingizni tasdiqlaymiz.\n\nPastdagi «📱 Raqamni yuborish» tugmasini bosing. Raqamingiz ustoz kiritgan raqamga mos kelsa, akkauntingiz darhol ulanadi.",
+    reply_markup: { keyboard: [[{ text: BTN_CONTACT, request_contact: true }], [{ text: BTN_CANCEL }]], resize_keyboard: true } });
+}
+async function linkStep(msg, user, st) {
+  const chat = msg.chat.id;
+  if (!msg.contact || (msg.contact.user_id && msg.contact.user_id !== user.id))
+    return tg('sendMessage', { chat_id: chat, text: "Pastdagi «📱 Raqamni yuborish» tugmasini bosing 👇 (raqamni qo'lda yozish emas, tugma orqali)" });
+  await R('DEL', stKey(user.id));
+  const already = await L.findByTg(user.id);
+  if (already) return st.quiet ? codeStart(chat, user, true) : sendCode(chat, already);
+  const list = await L.findByPhone(msg.contact.phone_number);
+  if (list.length === 1) {
+    await L.linkTg(list[0], user.id);
+    await sendPrivate(chat, `✅ Akkauntingiz ulandi: ${list[0].name}\n\nEndi ilovani «${BTN_APP}» tugmasi orqali ochsangiz, login-parolsiz avtomatik kirasiz.`);
+    return st.quiet ? null : sendCode(chat, list[0]);
+  }
+  if (list.length > 1) return sendPrivate(chat, "Bu raqam bir nechta o'quvchiga yozilgan. Ustozingizga yozing — u akkauntingizni ulab beradi.");
+  return sendPrivate(chat, `Bu raqam bo'yicha o'quvchi topilmadi.\n\nAgar ustozda o'qisangiz — ustozingizdan raqamingizni ilovaga yozib qo'yishini so'rang.\nYangi o'quvchi bo'lsangiz — «${BTN_LOGIN}» tugmasi orqali so'rov yuboring.`);
+}
+
 async function loginStep(msg, user, st, text) {
   const chat = msg.chat.id;
   if (text === BTN_CANCEL || text === '/cancel') { await R('DEL', stKey(user.id)); return sendPrivate(chat, 'Bekor qilindi.'); }
+  if (st.s === 'link') return linkStep(msg, user, st);
   if (st.s === 'name') {
     const name = text.replace(/\s+/g, ' ').trim();
     if (name.length < 3 || name.length > 60 || name.startsWith('/') || !/\p{L}/u.test(name))
@@ -646,10 +692,10 @@ function toLogin(name) {
 
 async function sendCredentials(uid, login, pass, days, devices) {
   const url = CFG.webapp_url || '';
-  let text = `✅ So'rovingiz tasdiqlandi!\n\nLogin: ${login}\nParol: ${pass}`;
-  if (days) text += `\nMuddat: ${days} kun`;
+  let text = `✅ So'rovingiz tasdiqlandi!\n\nIlovaga kirish uchun hech narsa yozish shart emas — pastdagi «📱 Ilovaga kirish» tugmasini bosing, ilova o'zi ochiladi.`;
+  if (days) text += `\n\nMuddat: ${days} kun`;
   if (devices) text += `\nQurilmalar: ${devices} ta`;
-  text += `\n\nPastdagi tugma orqali ilovaga kiring 👇\nLogin faqat siz birinchi kirgan qurilma(lar)da ishlaydi.`;
+  text += `\n\n💻 Kompyuter yoki brauzerdan kirmoqchi bo'lsangiz, botda «${BTN_CODE}» tugmasini bosing — 6 xonali kod keladi.\n\nZaxira uchun:\nLogin: ${login}\nParol: ${pass}`;
   const p = { chat_id: uid, text };
   if (url) p.reply_markup = { inline_keyboard: [[{ text: '📱 Ilovaga kirish', web_app: { url } }]] };
   return tg('sendMessage', p);
@@ -686,7 +732,7 @@ async function approveRequest(uid, o = {}) {
     if (await R('SET', 'user:' + cand, JSON.stringify(u), 'NX') === 'OK') { login = cand; break; }
   }
   if (!login) throw Object.assign(new Error('Bu login band. Boshqa login yozing.'), { code: 409 });
-  await pipe([['SADD', 'students', login], ['SADD', 'students:', login], ['SREM', 'bot:reqs', uid]]);
+  await pipe([['SADD', 'students', login], ['SADD', 'students:', login], ['SREM', 'bot:reqs', uid], ['SET', 'tgu:' + uid, login]]);
   r.status = 'approved'; r.login = login; r.done = Date.now();
   await R('SET', reqKey(uid), JSON.stringify(r));
   let sent = true;
@@ -736,10 +782,12 @@ async function onPrivate(msg, text) {
   if (msg.web_app_data) return onWebapp(msg, user);
   const stRaw = await R('GET', stKey(user.id));
   if (stRaw) {
-    const isMenu = [BTN_RES, BTN_GROUP, BTN_LOGIN, BTN_DONATE].includes(text) || (text.startsWith('/') && text !== '/cancel');
+    const isMenu = [BTN_RES, BTN_GROUP, BTN_LOGIN, BTN_DONATE, BTN_CODE].includes(text) || (text.startsWith('/') && text !== '/cancel');
     if (!isMenu) return loginStep(msg, user, JSON.parse(stRaw), text);
     await R('DEL', stKey(user.id));
   }
+  if (text === BTN_CODE || /^\/start\s+kod/i.test(text) || /^\/kod\b/i.test(text)) return codeStart(chat, user, false);
+  if (/^\/start\s+ulash/i.test(text) || /^\/ulash\b/i.test(text)) return codeStart(chat, user, true);
   if (text === BTN_LOGIN || /^\/start\s+login/i.test(text) || /^\/login\b/i.test(text)) return loginStart(chat, user);
   if (donateOn() && (text === BTN_DONATE || /^\/start\s+donat/i.test(text) || /^\/donat\b/i.test(text))) return sendDonate(chat);
   const cmd = text ? text.split(/\s+/)[0].split('@')[0].toLowerCase() : '';

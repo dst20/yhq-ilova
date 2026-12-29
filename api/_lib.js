@@ -83,6 +83,28 @@ function tgUser(initData) {
   } catch (e) { return null; }
 }
 
+/* ---------- Telegram akkaunt ↔ login bog'lanishi ("tgu:<id>" = login) ---------- */
+const phoneKey = p => String(p || '').replace(/\D/g, '').slice(-9);   // oxirgi 9 raqam: 90 123 45 67
+async function findByTg(id) {
+  id = parseInt(id, 10); if (!id) return null;
+  const l = await redis('GET', 'tgu:' + id);
+  if (l) { const u = await getUser(l); if (u && +u.tg === id) return u; }
+  // eski yozuvlar: bot orqali tasdiqlanganlar (u.tg bor, lekin indeks yo'q)
+  const sl = await redis('SMEMBERS', 'students');
+  const u = (await getUsers(sl || [])).find(x => +x.tg === id);
+  if (u) await redis('SET', 'tgu:' + id, u.login);
+  return u || null;
+}
+async function linkTg(u, id) {
+  u.tg = +id; await saveUser(u); await redis('SET', 'tgu:' + id, u.login);
+}
+// telefon raqami bo'yicha hali Telegramga bog'lanmagan o'quvchini topish
+async function findByPhone(phone) {
+  const k = phoneKey(phone); if (k.length < 9) return [];
+  const sl = await redis('SMEMBERS', 'students');
+  return (await getUsers(sl || [])).filter(u => !u.tg && phoneKey(u.phone) === k);
+}
+
 /* ---------- HTTP ---------- */
 async function body(req) {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -144,4 +166,4 @@ function safeUser(u) {
 
 module.exports = { redis, getUser, getUsers, saveUser, hashPass, checkPass, same, sign, unsign, adminVer, adminUser,
   tgUser, devList, maxDev, body, send, cleanLogin, LOGIN_RE, userProblem, auth, publicUser, safeUser,
-  ADMIN_LOGIN, ADMIN_PASSWORD, DAY, SHIFTS };
+  ADMIN_LOGIN, ADMIN_PASSWORD, DAY, SHIFTS, phoneKey, findByTg, linkTg, findByPhone };

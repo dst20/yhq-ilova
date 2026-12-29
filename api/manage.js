@@ -123,6 +123,15 @@ module.exports = async (req, res) => {
         u.devices = list.slice(0, u.maxDevices);   // kamaytirilsa, birinchi qurilmalar qoladi
         delete u.device; delete u.deviceInfo; break;
       }
+      case 'unlink_tg': {   // Telegram akkauntdan uzish (noto'g'ri bog'langan bo'lsa)
+        if (u.tg) {
+          const cur = await L.redis('GET', 'tgu:' + u.tg);
+          if (cur === login) await L.redis('DEL', 'tgu:' + u.tg);
+          u.devices = L.devList(u).filter(d => d.id !== 'tg:' + u.tg);
+          delete u.tg; delete u.device; delete u.deviceInfo;
+        }
+        break;
+      }
       case 'move': {        // faqat admin: o'quvchini boshqa ustozga o'tkazish
         if (!isAdmin || u.role !== 'student') return L.send(res, 403, { error: 'Ruxsat yo‘q' });
         const t = L.cleanLogin(b.teacher);
@@ -141,6 +150,7 @@ module.exports = async (req, res) => {
           await L.redis('SREM', 'students:' + (u.teacher || ''), login);
         }
         await L.redis('DEL', 'user:' + login, 'progress:' + login, 'sum:' + login);
+        if (u.tg && (await L.redis('GET', 'tgu:' + u.tg)) === login) await L.redis('DEL', 'tgu:' + u.tg);
         if (u.tg) {   // botdagi "login berilgan" yozuvi ham o'chsin — qayta so'rov yubora olsin
           const r = await L.redis('GET', 'bot:req:' + u.tg);
           if (r && JSON.parse(r).login === login) await L.redis('DEL', 'bot:req:' + u.tg);

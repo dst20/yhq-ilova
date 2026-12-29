@@ -190,6 +190,11 @@ button{font:inherit;color:inherit}
 .tabs button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font-weight:700;color:var(--muted);cursor:pointer}
 .tabs button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
 .fld{display:block;margin-bottom:11px}
+.aht{display:block;font-size:17px;margin-bottom:4px}.ahs{color:var(--muted);font-size:13.5px;margin-bottom:12px;line-height:1.45}
+.codein{width:100%;box-sizing:border-box;font-size:30px;letter-spacing:10px;text-align:center;font-weight:800;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:inherit;margin-bottom:10px;font-family:inherit}
+.codein:focus{outline:none;border-color:var(--accent)}
+.pwbox summary{cursor:pointer;color:var(--muted);font-size:13.5px;text-align:center;list-style:none}.pwbox summary::-webkit-details-marker{display:none}
+.pwbox summary::after{content:' ▾'}.pwbox[open] summary::after{content:' ▴'}
 .fld span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 2px 5px}
 .fld input{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:13px;padding:13px 14px;font:inherit;outline:none}
 .fld input:focus{border-color:var(--accent)}
@@ -696,31 +701,73 @@ const fmtDate = ms => { const d = new Date(ms); return String(d.getDate()).padSt
 
 let authMode = 'login';
 function authScreen(mode, msg, ok) {
-  view = 'auth'; authMode = 'login';
+  view = 'auth'; authMode = mode || 'login';
   if (tg) tg.BackButton.hide();
   const last = ls.get('yhq_last_login', '');
+  const passForm = open => `<details class="pwbox"${open ? ' open' : ''}><summary>Login-parol bilan kirish</summary>
+      <form onsubmit="event.preventDefault();doLogin()" style="margin-top:10px">
+        <label class="fld"><span>Login</span><input id="f_login" autocapitalize="none" autocomplete="username" spellcheck="false" value="${esc(last)}" required></label>
+        <label class="fld"><span>Parol</span><input id="f_pass" type="password" autocomplete="current-password" required></label>
+        <button class="btn alt" id="f_btn" type="submit">Kirish</button>
+      </form></details>`;
+  const note = msg ? `<div class="amsg ${ok ? 'ok' : 'err'}">${esc(msg)}</div>` : '';
+  // Telegram ichida: kirish avtomatik, bu oyna faqat akkaunt ulanmagan yoki muammo bo'lsa chiqadi
+  const inner = tg ? (authMode === 'tgnew' ? `
+      <b class="aht">📱 Telegram akkauntingiz hali ulanmagan</b>
+      <div class="ahs">Ustozda o'qisangiz — botga telefon raqamingizni yuboring, akkauntingiz ulanadi va ilovaga avtomatik kirasiz.</div>
+      <button class="btn" onclick="openTG('https://t.me/' + GBOT + '?start=ulash')">📱 Raqamni yuborib ulash</button>
+      <button class="btn alt" style="margin-top:8px" onclick="getLogin()">🔑 Yangi o'quvchi: ruxsat olish</button>
+      <button class="btn alt" style="margin-top:8px" onclick="tgRetry()">🔄 Ulandim — qayta kirish</button>`
+    : `${note || ''}<button class="btn" onclick="tgRetry()">🔄 Qayta urinish</button>`) + `<div style="margin-top:12px">${passForm(authMode === 'pw')}</div>`
+  : `
+      <b class="aht">🔐 Kod bilan kirish</b>
+      <div class="ahs">Telegram botimizda «🔐 Kirish kodi» tugmasini bosing va kelgan 6 xonali kodni shu yerga yozing.</div>
+      ${authMode === 'pw' ? '' : note}
+      <form onsubmit="event.preventDefault();doCode()">
+        <input id="f_code" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6);if(this.value.length===6)doCode()">
+        <button class="btn" id="c_btn" type="submit">Kirish</button>
+      </form>
+      <button class="btn alt" style="margin-top:8px" onclick="openTG('https://t.me/' + GBOT + '?start=kod')">✈️ Botdan kod olish</button>
+      <div style="margin-top:12px">${authMode === 'pw' ? note : ''}${passForm(authMode === 'pw')}</div>`;
   $('#app').innerHTML = `<div class="auth">
     <div style="display:flex;justify-content:flex-end;margin-bottom:-10px"><button class="scriptbtn plain nocyr" onclick="toggleScript()">${scriptLabel()}</button></div>
     <div class="logo"><img src="logo.png?v=3" alt="" onerror="this.remove()"><b>AVTO DOSTONBEK</b><span>YHQ imtihoniga tayyorlov</span></div>
     <div class="card trial">
       <b>🎯 Bilimingizni sinab ko'ring</b>
-      <small>Login shart emas — hoziroq test ishlang</small>
+      <small>Ro'yxatdan o'tish shart emas — hoziroq test ishlang</small>
       <div class="trialbtns"><button class="btn" onclick="guestStart(20)">📝 20 talik test<small>imtihon kabi · 25 daqiqa</small></button>
         <button class="btn alt" onclick="guestStart(50)">📚 50 talik test<small>aralash savollar</small></button></div>
     </div>
     <div class="card" style="padding:16px">
-      ${msg ? `<div class="amsg ${ok ? 'ok' : 'err'}">${esc(msg)}</div>` : ''}
-      <form onsubmit="event.preventDefault();doLogin()">
-        <label class="fld"><span>Login</span><input id="f_login" autocapitalize="none" autocomplete="username" spellcheck="false" value="${esc(last)}" required></label>
-        <label class="fld"><span>Parol</span><input id="f_pass" type="password" autocomplete="current-password" required></label>
-        <button class="btn" id="f_btn" type="submit">Kirish</button>
-      </form>
-      <div style="color:var(--muted);font-size:12.5px;text-align:center;margin-top:8px">Login faqat ustoz ruxsat bergan qurilmada ishlaydi.</div>
-      <button class="btn alt" style="margin-top:10px" onclick="getLogin()">🔑 Login-parol olish (Telegram bot orqali)</button>
+      ${tg && authMode === 'tgnew' && note ? note : ''}${inner}
+      ${tg ? '' : `<button class="btn alt" style="margin-top:10px" onclick="getLogin()">🔑 Yangi o'quvchi: ruxsat olish</button>`}
     </div>
     <a class="contact" href="${CONTACT}" onclick="event.preventDefault();openYT('${CONTACT}')">✉️ Ustoz bilan bog'lanish</a>
   </div>`;
   window.scrollTo(0, 0);
+}
+// Telegram ichida — Telegram akkaunt ID bo'yicha (login-parolsiz)
+async function tgLogin() {
+  const r = await api('login', {mode: 'tg', initData: tg.initData, ua: navigator.userAgent});
+  ls.set('yhq_token', r.token);
+}
+async function tgRetry() {
+  $('#app').innerHTML = '<div class="loading">Kirilmoqda…</div>';
+  try { await tgLogin(); await boot(); }
+  catch (e) { authScreen(e.code === 'no_account' ? 'tgnew' : 'login', e.code === 'no_account' ? '' : e.message); }
+}
+// brauzerda — botdan olingan bir martalik kod
+let codeBusy = false;
+async function doCode() {
+  const f = $('#f_code'), code = f ? f.value.replace(/\D/g, '') : '';
+  if (code.length !== 6) { authScreen('login', 'Kodni to\'liq yozing — 6 ta raqam.'); return; }
+  if (codeBusy) return; codeBusy = true;
+  const b = $('#c_btn'); if (b) { b.disabled = true; b.textContent = 'Kuting…'; }
+  try {
+    const r = await api('login', {mode: 'code', code, device: devId(), ua: navigator.userAgent});
+    ls.set('yhq_token', r.token);
+    codeBusy = false; await boot();
+  } catch (e) { codeBusy = false; authScreen('login', e.message); }
 }
 function busy(on) { const b = $('#f_btn'); if (b) { b.disabled = on; b.textContent = on ? 'Kuting…' : 'Kirish'; } }
 async function doLogin() {
@@ -730,7 +777,7 @@ async function doLogin() {
     const r = await api('login', {login, password, device: devId(), initData: tg ? tg.initData : '', ua: navigator.userAgent});
     ls.set('yhq_token', r.token); ls.set('yhq_last_login', login);
     await boot();
-  } catch (e) { busy(false); authScreen('login', e.message); $('#f_login').value = login; }
+  } catch (e) { busy(false); authScreen('pw', e.message); $('#f_login').value = login; }
 }
 /* ---------- mehmon: loginsiz sinov testi ---------- */
 let GUEST = false, GBOT = 'avtodostonbektest_bot';
@@ -774,7 +821,12 @@ async function boot() {
     }
     return;
   }
-  if (!ls.get('yhq_token', null)) { authScreen('login'); return; }
+  if (!ls.get('yhq_token', null)) {
+    if (!tg) { authScreen('login'); return; }
+    $('#app').innerHTML = '<div class="loading">Kirilmoqda…</div>';
+    try { await tgLogin(); }
+    catch (e) { authScreen(e.code === 'no_account' ? 'tgnew' : 'login', e.code === 'no_account' ? '' : e.message); return; }
+  }
   $('#app').innerHTML = '<div class="loading">Yuklanmoqda…</div>';
   try {
     const [d, me, t, l, rl] = await Promise.all([api('questions'), api('me'),
@@ -2136,6 +2188,7 @@ async function studentView(login) {
       ${u.phone ? infoRow('Telefon', `<a href="tel:${esc(u.phone.replace(/[^\d+]/g, ''))}">${esc(u.phone)}</a>`) : ''}
       ${A ? infoRow('Ustozi', esc(tName(u.teacher))) : ''}
       ${infoRow('Guruh', SHIFTS[u.shift] ? SGROUPS[SHIFTS[u.shift].g].t + ' · ' + SHIFTS[u.shift].t : '<span style="color:var(--muted)">Tanlanmagan</span>')}
+      ${infoRow('Telegram', u.tg ? '<span class="bdg ok">✅ Ulangan</span>' : `<span style="color:var(--muted)">Ulanmagan${u.phone ? '' : ' · telefon yozilmagan'}</span>`)}
       ${infoRow('Muddat', expTxt(u))}
       ${infoRow('Holati', u.status === 'blocked' ? '<span class="bdg bad">Bloklangan</span>' : '<span class="bdg ok">Faol</span>')}
       ${infoRow(`Qurilmalar (${(u.devices || []).length}/${u.maxDevices || 1})`, (u.devices || []).length ? u.devices.map(d => esc(d.info)).join('<br>') : 'Hali kirmagan')}
@@ -2148,6 +2201,7 @@ async function studentView(login) {
       <button class="chip" onclick="devForm('${u.login}')">📱 Qurilmalar</button>
       <button class="chip" onclick="editForm('${u.login}','student')">✏️ Tahrirlash</button>
       <button class="chip" onclick="shiftForm('${u.login}','${u.shift || ''}')">🕒 Guruh</button>
+      ${u.tg ? `<button class="chip" onclick="uAct('unlink_tg','${u.login}','Telegram akkauntdan uzilsinmi? O\'quvchi botga raqamini qayta yuborib ulanadi.')">✈️ Telegramdan uzish</button>` : ''}
       ${A ? `<button class="chip" onclick="moveForm('${u.login}')">👨‍🏫 Ustozini o'zgartirish</button>` : ''}
       ${u.status === 'blocked' ? `<button class="chip" onclick="uAct('unblock','${u.login}')">✅ Blokdan chiqarish</button>`
         : `<button class="chip" onclick="uAct('block','${u.login}','O\\'quvchi bloklansinmi? U ilovaga kira olmaydi.')">⛔ Bloklash</button>`}
@@ -2311,7 +2365,8 @@ function userForm(role) {
   pmOpen(st ? '➕ Yangi o\'quvchi' : '➕ Yangi ustoz', `
     <form onsubmit="event.preventDefault();userCreate('${role}')">
       <label class="fld"><span>Ism-familiya</span><input id="u_name" required autocomplete="off" onblur="if(!$('#u_login').value)$('#u_login').value=toLogin(this.value)"></label>
-      <label class="fld"><span>Telefon raqam (ixtiyoriy)</span><input id="u_phone" type="tel" placeholder="+998 90 123 45 67" autocomplete="off"></label>
+      <label class="fld"><span>Telegramdagi telefon raqami</span><input id="u_phone" type="tel" placeholder="+998 90 123 45 67" autocomplete="off"></label>
+      ${st ? `<div style="color:var(--muted);font-size:12.5px;margin:-6px 2px 11px">O'quvchi botga shu raqamni yuborsa, Telegram akkaunti ulanadi va ilovaga login-parolsiz kiradi.</div>` : ''}
       <label class="fld"><span>Login</span><input id="u_login" required autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="masalan: ali.valiyev"></label>
       <label class="fld"><span>Parol</span><input id="u_pass" required autocomplete="off" value="${genPass()}"></label>
       ${st ? `<label class="fld"><span>Nechta qurilmada ishlasin</span><select id="u_maxdev"><option value="1">1 ta qurilma (telefon)</option><option value="2">2 ta qurilma (masalan, telefon + kompyuter)</option><option value="3">3 ta qurilma</option><option value="4">4 ta qurilma</option><option value="5">5 ta qurilma (ustozlar uchun)</option></select></label>` : ''}
@@ -2335,8 +2390,9 @@ async function userCreate(role) {
 // login-parolni o'quvchiga yuborish uchun
 function credShow(name, login, pass, title) {
   const url = location.origin + '/';
-  const head = `AVTO DOSTONBEK — YHQ testlari\n${name}\n\n`, lp = `Login: ${login}\nParol: ${pass}`;
-  const txt = head + `Ilova: ${url}\n` + lp;
+  const bot = 'https://t.me/' + GBOT + '?start=ulash';
+  const head = `AVTO DOSTONBEK — YHQ testlari\n${name}\n\n📱 Kirish: ${bot}\nBotda «📱 Raqamni yuborish» tugmasini bosing — ilovaga login-parolsiz kirasiz.\n\nZaxira uchun:\n`, lp = `Login: ${login}\nParol: ${pass}`;
+  const txt = head + lp + `\nIlova: ${url}`;
   window._cred = txt;
   pmOpen('✅ ' + title, `
     <div class="pinfo card" style="box-shadow:none;margin-bottom:12px">${infoRow('Ism', esc(name))}${infoRow('Login', `<span class="mono">${esc(login)}</span>`)}${infoRow('Parol', `<span class="mono">${esc(pass)}</span>`)}</div>
