@@ -2127,7 +2127,23 @@ function statsView() {
   window.scrollTo(0, 0);
 }
 // other = true — ustoz o'quvchining natijalarini ko'rmoqda (tugmalar bosilmaydi)
+// ustoz uchun: faqat o'quvchi ishlagan testlar ro'yxati (hammasi, eng yangisi tepada) + tugallanmaganlar
+function teacherTests() {
+  const H = hist.get(), C = curList();
+  const dur = s => s ? ` · ⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
+  const row = h => { const ex = h.k === 'exam', ok = ex ? h.ok : h.p >= 90;
+    return `<div class="hrow2"><span class="hok">${ex ? (h.ok ? '✅' : '❌') : h.p >= 90 ? '🟢' : h.p >= 70 ? '🟡' : '🔴'}</span>
+      <div class="grow"><b>${esc(ex ? 'Imtihon' : h.t)}</b> · ${h.s}/${h.n}${ex && h.f ? ' · 3 ta xato' : ''}<small>${fmtWhen(h.d)}${dur(h.sec)}</small></div>
+      <b style="color:${ok ? 'var(--ok)' : h.p >= 70 ? 'var(--warn)' : 'var(--bad)'}">${h.p}%</b></div>`; };
+  return `
+    ${C.length ? `<div class="sec">Tugallanmagan (${C.length})</div>
+      <div class="card hlist">${C.map(i => `<div class="hrow2"><span class="hok">⏸️</span>
+      <div class="grow"><b>${esc(i.name)}</b> · ${i.done}/${i.c.idx.length} javob berilgan<small>${fmtWhen(i.c.at)}</small></div></div>`).join('')}</div>` : ''}
+    <div class="sec">Ishlagan testlari (${H.length})</div>
+    ${H.length ? `<div class="card hlist">${H.map(row).join('')}</div>` : `<div class="card empty">Hali test ishlamagan.</div>`}`;
+}
 function statsBody(other) {
+  if (other) return teacherTests();
   const ts = topicStats(), H = hist.get(), st = qstat.get(), seen = Object.keys(st).length;
   const rd = readiness(), [vi, vt, vc] = readyVerdict(rd.R), adv = readyAdvice(rd, ts);
   const bar = (l, v, sub) => `<div class="rdb"><div class="rdl"><span>${l}</span><b>${v}%</b></div>
