@@ -579,8 +579,8 @@ button{font:inherit;color:inherit}
   background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
 .pnring b{width:36px;height:36px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800}
 .pnn{text-align:center;flex:0 0 auto}.pnn b{display:block;font-size:18px}.pnn small{margin:0}
-.shgrp{margin-top:14px;font-weight:700;font-size:14px}.shbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.shbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:inherit;cursor:pointer;font:inherit}
+.shgrp{margin-top:14px;font-weight:700;font-size:14px}.shbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.shbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 8px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:inherit;cursor:pointer;font:inherit}
 .shbtn b{font-size:17px;white-space:nowrap}.shbtn small{color:var(--muted);font-size:12px}
 .shbtn.on{border-color:var(--accent);background:var(--accentSoft)}.shbtn:disabled{opacity:.6}
 .who .shc{margin-left:auto;white-space:nowrap}.who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.who span{white-space:nowrap}.who .shc + button{margin-left:0}
@@ -848,25 +848,23 @@ async function boot() {
 /* ---------- o'quvchi guruhi: kunduzgi / kechki (o'quvchi o'zi tanlaydi) ---------- */
 const SHIFTS = {'10-12': {g: 'kunduzgi', t: '10:00–12:00'}, '14-16': {g: 'kunduzgi', t: '14:00–16:00'},
   '17-19': {g: 'kechki', t: '17:00–19:00'}, '19-21': {g: 'kechki', t: '19:00–21:00'}};
-const SGROUPS = {kunduzgi: {ic: '☀️', t: 'Kunduzgi'}, kechki: {ic: '🌙', t: 'Kechki'}};
-const shiftTxt = s => SHIFTS[s] ? SGROUPS[SHIFTS[s].g].ic + ' ' + SHIFTS[s].t : '';
-const shiftBtns = (cur, fn) => Object.entries(SGROUPS).map(([g, G]) => `<div class="shgrp">${G.ic} ${G.t} guruh</div>
-  <div class="shbtns">${Object.entries(SHIFTS).filter(([, v]) => v.g === g).map(([k, v]) => `<button class="shbtn ${cur === k ? 'on' : ''}" onclick="${fn}('${k}')">
-  <b>${v.t}</b><small>${G.t.toLowerCase()}</small></button>`).join('')}</div>`).join('');
+const shiftTxt = s => SHIFTS[s] ? '🕒 ' + SHIFTS[s].t : '';
+const shiftBtns = (cur, fn) => `<div class="shbtns">${Object.entries(SHIFTS).map(([k, v]) => `<button class="shbtn ${cur === k ? 'on' : ''}" onclick="${fn}('${k}')">
+  <b>${v.t}</b></button>`).join('')}</div>`;
 function shiftScreen() {   // birinchi kirishda: guruh tanlanmaguncha ilova ochilmaydi
   view = 'shift';
   if (tg) tg.BackButton.hide();
   $('#app').innerHTML = `<div class="auth">
     <div class="logo"><img src="logo.png?v=3" alt="" onerror="this.remove()"><b>AVTO DOSTONBEK</b><span>Xush kelibsiz, ${esc(ME.name)}!</span></div>
     <div class="card" style="padding:18px">
-      <b style="font-size:18px">Qaysi guruhda o'qiysiz?</b>
+      <b style="font-size:18px">Qaysi vaqtda o'qiysiz?</b>
       <div style="color:var(--muted);font-size:13.5px;margin-top:4px">Darsga qatnashadigan vaqtingizni tanlang. Keyin bosh sahifadan o'zgartirishingiz mumkin.</div>
       <div id="pmerr"></div>${shiftBtns('', 'setShift')}
     </div></div>`;
   window.scrollTo(0, 0);
 }
 function shiftPick() {
-  pmOpen('🕒 Guruhingiz', `<div style="color:var(--muted);font-size:13.5px">Qaysi guruhda o'qiysiz?</div>${shiftBtns(ME.shift, 'setShift')}`);
+  pmOpen('🕒 Guruhingiz', `<div style="color:var(--muted);font-size:13.5px">Darsga qatnashadigan vaqtingizni tanlang</div>${shiftBtns(ME.shift, 'setShift')}`);
 }
 async function setShift(s) {
   document.querySelectorAll('.shbtn').forEach(b => b.disabled = true);
@@ -2124,7 +2122,7 @@ function panelDraw() {
     <div class="pnsearch"><input id="pq" placeholder="🔍 Ism, login yoki telefon" value="${esc(PQ)}" oninput="PQ=this.value;panelList()"></div>
     ${A && PTAB === 'st' && te.length ? `<div class="chips pnf">${[['*', 'Hammasi'], ['', 'Admin (o\'zim)'], ...te.map(t => [t.login, t.name])]
       .map(([v, l]) => `<button class="chip ${PF === v ? 'on' : ''}" onclick="PF='${esc(v)}';panelDraw()">${esc(l)}</button>`).join('')}</div>` : ''}
-    ${PTAB === 'st' ? `<div class="chips pnf">${[['*', 'Barcha guruhlar'], ...Object.entries(SGROUPS).map(([g, G]) => ['g:' + g, G.ic + ' ' + G.t]), ...Object.keys(SHIFTS).map(k => [k, shiftTxt(k)]), ['', 'Tanlamagan']]
+    ${PTAB === 'st' ? `<div class="chips pnf">${[['*', 'Barcha guruhlar'], ...Object.keys(SHIFTS).map(k => [k, shiftTxt(k)]), ['', 'Tanlamagan']]
       .map(([v, l]) => `<button class="chip ${PS === v ? 'on' : ''}" onclick="PS='${v}';panelDraw()">${l} (${st.filter(u => shiftOk(u, v)).length})</button>`).join('')}</div>` : ''}
     <div id="pnlist"></div>`}`;
   panelList();
@@ -2187,7 +2185,7 @@ async function studentView(login) {
       ${infoRow('Login', esc(u.login))}
       ${u.phone ? infoRow('Telefon', `<a href="tel:${esc(u.phone.replace(/[^\d+]/g, ''))}">${esc(u.phone)}</a>`) : ''}
       ${A ? infoRow('Ustozi', esc(tName(u.teacher))) : ''}
-      ${infoRow('Guruh', SHIFTS[u.shift] ? SGROUPS[SHIFTS[u.shift].g].t + ' · ' + SHIFTS[u.shift].t : '<span style="color:var(--muted)">Tanlanmagan</span>')}
+      ${infoRow('Guruh', SHIFTS[u.shift] ? SHIFTS[u.shift].t : '<span style="color:var(--muted)">Tanlanmagan</span>')}
       ${infoRow('Telegram', u.tg ? '<span class="bdg ok">✅ Ulangan</span>' : `<span style="color:var(--muted)">Ulanmagan${u.phone ? '' : ' · telefon yozilmagan'}</span>`)}
       ${infoRow('Muddat', expTxt(u))}
       ${infoRow('Holati', u.status === 'blocked' ? '<span class="bdg bad">Bloklangan</span>' : '<span class="bdg ok">Faol</span>')}
