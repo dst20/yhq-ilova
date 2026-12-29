@@ -1,5 +1,5 @@
 // Ilovani telefonga o'rnatish va internet sekin bo'lganda ham ochilishi uchun
-const CACHE = 'yhq-v103';
+const CACHE = 'yhq-v105';
  4f3dcc40bf311506be33744b1dd650d38590b092
 const SHELL = ['/', '/index.html', '/manifest.json', '/logo.png?v=3', '/icon-192.png?v=3'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())); });

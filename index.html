@@ -968,12 +968,12 @@ function cycleTheme() {
   const b = $('#themebtn'); if (b) b.textContent = themeIcon();
   toast({auto: '🌗 Avtomatik: Telegram mavzusiga qarab', light: '☀️ Kunduzgi rejim', dark: '🌙 Tungi rejim'}[themeMode]);
 }
-function toast(t) {
+function toast(t, ms) {
   let el = $('#toast');
   if (!el) { el = document.createElement('div'); el.id = 'toast';
     el.style.cssText = 'position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:90vw;text-align:center;background:var(--text);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:14px;font-weight:600;z-index:50;pointer-events:none;transition:opacity .3s;box-shadow:var(--shadow)';
     document.body.appendChild(el); }
-  el.textContent = t; el.style.opacity = 1; clearTimeout(el._t); el._t = setTimeout(() => el.style.opacity = 0, 1600);
+  el.textContent = t; el.style.opacity = 1; clearTimeout(el._t); el._t = setTimeout(() => el.style.opacity = 0, ms || 1600);
 }
 applyTheme();
 
@@ -1659,6 +1659,7 @@ function allMore() {
 
 /* ---------- test ---------- */
 function start(ticket, count, mode, from, tk, sj) {
+  if (curMatch(ticket, count, mode, from, tk, sj)) { resumeCur(); return; }
   let idx;
   if (mode === 'all') idx = Q.map((_, i) => i);
   else if (mode === 'saved') { idx = saved.indices(); if (!idx.length) { savedView(); return; } }
@@ -1701,7 +1702,7 @@ function saveCur() {
     const T = S.tk != null ? TOPICS[S.tk] : null;
     ls.set('yhq_cur', {v: 1, at: Date.now(), idx: S.idx, pos: S.pos, ans: S.ans,
       perm: S.opts.map((os, k) => { const q = Q[S.idx[k]]; return os.map(o => q.options.indexOf(o.t)); }),
-      end: S.end, t0: S.t0, mode: S.mode || null, exam: !!S.exam, ticket: S.ticket || 0, failed: !!S.failed,
+      end: S.end, left: S.end ? Math.max(0, S.end - Date.now()) : null, span: S.end ? S.end - S.t0 : null, t0: S.t0, mode: S.mode || null, exam: !!S.exam, ticket: S.ticket || 0, failed: !!S.failed,
       ttl: S.ttl || null, tid: T ? T.id : null, sid: T && T.sections[S.sj] ? T.sections[S.sj].id : null});
   } catch (e) {}
 }
@@ -1709,7 +1710,7 @@ function clearCur() { try { if (!GUEST && !VIEW && ls.get('yhq_cur', null)) ls.s
 function curInfo() {
   const c = ls.get('yhq_cur', null);
   if (!c || !c.idx || !c.idx.length || c.idx.some(i => !Q[i])) return null;
-  if (c.end && c.end < Date.now()) return null;                 // imtihon vaqti tugagan
+  if (c.left != null ? c.left < 3000 : (c.end && c.end < Date.now())) return null;   // vaqt tugagan
   if (Date.now() - (c.at || 0) > 30 * 864e5) return null;       // 30 kundan eski
   const done = c.ans.filter(a => a != null).length;
   if (!done) return null;
@@ -1717,9 +1718,20 @@ function curInfo() {
     : c.mode === 'err' ? 'Xatolar ustida ishlash' : c.ticket ? c.ticket + '-bilet' : c.exam ? 'Imtihon' : c.idx.length + ' talik test';
   return {c, done, name};
 }
+// shu bilet / mavzu / bo'lim yakunlanmay qolganmi — qayta ochilsa o'sha joyidan davom etadi
+function curMatch(ticket, count, mode, from, tk, sj) {
+  const info = curInfo(); if (!info) return false;
+  const c = info.c;
+  if (mode === 'topic') { const T = TOPICS[tk], X = T && T.sections[sj]; return c.mode === 'topic' && !!X && c.tid === T.id && c.sid === X.id; }
+  if (mode === 'all') return !from && c.mode === 'all';
+  if (mode === 'saved' || mode === 'err') return c.mode === mode;
+  if (mode) return false;
+  return !!ticket && !c.mode && c.ticket === ticket;
+}
 function resumeCur() {
   const info = curInfo(); if (!info) { home(); return; }
   const c = info.c;
+  if (c.left != null) { c.end = Date.now() + c.left; c.t0 = c.end - (c.span || 25 * 60 * 1000); }   // to'xtatilgan vaqt hisoblanmaydi
   try {
     const opts = c.perm.map((p, k) => { const q = Q[c.idx[k]];
       if (p.length !== q.options.length || p.some(j => j < 0)) throw new Error('changed');
@@ -1738,6 +1750,8 @@ function resumeCur() {
   clearInterval(timerId);
   if (S.end) timerId = setInterval(tick, 1000);
   render();
+  const left = S.ans.filter(x => x == null).length;
+  toast(`▶️ Qolgan joyidan davom etyapsiz · ${left} ta savol qoldi`, 3000);
 }
 function curCard() {
   const info = curInfo(); if (!info) return '';
@@ -1852,8 +1866,10 @@ function askFinish() {
   if (S && !S.result) finish();
 }
 function askQuit() {
-  const quit = ok => { if (ok) back(); };
-  ask('Testni to\'xtatasizmi? Natija saqlanmaydi.', quit);
+  if (!S) return;
+  const left = S.ans.filter(x => x == null).length, all = S.ans.length;
+  saveCur(); back();
+  toast(left && left < all ? `⏸️ Test to'xtatildi · ${left} ta savolga javob berilmagan (${all - left} / ${all} javob berildi) — qaytib kirsangiz shu joyidan davom etadi` : '⏸️ Test to\'xtatildi', 4500);
 }
 
 /* ---------- shpargalkalar ---------- */
